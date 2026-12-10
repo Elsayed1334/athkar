@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أذكار وأدعية يومية</title>
+<meta name="description" content="أذكار الصباح والمساء والنوم والاستيقاظ والأكل والسفر والصلاة، وأدعية مأثورة، كل ذكر بنصه وفضله ومصدره. مجاني بدون إعلانات.">
+<meta name="theme-color" content="#0f2b26">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">📿</div><div><div class="brand-name">أذكار وأدعية</div><div class="brand-sub">ذكر وطمأنينة</div></div></div>
+  <div class="hstats">
+    <div class="stat"><b id="statVisits">1,000</b><span>زائر</span></div>
+    <button class="icon-btn" id="nightBtn" title="الوضع الليلي">🌙</button>
+  </div>
+</header>
+
+<main>
+  <section class="view active" id="view-home">
+    <div class="remind" id="remind" hidden>
+      <div class="rm-t" id="remindT"></div>
+      <button class="rm-b" id="remindGo">افتح الأذكار</button>
+      <button class="rm-x" id="remindX" title="إخفاء">✕</button>
+    </div>
+    <p class="lead">اختار القسم، واضغط على الدائرة بعد كل ذكر لحد ما تخلص عدده.</p>
+    <div class="grid" id="cats"></div>
+    <div class="tipbox">
+      <div class="tip-t">تنبيه الصباح والمساء</div>
+      <p>التطبيق يفكّرك بأذكار الصباح والمساء لما تفتحه في وقتها. لو عايز إشعار من المتصفح كمان:</p>
+      <button class="btn ghost" id="notifBtn">تشغيل إشعار المتصفح</button>
+      <div class="tip-s" id="notifState"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-cat">
+    <div class="storybar">
+      <button class="back" id="backHome">⬅ الأقسام</button>
+      <div class="stitle" id="catTitle"></div>
+    </div>
+    <div class="catbar"><div class="catfill" id="catFill"></div></div>
+    <div class="items" id="items"></div>
+  </section>
+
+  <section class="view" id="view-fav">
+    <div class="storybar">
+      <button class="back" id="backHome2">⬅ الأقسام</button>
+      <div class="stitle">المفضلة</div>
+    </div>
+    <div class="items" id="favItems"></div>
+  </section>
+
+  <section class="view" id="view-support">
+    <div class="card">
+      <p class="sup-p">التطبيق <b>مجاني</b> بالكامل، بلا إعلانات ولا اشتراكات.</p>
+      <div class="sup-ways"><div>١) شارك التطبيق مع أهلك وأصحابك</div><div>٢) للقادرين: دعم تطوعي على الحساب التالي</div></div>
+      <div class="bank">
+        <div class="row"><div><div class="lbl">اسم المستفيد</div><div class="val">السيد ابراهيم السيد اسماعيل</div></div></div>
+        <div class="row"><div><div class="lbl">البنك</div><div class="val">مصرف الراجحي</div></div></div>
+        <div class="row"><div><div class="lbl">رقم الحساب</div><div class="val" dir="ltr">077010010006080450838</div></div><button class="cp" data-v="077010010006080450838">نسخ</button></div>
+        <div class="row"><div><div class="lbl">الآيبان (IBAN)</div><div class="val" dir="ltr">SA62 8000 0856 6080 1045 0838</div></div><button class="cp" data-v="SA62 8000 0856 6080 1045 0838">نسخ</button></div>
+      </div>
+      <button class="btn share" id="shareBtn">مشاركة التطبيق</button>
+    </div>
+    <p class="src-note">كل ذكر مكتوب بنصه، ومعه فضله ومصدره (البخاري، مسلم، أبو داود، الترمذي، ابن ماجه، وأحاديث صحيحة أخرى). الآيات مكتوبة باسم السورة ورقم الآية.</p>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="tab active" data-v="home">الأذكار</button>
+  <button class="tab" data-v="fav">المفضلة</button>
+  <button class="tab" data-v="support">دعم التطبيق</button>
+</nav>
+
+<script src="athkar.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
