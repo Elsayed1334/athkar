@@ -177,7 +177,7 @@ function fireNotif(){
   if(!('Notification' in window)||Notification.permission!=='granted')return;
   var w=window_(); if(!w)return;
   var k=todayKey()+'|'+w.id; if(lastNotif===k)return;
-  try{ new Notification('أذكار وأدعية يومية',{body:'حان وقت '+w.label,icon:'icon.png',tag:k}); lastNotif=k; save('ath_notif',k); }catch(e){}
+  try{ new Notification('زاد الذاكرين',{body:'حان وقت '+w.label,icon:'icon.png',tag:k}); lastNotif=k; save('ath_notif',k); }catch(e){}
 }
 fireNotif();
 setInterval(fireNotif,300000);
@@ -189,7 +189,7 @@ document.querySelectorAll('.cp').forEach(function(b){ b.onclick=function(){
 }});
 el('shareBtn').onclick=function(){
   var url='https://elsayed1334.github.io/athkar/';
-  if(navigator.share){navigator.share({title:'أذكار وأدعية يومية',text:'أذكار وأدعية يومية — مجاني بدون إعلانات',url:url}).catch(function(){})}
+  if(navigator.share){navigator.share({title:'زاد الذاكرين',text:'زاد الذاكرين — أذكار وأدعية يومية، مجاني بدون إعلانات',url:url}).catch(function(){})}
   else{try{navigator.clipboard.writeText(url)}catch(e){}; el('shareBtn').textContent='تم نسخ اللينك ✓'; setTimeout(function(){el('shareBtn').textContent='مشاركة التطبيق'},1600)}
 };
 var base=1000;
