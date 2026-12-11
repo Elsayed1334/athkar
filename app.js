@@ -253,26 +253,30 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{upda
 /* ---------- تشغيل صوت الأذكار من ملفات محلية + تشغيل متواصل ---------- */
 (function(){
   var have={}; (window.AUDIO_FILES||[]).forEach(function(k){ have[k]=1 });
-  var au=new Audio(), cur=null, auto=false;
+  var au=new Audio(), cur=null, auto=false, playing=false;
+  au.setAttribute('preload','none'); au.style.display='none'; document.body.appendChild(au);
   function keyOf(el){ var v=el.getAttribute('data-spk')||''; var p=v.split('|'); return p[0]+'-'+p[1]; }
   function icons(){
     var sp=document.querySelectorAll('[data-spk]');
     for(var i=0;i<sp.length;i++){
       var k=keyOf(sp[i]);
-      sp[i].textContent = (cur===k && !au.paused) ? '⏹' : '🔊';
+      sp[i].textContent = (cur===k && playing) ? '⏹' : '🔊';
     }
   }
-  function stopAll(){ auto=false; try{au.pause()}catch(e){} cur=null; icons(); }
+  function stopAll(){ auto=false; playing=false; try{au.pause()}catch(e){} cur=null; icons(); }
   function listIn(container){
     var out=[], sp=container.querySelectorAll('[data-spk]');
     for(var i=0;i<sp.length;i++) out.push(keyOf(sp[i]));
     return out;
   }
   function play(k){
-    cur=k; au.src='audio/'+k+'.mp3'; icons();
+    cur=k; playing=true; au.src='audio/'+k+'.mp3'; icons();
     var pr=au.play();
     if(pr&&pr.catch) pr.catch(function(){ stopAll(); });
   }
+  au.addEventListener('playing',icons);
+  au.addEventListener('pause',function(){ if(!au.ended){ playing=false; icons(); } });
+  au.addEventListener('error',function(){ stopAll(); });
   au.addEventListener('ended',function(){
     if(!auto){ stopAll(); return; }
     var items=document.querySelectorAll('#items .item');
@@ -288,7 +292,7 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{upda
     var k=keyOf(b);
     if(!have[k]) return;              /* مفيش ملف: نسيب السلوك القديم (صوت الجهاز) */
     e.stopPropagation(); e.preventDefault();
-    if(cur===k && !au.paused){ stopAll(); return }
+    if(cur===k && playing){ stopAll(); return }
     auto=true; play(k);
   },true);
   document.addEventListener('click',function(e){
