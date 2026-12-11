@@ -205,7 +205,8 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{upda
 (function(){
   var box=document.getElementById('scholarBody');
   if(!box) return;
-  var audio=null, cur=-1;
+  var audio=null, cur=-1, objurl=null;
+  function fmt(n){ if(!n) return ''; return n>=1048576 ? (n/1048576).toFixed(1)+' م.ب' : Math.round(n/1024)+' ك.ب'; }
   function stop(){
     if(audio){ try{audio.pause()}catch(e){} }
     cur=-1;
@@ -214,44 +215,100 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{upda
   }
   function render(){
     var list=window.SCHOLARS||[], h='';
-    h+='<p class="note">تسجيلات أدعية لشيوخ معروفين، مستوى الصوت موحّد. حقوق التسجيلات لأصحابها، والمصدر مكتوب لكل واحد.</p><div class="sch">';
+    h+='<p class="note">تسجيلات أدعية لشيوخ معروفين، مستوى الصوت موحّد. تقدر تحمّل أي دعاء وتشغّله بعد كده من غير نت.</p>';
+    h+='<div class="dlbar"><button class="dlall" id="dlAll">⬇ تحميل القسم كله</button><span class="dlused" id="dlUsed"></span><button class="dlclr" id="dlClear">مسح التحميلات</button></div>';
+    h+='<div class="sch">';
     for(var i=0;i<list.length;i++){
       var s=list[i];
-      h+='<div class="scard"><div class="sname">'+(s.name||'')+'</div><div class="stitle">'+(s.title||'')+'</div>'+
+      h+='<div class="scard" data-i="'+i+'"><div class="sname">'+(s.name||'')+'</div><div class="stitle">'+(s.title||'')+'</div>'+
          '<div class="srow"><button class="splay" data-play="'+i+'">▶ تشغيل</button>'+
+         '<button class="sdl" data-dl="'+i+'">⬇ تحميل</button>'+
+         '<span class="ssize" data-size="'+i+'"></span>'+
          '<a class="slink" href="'+(s.page||'#')+'" target="_blank" rel="noopener">المصدر</a></div></div>';
     }
     box.innerHTML=h+'</div>';
+    refresh();
   }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('[data-play]');
-    if(!b) return;
-    var i=+b.getAttribute('data-play'), list=window.SCHOLARS||[], s=list[i];
-    if(!s) return;
+  function refresh(){
+    var list=window.SCHOLARS||[];
+    list.forEach(function(s,i){
+      var btn=box.querySelector('[data-dl="'+i+'"]'), sz=box.querySelector('[data-size="'+i+'"]');
+      if(!btn) return;
+      DL.saved(s.file).then(function(n){
+        if(n){ btn.textContent='✓ محفوظ'; btn.classList.add('saved'); if(sz) sz.textContent=fmt(n); }
+        else {
+          btn.textContent='⬇ تحميل'; btn.classList.remove('saved');
+          DL.headSize(s.file).then(function(k){ if(sz && !sz.textContent) sz.textContent=fmt(k); });
+        }
+      });
+    });
+    DL.usedSpace().then(function(t){
+      var u=box.querySelector('#dlUsed');
+      if(u) u.textContent = t? ('المحمّل: '+fmt(t)) : '';
+    });
+  }
+  function play(i,b){
+    var s=(window.SCHOLARS||[])[i]; if(!s) return;
     if(cur===i && audio && !audio.paused){ stop(); return; }
     stop();
     if(!audio){ audio=new Audio(); audio.preload='none'; audio.addEventListener('ended',stop); }
     cur=i;
-    var srcs=[s.file,s.url].filter(Boolean), si=0;
-    function attempt(){
-      if(si>=srcs.length){ b.textContent='⚠ مش قادر يشغّل'; return; }
-      audio.src=srcs[si++];
-      b.textContent='⏸ إيقاف'; b.classList.add('on');
-      var pr=audio.play();
-      if(pr&&pr.catch) pr.catch(attempt);
+    b.textContent='⏸ إيقاف'; b.classList.add('on');
+    DL.objectUrl(s.file).then(function(u){
+      var srcs = u ? [u] : [s.file,s.url].filter(Boolean), si=0;
+      function attempt(){
+        if(si>=srcs.length){ b.textContent='⚠ مش قادر يشغّل'; return; }
+        audio.src=srcs[si++];
+        var pr=audio.play(); if(pr&&pr.catch) pr.catch(attempt);
+      }
+      audio.onerror=attempt; attempt();
+    });
+  }
+  document.addEventListener('click',function(e){
+    var p=e.target.closest&&e.target.closest('[data-play]');
+    if(p){ play(+p.getAttribute('data-play'),p); return; }
+    var d=e.target.closest&&e.target.closest('[data-dl]');
+    if(d){
+      var i=+d.getAttribute('data-dl'), s=(window.SCHOLARS||[])[i]; if(!s) return;
+      if(d.classList.contains('saved')) return;
+      d.disabled=true;
+      DL.download(s.file,s.file,function(g,t){
+        d.textContent = t? ('⏳ '+Math.round(g*100/t)+'%') : ('⏳ '+fmt(g));
+      }).then(function(){ d.disabled=false; refresh(); }).catch(function(){ d.disabled=false; d.textContent='⚠ فشل، جرّب تاني'; });
+      return;
     }
-    audio.onerror=attempt;
-    attempt();
+    var all=e.target.closest&&e.target.closest('#dlAll');
+    if(all){
+      var list=window.SCHOLARS||[], done=0, fail=0;
+      all.disabled=true;
+      function next(k){
+        if(k>=list.length){
+          all.textContent='✓ القسم محفوظ'; all.disabled=false; refresh(); return;
+        }
+        var s=list[k];
+        DL.saved(s.file).then(function(n){
+          if(n){ done++; all.textContent='⏳ '+done+'/'+list.length; return next(k+1); }
+          DL.download(s.file,s.file,function(g,t){
+            all.textContent='⏳ '+done+'/'+list.length+(t?(' · '+Math.round(g*100/t)+'%'):'');
+          }).then(function(){ done++; all.textContent='⏳ '+done+'/'+list.length; next(k+1); })
+            .catch(function(){ fail++; next(k+1); });
+        });
+      }
+      next(0);
+      return;
+    }
+    var clr=e.target.closest&&e.target.closest('#dlClear');
+    if(clr){
+      if(!confirm('مسح كل الملفات المحمّلة؟')) return;
+      DL.clearAll().then(function(){ render(); });
+    }
   });
   var tabs=document.querySelectorAll('.tab');
   for(var t=0;t<tabs.length;t++){
     (function(tab){
       if(tab.getAttribute('data-v')!=='scholars') return;
       var old=tab.onclick;
-      tab.onclick=function(ev){
-        if(old) old.call(tab,ev);
-        stop(); render();
-      };
+      tab.onclick=function(ev){ if(old) old.call(tab,ev); stop(); render(); };
     })(tabs[t]);
   }
   window.__renderScholars=render;

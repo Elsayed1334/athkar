@@ -108,3 +108,10 @@ main{padding:14px 14px 6px;max-width:760px;margin:0 auto}
 .splay{background:var(--accent);color:#fff;border:0;border-radius:11px;padding:8px 14px;font-family:inherit;font-size:12.5px;cursor:pointer}
 .splay.on{background:var(--gold);color:#16301f}
 .slink{font-size:11.5px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+.dlbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.dlbar button{border:0;border-radius:12px;padding:9px 12px;font-family:inherit;font-size:.82rem;cursor:pointer;background:#0f2b26;color:#fff}
+.dlbar .dlclr{background:#7a2a2a}
+.dlused{font-size:.75rem;opacity:.75}
+.srow .sdl{background:#0f2b26;color:#fff;border:0;border-radius:10px;padding:8px 10px;font-family:inherit;font-size:.78rem;cursor:pointer}
+.srow .sdl.saved{background:#1f6b4f}
+.ssize{font-size:.72rem;opacity:.65}
