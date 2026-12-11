@@ -214,7 +214,7 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{upda
   }
   function render(){
     var list=window.SCHOLARS||[], h='';
-    h+='<p class="note">تسجيلات أدعية لشيوخ معروفين، بتشتغل من أرشيف الإنترنت (archive.org) فمحتاجة إنترنت. حقوق التسجيلات لأصحابها، والمصدر مكتوب لكل واحد.</p><div class="sch">';
+    h+='<p class="note">تسجيلات أدعية لشيوخ معروفين، مستوى الصوت موحّد. حقوق التسجيلات لأصحابها، والمصدر مكتوب لكل واحد.</p><div class="sch">';
     for(var i=0;i<list.length;i++){
       var s=list[i];
       h+='<div class="scard"><div class="sname">'+(s.name||'')+'</div><div class="stitle">'+(s.title||'')+'</div>'+
@@ -231,10 +231,17 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{upda
     if(cur===i && audio && !audio.paused){ stop(); return; }
     stop();
     if(!audio){ audio=new Audio(); audio.preload='none'; audio.addEventListener('ended',stop); }
-    audio.src=s.url; cur=i;
-    b.textContent='⏸ إيقاف'; b.classList.add('on');
-    var pr=audio.play();
-    if(pr&&pr.catch) pr.catch(function(){ b.textContent='⚠ مش قادر يشغّل'; });
+    cur=i;
+    var srcs=[s.file,s.url].filter(Boolean), si=0;
+    function attempt(){
+      if(si>=srcs.length){ b.textContent='⚠ مش قادر يشغّل'; return; }
+      audio.src=srcs[si++];
+      b.textContent='⏸ إيقاف'; b.classList.add('on');
+      var pr=audio.play();
+      if(pr&&pr.catch) pr.catch(attempt);
+    }
+    audio.onerror=attempt;
+    attempt();
   });
   var tabs=document.querySelectorAll('.tab');
   for(var t=0;t<tabs.length;t++){
