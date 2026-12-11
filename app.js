@@ -227,3 +227,52 @@ el('statVisits').textContent=base.toLocaleString('en-US');
 renderHome();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){}); }
 })();
+
+/* ---------- أدعية الشيوخ (تشغيل من أرشيف الإنترنت) ---------- */
+(function(){
+  var box=document.getElementById('scholarBody');
+  if(!box) return;
+  var audio=null, cur=-1;
+  function stop(){
+    if(audio){ try{audio.pause()}catch(e){} }
+    cur=-1;
+    var bs=document.querySelectorAll('.splay');
+    for(var i=0;i<bs.length;i++){ bs[i].textContent='▶ تشغيل'; bs[i].classList.remove('on'); }
+  }
+  function render(){
+    var list=window.SCHOLARS||[], h='';
+    h+='<p class="note">تسجيلات أدعية لشيوخ معروفين، بتشتغل من أرشيف الإنترنت (archive.org) فمحتاجة إنترنت. حقوق التسجيلات لأصحابها، والمصدر مكتوب لكل واحد.</p><div class="sch">';
+    for(var i=0;i<list.length;i++){
+      var s=list[i];
+      h+='<div class="scard"><div class="sname">'+(s.name||'')+'</div><div class="stitle">'+(s.title||'')+'</div>'+
+         '<div class="srow"><button class="splay" data-play="'+i+'">▶ تشغيل</button>'+
+         '<a class="slink" href="'+(s.page||'#')+'" target="_blank" rel="noopener">المصدر</a></div></div>';
+    }
+    box.innerHTML=h+'</div>';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-play]');
+    if(!b) return;
+    var i=+b.getAttribute('data-play'), list=window.SCHOLARS||[], s=list[i];
+    if(!s) return;
+    if(cur===i && audio && !audio.paused){ stop(); return; }
+    stop();
+    if(!audio){ audio=new Audio(); audio.preload='none'; audio.addEventListener('ended',stop); }
+    audio.src=s.url; cur=i;
+    b.textContent='⏸ إيقاف'; b.classList.add('on');
+    var pr=audio.play();
+    if(pr&&pr.catch) pr.catch(function(){ b.textContent='⚠ مش قادر يشغّل'; });
+  });
+  var tabs=document.querySelectorAll('.tab');
+  for(var t=0;t<tabs.length;t++){
+    (function(tab){
+      if(tab.getAttribute('data-v')!=='scholars') return;
+      var old=tab.onclick;
+      tab.onclick=function(ev){
+        if(old) old.call(tab,ev);
+        stop(); render();
+      };
+    })(tabs[t]);
+  }
+  window.__renderScholars=render;
+})();
