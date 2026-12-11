@@ -88,33 +88,6 @@ function renderFav(){
   el('favItems').innerHTML=h||'<p class="empty">مفيش أذكار في المفضلة لسه. اضغط النجمة ☆ جنب أي ذكر يتحفظ هنا.</p>';
 }
 
-/* ---------- أدعية الشيوخ ---------- */
-var shAudio=null, shIdx=-1;
-function renderScholars(){
-  var h='<p class="note">تسجيلات أدعية لشيوخ معروفين، بتتشغّل من أرشيف الإنترنت (archive.org) فمحتاجة إنترنت. حقوق التسجيلات لأصحابها والمصدر مذكور لكل واحد.</p><div class="sch">';
-  (window.SCHOLARS||[]).forEach(function(s,i){
-    h+='<div class="scard"><div class="sname">'+s.name+'</div><div class="stitle">'+(s.title||'')+'</div>'+
-       '<div class="srow"><button class="splay" data-play="'+i+'">▶ تشغيل</button><a class="slink" href="'+s.page+'" target="_blank" rel="noopener">المصدر</a></div></div>';
-  });
-  h+='</div>';
-  el('scholarBody').innerHTML=h;
-}
-function stopScholar(){
-  if(shAudio){ try{shAudio.pause()}catch(e){} }
-  shIdx=-1;
-  document.querySelectorAll('.splay').forEach(function(b){ b.textContent='▶ تشغيل'; b.classList.remove('on') });
-}
-document.addEventListener('click',function(e){
-  var b=e.target.closest&&e.target.closest('[data-play]'); if(!b) return;
-  var i=+b.dataset.play, s=(window.SCHOLARS||[])[i]; if(!s) return;
-  if(shIdx===i && shAudio && !shAudio.paused){ stopScholar(); return }
-  stopScholar();
-  if(!shAudio){ shAudio=new Audio(); shAudio.preload='none'; shAudio.addEventListener('ended',stopScholar); }
-  shAudio.src=s.url; shIdx=i;
-  b.textContent='⏸ إيقاف'; b.classList.add('on');
-  var pr=shAudio.play(); if(pr&&pr.catch) pr.catch(function(){ b.textContent='⚠ مش قادر يشغّل'; });
-});
-
 /* ---------- تفاعل ---------- */
 function findCat(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i];return null}
 function findItem(k){var p=k.split('|');var c=findCat(p[0]);if(!c)return null;return {c:c,idx:+p[1],it:c.items[+p[1]]}}
