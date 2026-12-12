@@ -33,26 +33,6 @@ window.SCHOLARS=[
 },
 {
 "name": "سعد الغامدي",
-"title": "القرآن الكريم سعد الغامدي",
-"file": "https://archive.org/download/quran-alghamdi/003-SouratAliImran.ogg",
-"url": "https://archive.org/serve/quran-alghamdi/003-SouratAliImran.ogg",
-"page": "https://archive.org/details/quran-alghamdi",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 3942,
-"remote": true
-},
-{
-"name": "سعد الغامدي",
-"title": "القرآن الكريم سعد الغامدي",
-"file": "https://archive.org/download/quran-alghamdi/003-SouratAliImran_64kb.mp3",
-"url": "https://archive.org/serve/quran-alghamdi/003-SouratAliImran_64kb.mp3",
-"page": "https://archive.org/details/quran-alghamdi",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 3942,
-"remote": true
-},
-{
-"name": "سعد الغامدي",
 "title": "الجزرية بصوت سعد الغامدي",
 "file": "https://archive.org/download/20240229_20240229_0022/001%20%201%20%20%D9%85%D8%AA%D9%86%20%D8%A7%D9%84%D8%AC%D8%B2%D8%B1%D9%8A%D8%A9%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A.mp3",
 "url": "https://archive.org/serve/20240229_20240229_0022/001%20%201%20%20%D9%85%D8%AA%D9%86%20%D8%A7%D9%84%D8%AC%D8%B2%D8%B1%D9%8A%D8%A9%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A.mp3",
@@ -109,26 +89,6 @@ window.SCHOLARS=[
 "page": "https://archive.org/details/20230916_647",
 "license": "https://creativecommons.org/publicdomain/mark/1.0/",
 "dur": 236,
-"remote": true
-},
-{
-"name": "سعد الغامدي",
-"title": "مصحف سعد الغامدي معلم مع الترديد ل الأطفال مقسم صفحات كامل بجودة عالية",
-"file": "https://archive.org/download/bouzroud-toufik_20241007/001-Alfatihah.mp3",
-"url": "https://archive.org/serve/bouzroud-toufik_20241007/001-Alfatihah.mp3",
-"page": "https://archive.org/details/bouzroud-toufik_20241007",
-"license": "https://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 84,
-"remote": true
-},
-{
-"name": "سعد الغامدي",
-"title": "مصحف سعد الغامدي معلم مع الترديد ل الأطفال مقسم صفحات كامل بجودة عالية",
-"file": "https://archive.org/download/bouzroud-toufik_20241007/002-albaqarah.mp3",
-"url": "https://archive.org/serve/bouzroud-toufik_20241007/002-albaqarah.mp3",
-"page": "https://archive.org/details/bouzroud-toufik_20241007",
-"license": "https://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 113,
 "remote": true
 },
 {
@@ -203,26 +163,6 @@ window.SCHOLARS=[
 },
 {
 "name": "سعد الغامدي",
-"title": "{ سورة الكهف } سعد الغامدي",
-"file": "https://archive.org/download/mohamedkal608_gmail/%7B%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%87%D9%81%20%7D%20%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A.mp3",
-"url": "https://archive.org/serve/mohamedkal608_gmail/%7B%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%87%D9%81%20%7D%20%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A.mp3",
-"page": "https://archive.org/details/mohamedkal608_gmail",
-"license": "http://creativecommons.org/publicdomain/zero/1.0/",
-"dur": 1785,
-"remote": true
-},
-{
-"name": "سعد الغامدي",
-"title": "{ سورة الكهف } سعد الغامدي",
-"file": "https://archive.org/download/mohamedkal608_gmail/%7B%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%87%D9%81%20%7D%20%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A.ogg",
-"url": "https://archive.org/serve/mohamedkal608_gmail/%7B%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%87%D9%81%20%7D%20%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A.ogg",
-"page": "https://archive.org/details/mohamedkal608_gmail",
-"license": "http://creativecommons.org/publicdomain/zero/1.0/",
-"dur": 1785,
-"remote": true
-},
-{
-"name": "سعد الغامدي",
 "title": "تحفة الاطفال سعد الغامدي",
 "file": "https://archive.org/download/20231118_20231118_1530/001%20%20%20%D9%85%D8%AA%D9%86%20%D8%AA%D8%AD%D9%81%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A.mp3",
 "url": "https://archive.org/serve/20231118_20231118_1530/001%20%20%20%D9%85%D8%AA%D9%86%20%D8%AA%D8%AD%D9%81%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A.mp3",
@@ -243,72 +183,12 @@ window.SCHOLARS=[
 },
 {
 "name": "سعد الغامدي",
-"title": "الشيخ سعد الغامدي الواقعة سورة الملك وسوره النساء والصافات وسوره مريم",
-"file": "https://archive.org/download/20240310_20240310_1837/004%20%20%20%204%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A1%20%28%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%29%20%20%27Sheikh%20Saad%20Al%20Ghamdi%20-%20Surat%20An%20Nisa.mp3",
-"url": "https://archive.org/serve/20240310_20240310_1837/004%20%20%20%204%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A1%20%28%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%29%20%20%27Sheikh%20Saad%20Al%20Ghamdi%20-%20Surat%20An%20Nisa.mp3",
-"page": "https://archive.org/details/20240310_20240310_1837",
-"license": "https://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 4391,
-"remote": true
-},
-{
-"name": "سعد الغامدي",
-"title": "الشيخ سعد الغامدي الواقعة سورة الملك وسوره النساء والصافات وسوره مريم",
-"file": "https://archive.org/download/20240310_20240310_1837/019%20%20%20%20%2019%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20%28%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%29%20%20Sheikh%20Saad%20Al%20Ghamdi%20-%20Surat%20Maryam.mp3",
-"url": "https://archive.org/serve/20240310_20240310_1837/019%20%20%20%20%2019%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20%28%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%29%20%20Sheikh%20Saad%20Al%20Ghamdi%20-%20Surat%20Maryam.mp3",
-"page": "https://archive.org/details/20240310_20240310_1837",
-"license": "https://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 1059,
-"remote": true
-},
-{
-"name": "سعد الغامدي",
-"title": "الشيخ سعد الغامدي الواقعة سورة الملك وسوره النساء والصافات وسوره مريم",
-"file": "https://archive.org/download/20230915_20230915_2324/004%20%20%20%204%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A1%20%28%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%29%20%20%27Sheikh%20Saad%20Al%20Ghamdi%20-%20Surat%20An%20Nisa.mp3",
-"url": "https://archive.org/serve/20230915_20230915_2324/004%20%20%20%204%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A1%20%28%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%29%20%20%27Sheikh%20Saad%20Al%20Ghamdi%20-%20Surat%20An%20Nisa.mp3",
-"page": "https://archive.org/details/20230915_20230915_2324",
-"license": "https://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 4391,
-"remote": true
-},
-{
-"name": "سعد الغامدي",
-"title": "الشيخ سعد الغامدي الواقعة سورة الملك وسوره النساء والصافات وسوره مريم",
-"file": "https://archive.org/download/20230915_20230915_2324/019%20%20%20%20%2019%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20%28%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%29%20%20Sheikh%20Saad%20Al%20Ghamdi%20-%20Surat%20Maryam.mp3",
-"url": "https://archive.org/serve/20230915_20230915_2324/019%20%20%20%20%2019%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20%28%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%29%20%20Sheikh%20Saad%20Al%20Ghamdi%20-%20Surat%20Maryam.mp3",
-"page": "https://archive.org/details/20230915_20230915_2324",
-"license": "https://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 1059,
-"remote": true
-},
-{
-"name": "سعد الغامدي",
 "title": "تحفة الاطفال سعد الغامدي",
 "file": "https://archive.org/download/20240514_20240514_1448/001%20%20%20%D9%85%D8%AA%D9%86%20%D8%AA%D8%AD%D9%81%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A.mp3",
 "url": "https://archive.org/serve/20240514_20240514_1448/001%20%20%20%D9%85%D8%AA%D9%86%20%D8%AA%D8%AD%D9%81%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A.mp3",
 "page": "https://archive.org/details/20240514_20240514_1448",
 "license": "https://creativecommons.org/publicdomain/mark/1.0/",
 "dur": 532,
-"remote": true
-},
-{
-"name": "ماهر المعيقلي",
-"title": "سورة مريم ماهر المعيقلي تلاوة خاشعه",
-"file": "https://archive.org/download/Lost_sense1_hotmail_20140209/%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20-%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A%20---%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D9%87.mp3",
-"url": "https://archive.org/serve/Lost_sense1_hotmail_20140209/%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20-%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A%20---%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D9%87.mp3",
-"page": "https://archive.org/details/Lost_sense1_hotmail_20140209",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 1098,
-"remote": true
-},
-{
-"name": "ماهر المعيقلي",
-"title": "سورة مريم ماهر المعيقلي تلاوة خاشعه",
-"file": "https://archive.org/download/Lost_sense1_hotmail_20140209/%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20-%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A%20---%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D9%87.ogg",
-"url": "https://archive.org/serve/Lost_sense1_hotmail_20140209/%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20-%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A%20---%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D9%87.ogg",
-"page": "https://archive.org/details/Lost_sense1_hotmail_20140209",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 1068,
 "remote": true
 },
 {
@@ -363,42 +243,12 @@ window.SCHOLARS=[
 },
 {
 "name": "ماهر المعيقلي",
-"title": "سورة مريم ماهر المعيقلي تلاوة خاشعه",
-"file": "https://archive.org/download/Quran_Karim24h_hotmail_20140330_1522/%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20-%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A%20---%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D9%87.mp3",
-"url": "https://archive.org/serve/Quran_Karim24h_hotmail_20140330_1522/%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20-%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A%20---%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D9%87.mp3",
-"page": "https://archive.org/details/Quran_Karim24h_hotmail_20140330_1522",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 1098,
-"remote": true
-},
-{
-"name": "ماهر المعيقلي",
-"title": "سورة مريم ماهر المعيقلي تلاوة خاشعه",
-"file": "https://archive.org/download/Quran_Karim24h_hotmail_20140330_1522/%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20-%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A%20---%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D9%87.ogg",
-"url": "https://archive.org/serve/Quran_Karim24h_hotmail_20140330_1522/%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20-%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A%20---%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D9%87.ogg",
-"page": "https://archive.org/details/Quran_Karim24h_hotmail_20140330_1522",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 1068,
-"remote": true
-},
-{
-"name": "ماهر المعيقلي",
 "title": "دعاء القنوت ليلة 19 رمضان عام 1438 للشيخ ماهر المعيقلي",
 "file": "https://archive.org/download/19-1438/%D8%AF%D8%B9%D8%A7%D8%A1%20%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%AA%20%D9%84%D9%8A%D9%84%D8%A9%2019%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%20%D8%B9%D8%A7%D9%85%201438%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A.mp3",
 "url": "https://archive.org/serve/19-1438/%D8%AF%D8%B9%D8%A7%D8%A1%20%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%AA%20%D9%84%D9%8A%D9%84%D8%A9%2019%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%20%D8%B9%D8%A7%D9%85%201438%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A.mp3",
 "page": "https://archive.org/details/19-1438",
 "license": "https://creativecommons.org/licenses/by-sa/4.0/",
 "dur": 480,
-"remote": true
-},
-{
-"name": "ماهر المعيقلي",
-"title": "أواخر سورة الفتح بصوت الشيخ ماهر المعيقلي من صلاة المغرب 15 رجب عام 14",
-"file": "https://archive.org/download/720-30-3.78-nov-102021/SheikhMu%27ayqali_Maghrib_7-30-07%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%AA%D8%AD.mp3",
-"url": "https://archive.org/serve/720-30-3.78-nov-102021/SheikhMu%27ayqali_Maghrib_7-30-07%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%AA%D8%AD.mp3",
-"page": "https://archive.org/details/720-30-3.78-nov-102021",
-"license": "https://creativecommons.org/licenses/by-sa/4.0/",
-"dur": 147,
 "remote": true
 },
 {
@@ -433,26 +283,6 @@ window.SCHOLARS=[
 },
 {
 "name": "سعود الشريم",
-"title": "تلاوة خاشعة بصوت الشيخ سعود الشريم",
-"file": "https://archive.org/download/Quran_Karim24h_hotmail_20140330/%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D8%A9%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%85.mp3",
-"url": "https://archive.org/serve/Quran_Karim24h_hotmail_20140330/%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D8%A9%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%85.mp3",
-"page": "https://archive.org/details/Quran_Karim24h_hotmail_20140330",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 137,
-"remote": true
-},
-{
-"name": "سعود الشريم",
-"title": "تلاوة خاشعة بصوت الشيخ سعود الشريم",
-"file": "https://archive.org/download/Quran_Karim24h_hotmail_20140330/%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D8%A9%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%85.ogg",
-"url": "https://archive.org/serve/Quran_Karim24h_hotmail_20140330/%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D8%A9%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%85.ogg",
-"page": "https://archive.org/details/Quran_Karim24h_hotmail_20140330",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 137,
-"remote": true
-},
-{
-"name": "سعود الشريم",
 "title": "دعاء الشيخ سعود الشريم",
 "file": "https://archive.org/download/20240310_20240310_1824/001%20%20%D8%A7%D8%AC%D9%85%D9%84%20%D8%A7%D9%84%D8%A7%D8%AF%D8%B9%D9%8A%D8%A9%20%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A7%D9%84%D8%AD%D8%B1%D9%85%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%85.mp3",
 "url": "https://archive.org/serve/20240310_20240310_1824/001%20%20%D8%A7%D8%AC%D9%85%D9%84%20%D8%A7%D9%84%D8%A7%D8%AF%D8%B9%D9%8A%D8%A9%20%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A7%D9%84%D8%AD%D8%B1%D9%85%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%85.mp3",
@@ -469,16 +299,6 @@ window.SCHOLARS=[
 "page": "https://archive.org/details/20240310_20240310_1824",
 "license": "https://creativecommons.org/publicdomain/mark/1.0/",
 "dur": 1210,
-"remote": true
-},
-{
-"name": "سعود الشريم",
-"title": "سورة آل عمران ـ1_136 ـ الشيخ سعود الشريم",
-"file": "https://archive.org/download/ALImran_beautiful_recitation_shuraym/AL_Imran%201_136.ogg",
-"url": "https://archive.org/serve/ALImran_beautiful_recitation_shuraym/AL_Imran%201_136.ogg",
-"page": "https://archive.org/details/ALImran_beautiful_recitation_shuraym",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 2015,
 "remote": true
 },
 {
@@ -519,16 +339,6 @@ window.SCHOLARS=[
 "page": "https://archive.org/details/20230915_20230915_2348",
 "license": "https://creativecommons.org/publicdomain/mark/1.0/",
 "dur": 1210,
-"remote": true
-},
-{
-"name": "سعود الشريم",
-"title": "تلاوة الشيخ سعود الشريم من سورة الشعراء تراويح رمضان 1436ه‍",
-"file": "https://archive.org/download/surat-al-shuraa-al-shureem-mp-3/surat%20al%20shuraa%20al%20shureem%20mp3.mp3",
-"url": "https://archive.org/serve/surat-al-shuraa-al-shureem-mp-3/surat%20al%20shuraa%20al%20shureem%20mp3.mp3",
-"page": "https://archive.org/details/surat-al-shuraa-al-shureem-mp-3",
-"license": "https://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 614,
 "remote": true
 },
 {
@@ -629,36 +439,6 @@ window.SCHOLARS=[
 "page": "https://archive.org/details/20240310_20240310_1614",
 "license": "https://creativecommons.org/publicdomain/mark/1.0/",
 "dur": 710,
-"remote": true
-},
-{
-"name": "مشاري العفاسي",
-"title": "مصحف مشاري العفاسي مقسم صفحات رواية حفص بالتوسط 1445 عام 2024 128 ك ب",
-"file": "https://archive.org/download/toufikbouzroud_20241115_1709/001-1-ALFATIHAH.mp3",
-"url": "https://archive.org/serve/toufikbouzroud_20241115_1709/001-1-ALFATIHAH.mp3",
-"page": "https://archive.org/details/toufikbouzroud_20241115_1709",
-"license": "https://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 67,
-"remote": true
-},
-{
-"name": "مشاري العفاسي",
-"title": "مصحف مشاري العفاسي مقسم صفحات رواية حفص بالتوسط 1445 عام 2024 128 ك ب",
-"file": "https://archive.org/download/toufikbouzroud_20241115_1709/002-ALBAQARAH.mp3",
-"url": "https://archive.org/serve/toufikbouzroud_20241115_1709/002-ALBAQARAH.mp3",
-"page": "https://archive.org/details/toufikbouzroud_20241115_1709",
-"license": "https://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 83,
-"remote": true
-},
-{
-"name": "مشاري العفاسي",
-"title": "مصحف مشاري العفاسي مقسم صفحات 2024 عام 1445 رواية إبن ذكوان 128 ك ب",
-"file": "https://archive.org/download/toufikbouzroud_20241115/001-1-ALFATIHAH.mp3",
-"url": "https://archive.org/serve/toufikbouzroud_20241115/001-1-ALFATIHAH.mp3",
-"page": "https://archive.org/details/toufikbouzroud_20241115",
-"license": "https://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 68,
 "remote": true
 },
 {
@@ -789,16 +569,6 @@ window.SCHOLARS=[
 "page": "https://archive.org/details/20230915_20230915_2321",
 "license": "https://creativecommons.org/publicdomain/mark/1.0/",
 "dur": 1432,
-"remote": true
-},
-{
-"name": "صالح المغامسي",
-"title": "خطبة الجمعة للشيخ صالح المغامسي عن فضل عشر الأول من ذي الحجة",
-"file": "https://archive.org/download/131004002/131004_002.ogg",
-"url": "https://archive.org/serve/131004002/131004_002.ogg",
-"page": "https://archive.org/details/131004002",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"dur": 1342,
 "remote": true
 }
 ];
