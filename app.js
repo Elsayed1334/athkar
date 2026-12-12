@@ -363,7 +363,7 @@ function makeSoundSection(cfg){
   (window.__soundStops=window.__soundStops||[]).push(stop);
   return {render:render,stop:stop};
 }
-var secSch=makeSoundSection({body:'scholarBody',list:'SCHOLARS',tab:'scholars',note:'تسجيلات أدعية لشيوخ معروفين. كل تسجيل مكتوب معاه مصدره وترخيصه، وتقدر تحمّله وتشغّله بعد كده من غير نت.'});
+var secSch=makeSoundSection({body:'scholarBody',list:'SCHOLARS',tab:'scholars',note:'تسجيلات أدعية لشيوخ معروفين. كل تسجيل مكتوب معاه مصدره وترخيصه. اللي عليه شارة «من الأرشيف» بيتشغّل مباشرة من أرشيف الإنترنت، والباقي تقدر تحمّله وتشغّله بعد كده من غير نت.'});
 var secAbt=makeSoundSection({body:'abtahelBody',list:'ABTAHEL',tab:'abtahel',links:'ABTAHEL_LINKS',countPrefix:'ابتهال',note:'ابتهالات للمبتهلين الكبار. اضغط على الكارت نفسه يشتغل. كل ابتهال مكتوب معاه مصدره وترخيصه من أرشيف الإنترنت، وتقدر تحمّله وتشغّله بعد كده من غير نت.'});
 window.__renderScholars=secSch?secSch.render:null;
 if(el('backFromSch'))el('backFromSch').onclick=function(){ if(secSch)secSch.stop(); renderHome(); show('home'); };
