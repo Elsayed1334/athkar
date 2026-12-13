@@ -61,7 +61,6 @@ function itemHTML(c,idx){
     '<div class="ifoot">'+
       '<button class="cnt'+(isDone?' fin':'')+'" data-cnt="'+k+'">'+(isDone?'✓':(it.n-(n%it.n||0))||it.n)+'</button>'+
       '<div class="cntlbl">'+(isDone?'تم بحمد الله':'اضغط العدّاد · '+(n)+'/'+it.n)+'</div>'+
-      '<button class="spk" data-spk="'+k+'">🔊</button>'+
     '</div></article>';
 }
 
@@ -93,7 +92,7 @@ function findCat(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CAT
 function findItem(k){var p=k.split('|');var c=findCat(p[0]);if(!c)return null;return {c:c,idx:+p[1],it:c.items[+p[1]]}}
 
 document.addEventListener('click',function(e){
-  var t=e.target.closest?e.target.closest('[data-cat],[data-cnt],[data-fav],[data-spk]'):null;
+  var t=e.target.closest?e.target.closest('[data-cat],[data-cnt],[data-fav]'):null;
   if(!t)return;
   if(t.dataset.cat){ renderCat(t.dataset.cat); return }
   if(t.dataset.cnt){
@@ -118,17 +117,7 @@ document.addEventListener('click',function(e){
     t.textContent=on?'★':'☆'; t.classList.toggle('on',on);
     return;
   }
-  if(t.dataset.spk){
-    var ff=findItem(t.dataset.spk); if(!ff)return;
-    if(speaking){stopSpeak();t.textContent='🔊'} else {speak(ff.it.t+(ff.it.f?' — '+ff.it.f:''));t.textContent='⏹'}
-    return;
-  }
 });
-document.addEventListener('click',function(e){
-  if(speaking && !(e.target.closest&&e.target.closest('[data-spk]'))){stopSpeak();
-    var sp=document.querySelectorAll('.spk');for(var i=0;i<sp.length;i++)sp[i].textContent='🔊';}
-},true);
-
 document.querySelectorAll('.tab').forEach(function(b){ b.onclick=function(){
   (window.__soundStops||[]).forEach(function(f){try{f()}catch(e){}});
   if(b.dataset.v==='fav')renderFav();
@@ -368,55 +357,3 @@ var secAbt=makeSoundSection({body:'abtahelBody',list:'ABTAHEL',tab:'abtahel',lin
 window.__renderScholars=secSch?secSch.render:null;
 if(el('backFromSch'))el('backFromSch').onclick=function(){ if(secSch)secSch.stop(); renderHome(); show('home'); };
 if(el('backFromAbt'))el('backFromAbt').onclick=function(){ if(secAbt)secAbt.stop(); renderHome(); show('home'); };
-
-/* ---------- تشغيل صوت الأذكار من ملفات محلية + تشغيل متواصل ---------- */
-(function(){
-  var have={}; (window.AUDIO_FILES||[]).forEach(function(k){ have[k]=1 });
-  var au=new Audio(), cur=null, auto=false, playing=false;
-  au.setAttribute('preload','none'); au.style.display='none'; document.body.appendChild(au);
-  function keyOf(el){ var v=el.getAttribute('data-spk')||''; var p=v.split('|'); return p[0]+'-'+p[1]; }
-  function icons(){
-    var sp=document.querySelectorAll('[data-spk]');
-    for(var i=0;i<sp.length;i++){
-      var k=keyOf(sp[i]);
-      sp[i].textContent = (cur===k && playing) ? '⏹' : '🔊';
-    }
-  }
-  function stopAll(){ auto=false; playing=false; try{au.pause()}catch(e){} cur=null; icons(); }
-  function listIn(container){
-    var out=[], sp=container.querySelectorAll('[data-spk]');
-    for(var i=0;i<sp.length;i++) out.push(keyOf(sp[i]));
-    return out;
-  }
-  function play(k){
-    cur=k; playing=true; au.src='audio/'+k+'.mp3'; icons();
-    var pr=au.play();
-    if(pr&&pr.catch) pr.catch(function(){ stopAll(); });
-  }
-  au.addEventListener('playing',icons);
-  au.addEventListener('pause',function(){ if(!au.ended){ playing=false; icons(); } });
-  au.addEventListener('error',function(){ stopAll(); });
-  au.addEventListener('ended',function(){
-    if(!auto){ stopAll(); return; }
-    var items=document.querySelectorAll('#items .item');
-    if(!items.length){ stopAll(); return; }
-    var list=listIn(document.getElementById('items'));
-    var i=list.indexOf(cur);
-    for(var j=i+1;j<list.length;j++){ if(have[list[j]]){ play(list[j]); return } }
-    stopAll();
-  });
-  document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('[data-spk]');
-    if(!b) return;
-    var k=keyOf(b);
-    if(!have[k]) return;              /* مفيش ملف: نسيب السلوك القديم (صوت الجهاز) */
-    e.stopPropagation(); e.preventDefault();
-    if(cur===k && playing){ stopAll(); return }
-    auto=true; play(k);
-  },true);
-  document.addEventListener('click',function(e){
-    if(cur && !(e.target.closest&&e.target.closest('[data-spk]'))){
-      if(e.target.closest&&e.target.closest('.tab,.ccard,.back')) stopAll();
-    }
-  },true);
-})();
