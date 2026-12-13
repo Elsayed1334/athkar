@@ -15,7 +15,7 @@ h1{font-size:1.25rem;margin:10px 0 4px}
 .sub{color:#a9bcae;font-size:.9rem;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .card{background:#132119;border:1px solid #23402f;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#1a2a21}
+.card img{width:100%;aspect-ratio:9/16;object-fit:contain;background:#0a120e;display:block;background:#1a2a21}
 .cbody{padding:8px;display:flex;flex-direction:column;gap:6px}
 .ctext{font-size:.8rem;line-height:1.5;max-height:3em;overflow:hidden;color:#e8f0e4}
 .tags{font-size:.68rem;color:#9fb3a5}
@@ -45,7 +45,7 @@ function render(){
   for(var i=s;i<e;i++){
     var it=items[i];
     var c=el('div','card');
-    var img=document.createElement('img'); img.loading='lazy'; img.decoding='async'; img.src=it.sq; img.alt=it.text.slice(0,60); c.appendChild(img);
+    var img=document.createElement('img'); img.loading='lazy'; img.decoding='async'; img.src=it.img; img.alt=it.text.slice(0,60); c.appendChild(img);
     var b=el('div','cbody');
     b.appendChild(el('div','ctext',it.text));
     b.appendChild(el('div','tags',it.cat+(it.src?(' · '+it.src):'')));
