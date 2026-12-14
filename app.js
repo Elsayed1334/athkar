@@ -183,9 +183,6 @@ el('shareBtn').onclick=function(){
   if(navigator.share){navigator.share({title:'زاد الذاكرين',text:'زاد الذاكرين — أذكار وأدعية يومية، مجاني بدون إعلانات',url:url}).catch(function(){})}
   else{try{navigator.clipboard.writeText(url)}catch(e){}; el('shareBtn').textContent='تم نسخ اللينك ✓'; setTimeout(function(){el('shareBtn').textContent='مشاركة التطبيق'},1600)}
 };
-var base=1000;
-try{ var v=parseInt(localStorage.getItem('ath_visits')||'0',10)+1; localStorage.setItem('ath_visits',v); base+=v; }catch(e){}
-el('statVisits').textContent=base.toLocaleString('en-US');
 
 renderHome();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){}); }
