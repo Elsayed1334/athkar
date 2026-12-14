@@ -191,6 +191,55 @@ renderHome();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){}); }
 })();
 
+/* ---------- قسم الخلفيات ---------- */
+(function(){
+  var W={items:null,page:0,PAGE:12};
+  function $(i){return document.getElementById(i)}
+  function render(){
+    var g=$('wallGrid'); if(!g)return;
+    var it=W.items||[], st=W.page*W.PAGE, en=Math.min(st+W.PAGE,it.length), h='';
+    for(var i=st;i<en;i++){
+      var w=it[i], t=String(w.text||'');
+      h+='<div class="wcard"><img loading="lazy" decoding="async" src="'+w.img+'" alt="خلفية: '+t.slice(0,40)+'">'
+       +'<div class="wbody"><div class="wtxt">'+t+'</div><div class="wmeta">'+(w.cat||'')+(w.src?' · '+w.src:'')+'</div>'
+       +'<div class="wbtns"><a href="'+w.img+'" download="'+w.id+'.jpg" target="_blank" rel="noopener">⬇ تحميل</a>'
+       +'<button data-wshare="'+w.img+'">↗ مشاركة</button></div></div></div>';
+    }
+    g.innerHTML=h;
+    if($('wInfo'))$('wInfo').textContent=(W.page+1)+' / '+Math.max(1,Math.ceil(it.length/W.PAGE));
+    if($('wallCnt'))$('wallCnt').textContent=it.length+' خلفية';
+  }
+  function load(){
+    if(W.items){ render(); return }
+    fetch('wall/items.json').then(function(r){return r.json()}).then(function(d){ W.items=d||[]; render(); })
+    .catch(function(){ var g=$('wallGrid'); if(g)g.innerHTML='<p class="src-note">مش قادر يحمّل الخلفيات دلوقتي. اتأكد من النت وجرّب تاني.</p>'; });
+  }
+  function openWall(){
+    var vs=document.querySelectorAll('.view'); for(var i=0;i<vs.length;i++)vs[i].classList.remove('active');
+    var t=$('view-wall'); if(t)t.classList.add('active');
+    var tabs=document.querySelectorAll('.tab');
+    for(var j=0;j<tabs.length;j++)tabs[j].classList.toggle('active',tabs[j].getAttribute('data-v')==='wall');
+    window.scrollTo(0,0); load();
+  }
+  window.__openWall=openWall;
+  document.addEventListener('click',function(e){
+    var el2=e.target;
+    if(el2.closest&&el2.closest('.tab[data-v="wall"]')){ setTimeout(load,0); return }
+    if(el2.closest&&el2.closest('[data-gowall]')){ e.preventDefault(); openWall(); return }
+    var sh=el2.closest&&el2.closest('[data-wshare]');
+    if(sh){
+      var u=sh.getAttribute('data-wshare');
+      if(navigator.share){ navigator.share({title:'خلفية من زاد الذاكرين',url:u}).catch(function(){}); }
+      else if(navigator.clipboard){ navigator.clipboard.writeText(u).then(function(){ sh.textContent='✓ اتنسخ'; setTimeout(function(){sh.textContent='↗ مشاركة'},1500); }); }
+    }
+  },true);
+  var p=$('wPrev'), n=$('wNext');
+  if(p)p.onclick=function(){ if(W.page>0){W.page--;render();window.scrollTo({top:0,behavior:'smooth'});} };
+  if(n)n.onclick=function(){ if(W.items && (W.page+1)*W.PAGE<W.items.length){W.page++;render();window.scrollTo({top:0,behavior:'smooth'});} };
+  var q=(location.search||'')+(location.hash||'');
+  if(/wall/.test(q)){ setTimeout(openWall,0); }
+})();
+
 /* ---------- أدعية الشيوخ (تشغيل من أرشيف الإنترنت) ---------- */
 function makeSoundSection(cfg){
   var box=document.getElementById(cfg.body);
@@ -357,51 +406,3 @@ var secAbt=makeSoundSection({body:'abtahelBody',list:'ABTAHEL',tab:'abtahel',lin
 window.__renderScholars=secSch?secSch.render:null;
 if(el('backFromSch'))el('backFromSch').onclick=function(){ if(secSch)secSch.stop(); renderHome(); show('home'); };
 if(el('backFromAbt'))el('backFromAbt').onclick=function(){ if(secAbt)secAbt.stop(); renderHome(); show('home'); };
-/* ---------- قسم الخلفيات ---------- */
-(function(){
-  var W={items:null,page:0,PAGE:12};
-  function $(i){return document.getElementById(i)}
-  function render(){
-    var g=$('wallGrid'); if(!g)return;
-    var it=W.items||[], st=W.page*W.PAGE, en=Math.min(st+W.PAGE,it.length), h='';
-    for(var i=st;i<en;i++){
-      var w=it[i], t=String(w.text||'');
-      h+='<div class="wcard"><img loading="lazy" decoding="async" src="'+w.img+'" alt="خلفية: '+t.slice(0,40)+'">'
-       +'<div class="wbody"><div class="wtxt">'+t+'</div><div class="wmeta">'+(w.cat||'')+(w.src?' · '+w.src:'')+'</div>'
-       +'<div class="wbtns"><a href="'+w.img+'" download="'+w.id+'.jpg" target="_blank" rel="noopener">⬇ تحميل</a>'
-       +'<button data-wshare="'+w.img+'">↗ مشاركة</button></div></div></div>';
-    }
-    g.innerHTML=h;
-    if($('wInfo'))$('wInfo').textContent=(W.page+1)+' / '+Math.max(1,Math.ceil(it.length/W.PAGE));
-    if($('wallCnt'))$('wallCnt').textContent=it.length+' خلفية';
-  }
-  function load(){
-    if(W.items){ render(); return }
-    fetch('wall/items.json').then(function(r){return r.json()}).then(function(d){ W.items=d||[]; render(); })
-    .catch(function(){ var g=$('wallGrid'); if(g)g.innerHTML='<p class="src-note">مش قادر يحمّل الخلفيات دلوقتي. اتأكد من النت وجرّب تاني.</p>'; });
-  }
-  function openWall(){
-    var vs=document.querySelectorAll('.view'); for(var i=0;i<vs.length;i++)vs[i].classList.remove('active');
-    var t=$('view-wall'); if(t)t.classList.add('active');
-    var tabs=document.querySelectorAll('.tab');
-    for(var j=0;j<tabs.length;j++)tabs[j].classList.toggle('active',tabs[j].getAttribute('data-v')==='wall');
-    window.scrollTo(0,0); load();
-  }
-  window.__openWall=openWall;
-  document.addEventListener('click',function(e){
-    var el2=e.target;
-    if(el2.closest&&el2.closest('.tab[data-v="wall"]')){ setTimeout(load,0); return }
-    if(el2.closest&&el2.closest('[data-gowall]')){ e.preventDefault(); openWall(); return }
-    var sh=el2.closest&&el2.closest('[data-wshare]');
-    if(sh){
-      var u=sh.getAttribute('data-wshare');
-      if(navigator.share){ navigator.share({title:'خلفية من زاد الذاكرين',url:u}).catch(function(){}); }
-      else if(navigator.clipboard){ navigator.clipboard.writeText(u).then(function(){ sh.textContent='✓ اتنسخ'; setTimeout(function(){sh.textContent='↗ مشاركة'},1500); }); }
-    }
-  },true);
-  var p=$('wPrev'), n=$('wNext');
-  if(p)p.onclick=function(){ if(W.page>0){W.page--;render();window.scrollTo({top:0,behavior:'smooth'});} };
-  if(n)n.onclick=function(){ if(W.items && (W.page+1)*W.PAGE<W.items.length){W.page++;render();window.scrollTo({top:0,behavior:'smooth'});} };
-  var q=(location.search||'')+(location.hash||'');
-  if(/wall/.test(q)){ setTimeout(openWall,0); }
-})();
