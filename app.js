@@ -31,6 +31,7 @@ function show(v){
   var vs=document.querySelectorAll('.view');
   for(var i=0;i<vs.length;i++)vs[i].classList.remove('active');
   var t=el('view-'+v); if(t)t.classList.add('active');
+  if(v==='wall')wallLoad();
   var tabs=document.querySelectorAll('.tab');
   for(var j=0;j<tabs.length;j++)tabs[j].classList.toggle('active',tabs[j].dataset.v===v);
   window.scrollTo(0,0);
@@ -357,3 +358,48 @@ var secAbt=makeSoundSection({body:'abtahelBody',list:'ABTAHEL',tab:'abtahel',lin
 window.__renderScholars=secSch?secSch.render:null;
 if(el('backFromSch'))el('backFromSch').onclick=function(){ if(secSch)secSch.stop(); renderHome(); show('home'); };
 if(el('backFromAbt'))el('backFromAbt').onclick=function(){ if(secAbt)secAbt.stop(); renderHome(); show('home'); };
+
+/* ---------- قسم الخلفيات ---------- */
+var WALL={items:null,page:0,PAGE:12};
+function wallRender(){
+  var g=el('wallGrid'); if(!g)return;
+  var it=WALL.items||[], s=WALL.page*WALL.PAGE, e=Math.min(s+WALL.PAGE,it.length), h='';
+  for(var i=s;i<e;i++){
+    var w=it[i], t=String(w.text||'');
+    h+='<div class="wcard"><img loading="lazy" decoding="async" src="'+w.img+'" alt="خلفية: '+t.slice(0,40)+'">'
+     +'<div class="wbody"><div class="wtxt">'+t+'</div><div class="wmeta">'+(w.cat||'')+(w.src?' · '+w.src:'')+'</div>'
+     +'<div class="wbtns"><a href="'+w.img+'" download="'+w.id+'.jpg" target="_blank" rel="noopener">⬇ تحميل</a>'
+     +'<button data-wshare="'+w.img+'">↗ مشاركة</button></div></div></div>';
+  }
+  g.innerHTML=h;
+  if(el('wInfo'))el('wInfo').textContent=(WALL.page+1)+' / '+Math.max(1,Math.ceil(it.length/WALL.PAGE));
+  if(el('wallCnt'))el('wallCnt').textContent=it.length+' خلفية';
+}
+function wallLoad(){
+  if(WALL.items){ wallRender(); return }
+  fetch('wall/items.json').then(function(r){return r.json()}).then(function(d){
+    WALL.items=d||[]; wallRender();
+  }).catch(function(){
+    var g=el('wallGrid'); if(g)g.innerHTML='<p class="src-note">مش قادر يحمّل الخلفيات دلوقتي. اتأكد من النت وجرّب تاني.</p>';
+  });
+}
+(function(){
+  var p=el('wPrev'), n=el('wNext');
+  if(p)p.onclick=function(){ if(WALL.page>0){WALL.page--;wallRender();window.scrollTo({top:0,behavior:'smooth'});} };
+  if(n)n.onclick=function(){ if(WALL.items && (WALL.page+1)*WALL.PAGE<WALL.items.length){WALL.page++;wallRender();window.scrollTo({top:0,behavior:'smooth'});} };
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.closest&&t.closest('[data-gowall]')){ e.preventDefault(); show('wall'); return }
+    var sh=t.closest&&t.closest('[data-wshare]');
+    if(sh){
+      var u=sh.getAttribute('data-wshare');
+      if(navigator.share){ navigator.share({title:'خلفية من زاد الذاكرين',url:u}).catch(function(){}); }
+      else if(navigator.clipboard){ navigator.clipboard.writeText(u).then(function(){ sh.textContent='✓ اتنسخ'; setTimeout(function(){sh.textContent='↗ مشاركة'},1500); }); }
+    }
+  },true);
+})();
+/* فتح القسم مباشرة من لينك /athkar/wall/ أو ?tab=wall */
+(function(){
+  var q=(location.search||'')+(location.hash||'');
+  if(/wall/.test(q)){ setTimeout(function(){ show('wall'); },0); }
+})();

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0f2b26">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1QWMDDZC1F"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-1QWMDDZC1F");</script>
 </head>
@@ -64,6 +64,12 @@
     <div class="storybar"><button class="back" id="backFromSch">⬅ الأقسام</button><div class="stitle">أدعية الشيوخ</div></div>
     <div id="scholarBody"></div>
   </section>
+  <section class="view" id="view-wall">
+    <div class="storybar"><div class="stitle">الخلفيات</div><span class="wcnt" id="wallCnt"></span></div>
+    <p class="src-note">خلفيات موبايل بدقة 1080×1920 عليها أذكار وأدعية، ونسخة مربعة للمشاركة. اضغط «تحميل» تحفظ الصورة على جهازك.</p>
+    <div class="wgrid" id="wallGrid"></div>
+    <div class="wpager"><button id="wPrev">السابق</button><span id="wInfo"></span><button id="wNext">التالي</button></div>
+  </section>
   <section class="view" id="view-support">
     <div class="card">
       <p class="sup-p">التطبيق <b>مجاني</b> بالكامل، بلا إعلانات ولا اشتراكات.</p>
@@ -78,7 +84,7 @@
     </div>
     <p class="src-note">كل ذكر مكتوب بنصه، ومعه فضله ومصدره (البخاري، مسلم، أبو داود، الترمذي، ابن ماجه، وأحاديث صحيحة أخرى). الآيات مكتوبة باسم السورة ورقم الآية.</p>
     <p class="src-note"><a href="dua/" style="color:#0f6b4f;font-weight:700">فهرس كل الأدعية والأذكار والابتهالات (728 صفحة)</a></p>
-    <p class="src-note"><a href="wall/" style="color:#0f6b4f;font-weight:700">صور وخلفيات أدعية وأذكار (تحميل ومشاركة)</a></p>
+    <p class="src-note"><a href="#" data-gowall="1" style="color:#0f6b4f;font-weight:700">صور وخلفيات أدعية وأذكار (تحميل ومشاركة)</a></p>
   </section>
 </main>
 
@@ -87,6 +93,7 @@
   <button class="tab" data-v="fav">المفضلة</button>
   <button class="tab" data-v="abtahel">ابتهالات</button>
   <button class="tab" data-v="scholars">الشيوخ</button>
+  <button class="tab" data-v="wall">الخلفيات</button>
   <button class="tab" data-v="support">دعم التطبيق</button>
 </nav>
 
@@ -96,6 +103,6 @@
 <script src="abtahel-links.js?v=21"></script>
 <script src="audiolist.js?v=21"></script>
 <script src="dl.js?v=24"></script>
-<script src="app.js?v=30"></script>
+<script src="app.js?v=31"></script>
 </body>
 </html>

@@ -1,66 +1,11 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>صور وخلفيات أدعية وأذكار — زاد الذاكرين</title>
-<meta name="description" content="خلفيات موبايل بدقة 1080×1920 ونسخة مربعة للمشاركة، عليها أدعية وأذكار مكتوبة بخط عربي واضح. تحميل بضغطة ومشاركة.">
-<link rel="canonical" href="https://elsayed1334.github.io/athkar/wall/">
-<meta property="og:title" content="صور وخلفيات أدعية وأذكار — زاد الذاكرين">
-<meta property="og:description" content="خلفيات بدقة 1080×1920 عليها أذكار وأدعية، تحميل ومشاركة بضغطة.">
-<meta property="og:type" content="website"><meta property="og:image" content="https://elsayed1334.github.io/athkar-images/img/wall-001.jpg">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:#0d1512;color:#f3efe2}
-header{position:sticky;top:0;z-index:5;background:#0f3d2e;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
-header a{color:#f7efd8;text-decoration:none;font-weight:700}
-main{max-width:1100px;margin:0 auto;padding:12px}
-h1{font-size:1.25rem;margin:10px 0 4px}
-.sub{color:#a9bcae;font-size:.9rem;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.card{background:#132119;border:1px solid #23402f;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:9/16;object-fit:contain;background:#0a120e;display:block;background:#1a2a21}
-.cbody{padding:8px;display:flex;flex-direction:column;gap:6px}
-.ctext{font-size:.8rem;line-height:1.5;max-height:3em;overflow:hidden;color:#e8f0e4}
-.tags{font-size:.68rem;color:#9fb3a5}
-.btns{display:flex;gap:6px;margin-top:auto}
-.btns a,.btns button{flex:1;text-align:center;background:#0f6b4f;color:#fff;border:0;border-radius:8px;padding:7px 4px;font-size:.75rem;text-decoration:none;cursor:pointer}
-.btns button.alt{background:#2b3f34}
-.pager{display:flex;gap:8px;justify-content:center;align-items:center;margin:18px 0}
-.pager button{background:#132119;color:#f3efe2;border:1px solid #2b4a38;border-radius:10px;padding:9px 14px;font-size:.9rem}
-.pager span{color:#a9bcae;font-size:.85rem}
-footer{max-width:1100px;margin:0 auto;padding:14px;color:#8fa295;font-size:.8rem}
-</style></head><body>
-<header><a href="../">زاد الذاكرين</a><span style="font-size:.85rem;color:#cfe3d5" id="cnt"></span></header>
-<main>
-<h1>صور وخلفيات أدعية وأذكار</h1>
-<p class="sub">كل خلفية عليها ذكر أو دعاء مكتوب بخط عربي واضح. مقاس 1080×1920 للموبايل، ونسخة مربعة 1080×1080 للمشاركة.</p>
-<div class="grid" id="grid"></div>
-<div class="pager"><button id="prev">السابق</button><span id="pinfo"></span><button id="next">التالي</button></div>
-</main>
-<footer>الصور الخلفية من ويكيميديا كومنز بتراخيص حرة (CC0 / ملكية عامة / CC BY / CC BY-SA) — اسم المصور والمصدر والترخيص مطبوع على الصورة نفسها كمان، فبيوصل معاها لو اتحملت أو اشتيركت لوحدها.</footer>
-<script>
-var PAGE=12, items=[], page=0;
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
-fetch('items.json').then(function(r){return r.json()}).then(function(d){items=d;document.getElementById('cnt').textContent=d.length+' خلفية';render();});
-function render(){
-  var g=document.getElementById('grid'); g.innerHTML='';
-  var s=page*PAGE, e=Math.min(s+PAGE,items.length);
-  for(var i=s;i<e;i++){
-    var it=items[i];
-    var c=el('div','card');
-    var img=document.createElement('img'); img.loading='lazy'; img.decoding='async'; img.src=it.img; img.alt=it.text.slice(0,60); c.appendChild(img);
-    var b=el('div','cbody');
-    b.appendChild(el('div','ctext',it.text));
-    b.appendChild(el('div','tags',it.cat+(it.src?(' · '+it.src):'')));
-    var bt=el('div','btns');
-    var dl=document.createElement('a'); dl.href=it.img; dl.download=it.id+'.jpg'; dl.textContent='⬇ تحميل'; bt.appendChild(dl);
-    var sh=el('button','alt','↗ مشاركة');
-    sh.onclick=function(u,t){return function(){
-      if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});}
-      else{navigator.clipboard.writeText(u).then(function(){sh.textContent='✓ اتنسخ';setTimeout(function(){sh.textContent='↗ مشاركة'},1500)});}
-    }}(it.img,it.text);
-    bt.appendChild(sh); b.appendChild(bt); c.appendChild(b); g.appendChild(c);
-  }
-  document.getElementById('pinfo').textContent=(page+1)+' / '+Math.ceil(items.length/PAGE);
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-document.getElementById('prev').onclick=function(){if(page>0){page--;render();}};
-document.getElementById('next').onclick=function(){if((page+1)*PAGE<items.length){page++;render();}};
-</script></body></html>
+<title>الخلفيات — زاد الذاكرين</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://elsayed1334.github.io/athkar/?tab=wall">
+<meta http-equiv="refresh" content="0;url=../?tab=wall">
+<script>location.replace('../?tab=wall');</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f3d2e;color:#f7efd8;font-family:system-ui,Tahoma,sans-serif;text-align:center;padding:20px}a{color:#ffd97a}</style>
+</head><body>
+<div><p>قسم الخلفيات بقى جوه موقع زاد الذاكرين.</p><p><a href="../?tab=wall">افتح الخلفيات</a></p></div>
+</body></html>
