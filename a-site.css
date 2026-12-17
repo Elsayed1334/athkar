@@ -1,9 +1,0 @@
-/* ===== هوية A على أذكار ===== */
-:root{
-  --bg:#f7f3e9; --bg2:#efe8d8; --card:#fffdf8;
-  --ink:#1d2a24; --mut:#5a6a61;
-  --accent:#0b6b4f; --accent2:#084f3b; --gold:#a97a12;
-  --line:#e3dbc9; --shadow:0 10px 26px rgba(11,107,79,.10);
-}
-body.v-a{ background:#f7f3e9; color:#1d2a24; font-family:"Cairo","Noto Sans Arabic","Segoe UI",system-ui,sans-serif; }
-body.v-a header.top{ background:rgba(255,253,248,.97); border-bottom:1px solid #e3dbc9; }
