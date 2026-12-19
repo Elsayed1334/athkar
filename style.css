@@ -18,7 +18,8 @@ body{
   color:#f4efe2;box-shadow:0 4px 14px rgba(0,0,0,.18)
 }
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:22px}
+.logo{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:22px;overflow:hidden}
+.brand-logo{width:42px;height:42px;border-radius:13px;display:block;object-fit:cover}
 .brand-name{font-weight:800;font-size:17px;letter-spacing:.2px}
 .brand-sub{font-size:11px;opacity:.72}
 .hstats{display:flex;align-items:center;gap:8px}
