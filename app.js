@@ -186,7 +186,6 @@ el('shareBtn').onclick=function(){
 
 renderHome();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){}); }
-})();
 
 /* ---------- قسم الخلفيات ---------- */
 (function(){
@@ -403,3 +402,4 @@ var secAbt=makeSoundSection({body:'abtahelBody',list:'ABTAHEL',tab:'abtahel',lin
 window.__renderScholars=secSch?secSch.render:null;
 if(el('backFromSch'))el('backFromSch').onclick=function(){ if(secSch)secSch.stop(); renderHome(); show('home'); };
 if(el('backFromAbt'))el('backFromAbt').onclick=function(){ if(secAbt)secAbt.stop(); renderHome(); show('home'); };
+})();
