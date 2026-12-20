@@ -179,7 +179,7 @@ document.querySelectorAll('.cp').forEach(function(b){ b.onclick=function(){
  b.textContent='تم '; setTimeout(function(){b.textContent='نسخ'},1500);
 }});
 el('shareBtn').onclick=function(){
- var url='https://elsayed1334.github.io/athkar/';
+ var url='https://athkar.itqan-ifrs.com/';
  if(navigator.share){navigator.share({title:'زاد الذاكرين',text:'زاد الذاكرين — أذكار وأدعية يومية، مجاني بدون إعلانات',url:url}).catch(function(){})}
  else{try{navigator.clipboard.writeText(url)}catch(e){}; el('shareBtn').textContent='تم نسخ اللينك '; setTimeout(function(){el('shareBtn').textContent='مشاركة التطبيق'},1600)}
 };
@@ -327,7 +327,7 @@ function makeSoundSection(cfg){
  var cards=box.querySelectorAll('.scard');
  for(var z=0;z<cards.length;z++){ cards[z].classList.toggle('playing', +cards[z].getAttribute('data-card')===i); }
  DL.objectUrl(s.file).then(function(u){
- var web='https://elsayed1334.github.io/athkar/'+s.file;
+ var web='https://athkar.itqan-ifrs.com/'+s.file;
  var srcs = u ? [u] : [s.file,web,s.url].filter(Boolean), si=0;
  function attempt(){
  if(si>=srcs.length){ b.textContent=' مش قادر يشغّل'; return; }
