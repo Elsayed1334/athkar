@@ -260,3 +260,13 @@ html,body{max-width:100%;overflow-x:hidden}
 html body > main,html body > #app,html body > #main,html body > .app,html body > .wrap,html body > .page{
   width:100%!important;box-sizing:border-box}
 html body img,html body video,html body iframe,html body canvas,html body svg{max-width:100%}
+
+
+/* ===== v: كروت الأقسام بعد إزالة الإيموجي (علامة CSS ذهبية) ===== */
+.ccard{display:flex;flex-direction:column;text-align:right}
+.cemoji{display:none !important}
+.cmark{width:26px;height:26px;border-radius:50%;border:2px solid #c9a227;
+  background:radial-gradient(circle at 50% 50%, rgba(201,162,39,.45) 0 30%, transparent 31%);
+  margin:0 0 7px}
+.cname{margin-top:0;line-height:1.35;font-size:14px}
+.cmeta{white-space:nowrap;font-size:10.5px;margin-top:3px}
