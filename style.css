@@ -429,3 +429,19 @@ body{
   -webkit-mask-image:radial-gradient(ellipse 68% 72% at 50% 56%,#000 58%,transparent 100%);
   mask-image:radial-gradient(ellipse 68% 72% at 50% 56%,#000 58%,transparent 100%);
   filter:drop-shadow(0 0 16px rgba(255,214,130,.45))}
+
+/* شريط تقدّم المشغّل: خط ذهبي رفيع (كان بيتفرد ويبان كتلة) */
+.zad-prog{align-self:center;min-width:56px}
+.zad-prog input[type=range]{
+  display:block;width:100%!important;height:5px!important;min-height:5px!important;max-height:5px!important;
+  margin:0;padding:0;line-height:0;background:transparent!important;-webkit-appearance:none;appearance:none;outline:none
+}
+.zad-prog input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:rgba(216,180,90,.42);border:0}
+.zad-prog input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:14px;height:14px;margin-top:-4.5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fbeec0,#f3d179 55%,#c99b26);border:1px solid #8a6a10
+}
+.zad-prog input[type=range]::-moz-range-track{height:5px;border-radius:99px;background:rgba(216,180,90,.42)}
+.zad-prog input[type=range]::-moz-range-thumb{width:14px;height:14px;border:1px solid #8a6a10;border-radius:50%;background:#f3d179}
+.zad-times{margin-top:5px;font-size:10px}
+.zad-thumb{flex:0 0 62px;height:62px;border-radius:12px}
