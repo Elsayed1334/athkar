@@ -445,3 +445,7 @@ body{
 .zad-prog input[type=range]::-moz-range-thumb{width:14px;height:14px;border:1px solid #8a6a10;border-radius:50%;background:#f3d179}
 .zad-times{margin-top:5px;font-size:10px}
 .zad-thumb{flex:0 0 62px;height:62px;border-radius:12px}
+
+/* روابط الشاشات الداخلية بلون التصميم الذهبي بدل الأزرق الافتراضي */
+.view a,.view .src-note a,#view-library a,#view-more a,#view-settings a,#view-times a,#view-support a{color:#f7dd9a!important;text-decoration-color:rgba(247,221,154,.5)}
+.view .src-note,.view .privacy{color:#c9b58a!important}
