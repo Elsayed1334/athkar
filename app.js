@@ -423,6 +423,8 @@ if(el('backFromAbt'))el('backFromAbt').onclick=function(){ if(secAbt)secAbt.stop
  if(q('zadNight'))q('zadNight').onclick=function(){setNight(!document.documentElement.classList.contains('dark'))};
  if(q('setNight'))q('setNight').onclick=function(){setNight(!document.documentElement.classList.contains('dark'))};
  try{if(localStorage.getItem('zad-dark')==='1')setNight(true)}catch(e){}
+ if(q('backTimes'))q('backTimes').onclick=function(){show('home')};
+ if(q('timesNotif'))q('timesNotif').onclick=function(){var b=q('notifBtn');if(b)b.click();var st=q('timesState');if(st)st.textContent='اتظبط من الإعدادات'};
  if(q('zadShare'))q('zadShare').onclick=function(){
    var u='https://athkar.itqan-ifrs.com/';
    if(navigator.share){navigator.share({title:'زاد الذاكرين',text:'ذكر.. طمأنينة.. قرب من الله',url:u}).catch(function(){})}
