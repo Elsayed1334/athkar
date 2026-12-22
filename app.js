@@ -28,6 +28,7 @@ function stopSpeak(){
 
 /* ---------- تنقل ---------- */
 function show(v){
+ document.body.classList.toggle('on-home', v==='home');
  var vs=document.querySelectorAll('.view');
  for(var i=0;i<vs.length;i++)vs[i].classList.remove('active');
  var t=el('view-'+v); if(t)t.classList.add('active');
@@ -408,4 +409,48 @@ if(el('backFromNaqsh'))el('backFromNaqsh').onclick=function(){if(secNaq)secNaq.s
 window.__renderScholars=secSch?secSch.render:null;
 if(el('backFromSch'))el('backFromSch').onclick=function(){ if(secSch)secSch.stop(); renderHome(); show('home'); };
 if(el('backFromAbt'))el('backFromAbt').onclick=function(){ if(secAbt)secAbt.stop(); renderHome(); show('home'); };
+
+/* ---------- الشاشة الرئيسية الجديدة (تصميم المستخدم) ---------- */
+(function(){
+ if(location.hash===''||location.hash==='#home'){document.body.classList.add('on-home')}else{var hv=location.hash.slice(1);if(document.getElementById('view-'+hv)){setTimeout(function(){try{show(hv)}catch(e){}},0)}}
+ var q=function(id){return document.getElementById(id)};
+ var zv=document.querySelectorAll('[data-zv]');
+ for(var i=0;i<zv.length;i++){(function(b){b.onclick=function(ev){ev.preventDefault();var v=b.getAttribute('data-zv');show(v);if(v==='zad-stats'&&window.__renderZadStats){try{window.__renderZadStats()}catch(e){}}if(v==='zad-wird'&&window.__renderZadWird){try{window.__renderZadWird()}catch(e){}}if(v==='zad-counter'&&window.__renderZadCounter){try{window.__renderZadCounter()}catch(e){}}};})(zv[i]);}
+ function goSettings(){show('settings')}
+ if(q('zadGear'))q('zadGear').onclick=goSettings;
+ if(q('zadBell'))q('zadBell').onclick=goSettings;
+ function setNight(on){document.documentElement.classList.toggle('dark',on);try{localStorage.setItem('zad-dark',on?'1':'0')}catch(e){}}
+ if(q('zadNight'))q('zadNight').onclick=function(){setNight(!document.documentElement.classList.contains('dark'))};
+ if(q('setNight'))q('setNight').onclick=function(){setNight(!document.documentElement.classList.contains('dark'))};
+ try{if(localStorage.getItem('zad-dark')==='1')setNight(true)}catch(e){}
+ if(q('zadShare'))q('zadShare').onclick=function(){
+   var u='https://athkar.itqan-ifrs.com/';
+   if(navigator.share){navigator.share({title:'زاد الذاكرين',text:'ذكر.. طمأنينة.. قرب من الله',url:u}).catch(function(){})}
+   else if(navigator.clipboard){navigator.clipboard.writeText(u);alert('تم نسخ لينك التطبيق')}
+   else location.href=u;
+ };
+ if(q('fontUp'))q('fontUp').onclick=function(){var n=parseFloat(localStorage.getItem('zad-fs')||'100');n=Math.min(130,n+8);localStorage.setItem('zad-fs',n);document.documentElement.style.fontSize=n+'%'};
+ if(q('fontDown'))q('fontDown').onclick=function(){var n=parseFloat(localStorage.getItem('zad-fs')||'100');n=Math.max(85,n-8);localStorage.setItem('zad-fs',n);document.documentElement.style.fontSize=n+'%'};
+ try{var fs=localStorage.getItem('zad-fs');if(fs)document.documentElement.style.fontSize=fs+'%'}catch(e){}
+ /* مشغّل أذكار اليوم */
+ var LIST=['audio/ad3iya-0.mp3','audio/ad3iya-1.mp3','audio/ad3iya-2.mp3','audio/ad3iya-3.mp3'];
+ var idx=0, au=null, vol=1;
+ function fmt(t){if(!isFinite(t))t=0;var m=Math.floor(t/60),x=Math.floor(t%60);return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+ function ensure(){if(!au){au=new Audio(LIST[idx]);au.preload='metadata';
+   au.addEventListener('timeupdate',function(){var s=q('zadSeek'),c=q('zadCur'),d=q('zadDur');
+     if(s&&au.duration)s.value=Math.round(au.currentTime/au.duration*1000);
+     if(c)c.textContent=fmt(au.currentTime); if(d&&isFinite(au.duration))d.textContent=fmt(au.duration);});
+   au.addEventListener('ended',function(){nextTrack()});
+   au.addEventListener('loadedmetadata',function(){var d=q('zadDur');if(d&&isFinite(au.duration))d.textContent=fmt(au.duration)});
+ } return au}
+ function setIcon(playing){var b=q('zadPlay');if(!b)return;b.innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>'}
+ function playPause(){var a=ensure();if(a.paused){a.play().then(function(){setIcon(true)}).catch(function(){alert('مش قادر يشغّل الصوت — جرّب تاني')})}else{a.pause();setIcon(false)}}
+ function nextTrack(){idx=(idx+1)%LIST.length;var wasPlaying=au&&!au.paused;au=null;var a=ensure();if(wasPlaying)a.play().then(function(){setIcon(true)}).catch(function(){});}
+ function prevTrack(){idx=(idx-1+LIST.length)%LIST.length;var wasPlaying=au&&!au.paused;au=null;var a=ensure();if(wasPlaying)a.play().then(function(){setIcon(true)}).catch(function(){});}
+ if(q('zadPlay'))q('zadPlay').onclick=playPause;
+ if(q('zadNext'))q('zadNext').onclick=nextTrack;
+ if(q('zadPrev'))q('zadPrev').onclick=prevTrack;
+ if(q('zadSeek'))q('zadSeek').oninput=function(){var a=ensure();if(a.duration)a.currentTime=this.value/1000*a.duration};
+ if(q('zadVol'))q('zadVol').onclick=function(){var a=ensure();vol=vol?0:1;a.volume=vol;this.style.opacity=vol?'1':'.45'};
+})();
 })();
