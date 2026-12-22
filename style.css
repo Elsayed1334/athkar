@@ -449,3 +449,12 @@ body{
 /* روابط الشاشات الداخلية بلون التصميم الذهبي بدل الأزرق الافتراضي */
 .view a,.view .src-note a,#view-library a,#view-more a,#view-settings a,#view-times a,#view-support a{color:#f7dd9a!important;text-decoration-color:rgba(247,221,154,.5)}
 .view .src-note,.view .privacy{color:#c9b58a!important}
+
+/* علامة القسم: حلقة ذهبية زي التصميم بدل الكرة المصمتة */
+#cats .ccard .cmark{
+  width:28px;height:28px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#e8c86a 0 22%,#0b3a27 24% 100%)!important;
+  border:1.6px solid #d8b45a!important;
+  box-shadow:0 0 0 2px rgba(216,180,90,.22) inset,0 2px 6px rgba(0,0,0,.45)!important;
+  margin:0 0 8px!important
+}
