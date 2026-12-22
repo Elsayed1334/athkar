@@ -270,3 +270,9 @@ html body img,html body video,html body iframe,html body canvas,html body svg{ma
   margin:0 0 7px}
 .cname{margin-top:0;line-height:1.35;font-size:14px}
 .cmeta{white-space:nowrap;font-size:10.5px;margin-top:3px}
+
+/* أزرار ملفات المبتهلين */
+.rbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.rbtn{flex:1 1 160px;background:#fff;border:1.5px solid #0f6b4f33;border-radius:14px;padding:10px 12px;font:inherit;font-weight:700;color:#0f6b4f;cursor:pointer;text-align:center}
+.rbtn b{font-weight:400;color:#5b7186;font-size:.85em}
+.rbtn:hover{background:#f2f8f5}
