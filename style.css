@@ -466,3 +466,9 @@ body{
   border:1.4px solid rgba(216,180,90,.85);
   box-shadow:0 0 0 2px rgba(216,180,90,.15) inset,0 2px 5px rgba(0,0,0,.45)
 }
+
+/* ضبط ارتفاع كروت الرئيسية بعد الحلقة الذهبية (منع تداخل المشغّل) */
+.zad-cards{padding-top:4px!important;gap:6px!important}
+.zad-card{padding:12px 5px 10px!important;gap:3px!important}
+.zad-card svg{padding:4px!important}
+.zad-card b{font-size:12px!important}
