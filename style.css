@@ -515,3 +515,11 @@ body{
 .zad-prog .zad-times{order:1;margin:2px 0 0!important;padding:0 2px}
 .zad-player{background:url(img/zad/card-frame.png) center/100% 100% no-repeat,linear-gradient(180deg,rgba(0,0,0,.58),rgba(0,0,0,.34))!important}
 #view-settings .card,#view-times .card,#view-support .card,#view-zad-stats .card,#view-zad-wird .card{background:linear-gradient(180deg,rgba(0,0,0,.48),rgba(0,0,0,.30))!important}
+
+/* ضبط ارتفاع الكروت بعد تكبير الخط (منع قص السطر التاني) */
+.zad-card{padding:12px 5px 18px!important;min-height:116px!important}
+.zad-card svg{width:22px!important;height:22px!important;padding:4px!important}
+.zad-card small{line-height:1.4!important;margin-top:1px}
+.zad-tool{padding-bottom:14px!important}
+/* تدرّج ناعم بدل المستطيل الحاد جوه المشغّل */
+.zad-player{background:url(img/zad/card-frame.png) center/100% 100% no-repeat,radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,.36) 72%,rgba(0,0,0,.16))!important}
