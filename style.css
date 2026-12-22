@@ -419,3 +419,6 @@ body{
 #view-cat .catbar{background:rgba(0,0,0,.4);border:1px solid rgba(216,180,90,.45)}
 #view-cat .catfill{background:linear-gradient(90deg,#e8c86a,#b8892a)}
 .rbar .rbtn{background:linear-gradient(180deg,rgba(15,81,56,.95),rgba(9,48,31,.97))!important;color:#fff8e3!important;border:1.5px solid #b98f3a!important}
+
+/* إخفاء شريط شبكة إتقان القديم من شاشات التطبيق (التنقل بقى في الشريط السفلي) */
+.itqan-net{display:none!important}
