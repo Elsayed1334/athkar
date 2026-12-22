@@ -349,7 +349,7 @@ html.dark .tabs5{background:#0f1c17;border-top-color:#1f3a2c}
 .zad-card b{color:#fff8e3;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .zad-card small{color:#e7d6a8}
 .zad-shieldwrap{display:flex;justify-content:center;padding:2px 0 0}
-.zad-shieldimg{width:min(258px,66%);height:auto;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+.zad-shieldimg{width:min(261px,67%);height:auto;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
 .zad-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tabs5{background:url(img/zad/bar.png) center bottom/100% 100% no-repeat!important;border:0!important;height:76px;padding:0!important}
 .tabs5 .tab{color:transparent!important;position:relative;overflow:hidden}
