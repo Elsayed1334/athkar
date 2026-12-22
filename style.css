@@ -422,3 +422,10 @@ body{
 
 /* إخفاء شريط شبكة إتقان القديم من شاشات التطبيق (التنقل بقى في الشريط السفلي) */
 .itqan-net{display:none!important}
+
+/* كتاب التصميم نفسه (مقصوص من صورته) بدل الرسم اليدوي */
+.zad-book{width:100%;margin:-14px 0 -4px;display:flex;justify-content:center}
+.zad-bookimg{width:min(300px,78%);height:auto;display:block;mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(ellipse 68% 72% at 50% 56%,#000 58%,transparent 100%);
+  mask-image:radial-gradient(ellipse 68% 72% at 50% 56%,#000 58%,transparent 100%);
+  filter:drop-shadow(0 0 16px rgba(255,214,130,.45))}
