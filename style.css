@@ -508,3 +508,10 @@ body{
 #view-library .ccard small,#view-more .ccard small{font-size:12px!important;color:#f2e4bd!important}
 #view-settings .card p,#view-times .card p,#view-support .card p{font-size:14.5px!important;line-height:1.9!important}
 #view-cat .item .itext,#view-fav .item .itext{font-size:15.5px!important;line-height:2!important}
+
+/* ضبط صف التقدّم: الشريط فوق والوقتين تحته، وتغميق خفيف لنص المشغّل */
+.zad-prog{display:flex!important;flex-direction:column;justify-content:center;gap:3px}
+.zad-prog input[type=range]{order:0;margin:0!important}
+.zad-prog .zad-times{order:1;margin:2px 0 0!important;padding:0 2px}
+.zad-player{background:url(img/zad/card-frame.png) center/100% 100% no-repeat,linear-gradient(180deg,rgba(0,0,0,.58),rgba(0,0,0,.34))!important}
+#view-settings .card,#view-times .card,#view-support .card,#view-zad-stats .card,#view-zad-wird .card{background:linear-gradient(180deg,rgba(0,0,0,.48),rgba(0,0,0,.30))!important}
