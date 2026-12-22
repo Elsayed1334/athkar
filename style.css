@@ -278,8 +278,7 @@ html body img,html body video,html body iframe,html body canvas,html body svg{ma
 .rbtn:hover{background:#f2f8f5}
 
 /* ===== الشاشة الرئيسية الجديدة — مطابقة لتصميم المستخدم ===== */
-.zad-home{position:relative;max-width:430px;margin:0 auto;background:#07231a;padding-bottom:96px;overflow:hidden}
-.zad-home::after{content:"";position:absolute;left:0;right:0;top:0;height:64vh;min-height:430px;background:url(img/home-bg.jpg) center top/cover no-repeat;z-index:0}
+.zad-home{position:relative;max-width:430px;margin:0 auto;min-height:100vh;background:#07231a url(img/home-bg.jpg) center top/cover no-repeat;padding-bottom:96px;overflow:hidden}
 .zad-home>*{position:relative;z-index:1}
 .zad-home::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,18,12,.62) 0%,rgba(3,18,12,.12) 22%,rgba(3,18,12,.35) 55%,rgba(3,18,12,.86) 100%)}
 .zad-home>*{position:relative;z-index:1}
@@ -336,3 +335,10 @@ body.on-home .zad-home{min-height:100vh}
 .zad-prow{gap:8px}
 .zad-prog input[type=range]{height:3px}
 .zad-times{margin-top:3px}
+
+/* الزر الأوسط في الشريط السفلي مرفوع */
+.tabs5{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e3ece7;display:grid;grid-template-columns:repeat(5,1fr);z-index:20;padding-bottom:env(safe-area-inset-bottom,0)}
+.tabs5 .tab:nth-child(3){position:relative;top:-16px}
+.tabs5 .tab:nth-child(3) svg{width:34px;height:34px;padding:6px;border-radius:50%;background:linear-gradient(180deg,#12805c,#0a4d36);fill:#fff;box-shadow:0 6px 14px rgba(10,77,54,.45);border:2px solid #d8b45a}
+.tabs5 .tab:nth-child(3).active{color:#0f6b4f}
+html.dark .tabs5{background:#0f1c17;border-top-color:#1f3a2c}
