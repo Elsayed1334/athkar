@@ -342,3 +342,26 @@ body.on-home .zad-home{min-height:100vh}
 .tabs5 .tab:nth-child(3) svg{width:34px;height:34px;padding:6px;border-radius:50%;background:linear-gradient(180deg,#12805c,#0a4d36);fill:#fff;box-shadow:0 6px 14px rgba(10,77,54,.45);border:2px solid #d8b45a}
 .tabs5 .tab:nth-child(3).active{color:#0f6b4f}
 html.dark .tabs5{background:#0f1c17;border-top-color:#1f3a2c}
+
+/* ===== إطارات وأرت وورك من تصميم المستخدم ===== */
+.zad-card{background:url(img/zad/card-frame.png) center/100% 100% no-repeat,linear-gradient(180deg,#0f5138,#09301f)!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:16px 6px 14px!important}
+.zad-card svg{width:26px;height:26px;fill:#f3d179;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.zad-card b{color:#fff8e3;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.zad-card small{color:#e7d6a8}
+.zad-shieldwrap{display:flex;justify-content:center;padding:2px 0 0}
+.zad-shieldimg{width:min(330px,86%);height:auto;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+.zad-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tabs5{background:url(img/zad/bar.png) center bottom/100% 100% no-repeat!important;border:0!important;height:76px;padding:0!important}
+.tabs5 .tab{color:transparent!important;position:relative;overflow:hidden}
+.tabs5 .tab svg,.tabs5 .tab *{opacity:0!important}
+.tabs5 .tab:nth-child(3){top:0!important}
+.tabs5 .tab.active::after{content:"";position:absolute;inset:6px 8px 4px;border-radius:14px;background:radial-gradient(circle at 50% 40%,rgba(243,209,121,.28),transparent 70%);pointer-events:none}
+
+/* إطار التصميم على كارت المشغّل وصف الأدوات */
+.zad-player{background:url(img/zad/card-frame.png) center/100% 100% no-repeat,rgba(6,34,24,.96)!important;border:0!important;border-radius:0!important;padding:12px 14px 14px!important;box-shadow:none!important}
+.zad-tool{background:url(img/zad/card-frame.png) center/100% 100% no-repeat,linear-gradient(180deg,#0f5138,#09301f)!important;border:0!important;border-radius:0!important;padding:12px 4px 10px!important}
+
+/* إزالة هيدر الموقع القديم من كل الشاشات (لغة التصميم الجديدة) */
+header,#eimanNet,.xnet{display:none!important}
+main{padding-top:0!important}
+.view .storybar{padding-top:10px}
