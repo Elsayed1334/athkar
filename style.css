@@ -620,3 +620,18 @@ body{
   .zad-card small,.zad-tool small{font-size:12px!important}
   #cats .ccard b,#view-library .ccard b,#view-more .ccard b{font-size:16px!important}
 }
+
+/* v123 — مسافة أمان جوّه الإطار: النص والصورة ما يلامسوش خط الإطار */
+.zad-card{padding:16px 4px 26px!important}
+.zad-card small{max-width:calc(100% - 8px)!important;margin-bottom:2px!important}
+.zad-card b{padding:0 3px!important}
+.zad-tool{padding:16px 4px 24px!important}
+#cats .ccard,#view-library .ccard,#view-more .ccard{padding:30px 14px 28px!important}
+#cats .ccard small,#view-library .ccard small,#view-more .ccard small{max-width:calc(100% - 10px)!important}
+.zad-player{padding:34px 22px 30px!important;min-height:186px!important}
+.zad-pt{margin:0 0 8px!important;padding:0 6px!important;justify-content:center!important}
+.zad-pt span{font-size:15px!important}
+.zad-pbody{padding:0 8px!important;gap:10px!important;align-items:flex-start!important}
+.zad-ptext{padding:0 2px!important}
+.zad-thumb{width:66px!important;height:52px!important;border-radius:8px!important;flex:0 0 66px!important;margin-top:2px!important}
+.zad-prow{padding:6px 10px 0!important}
