@@ -566,3 +566,17 @@ body{
 .zad-card b{font-size:13px!important;line-height:1.2!important}
 .zad-card small{font-size:10.5px!important;margin-top:2px!important}
 .zad-tool{padding:14px 4px 18px!important}
+
+/* v119 — الإطار الذهبي بس: بدون وهج ولا شرر ولا زخرفة حواليه + نص أبيض واضح */
+.zad-card::before,.zad-tool::before,.zad-player::before,#cats .ccard::before,#view-library .ccard::before,#view-more .ccard::before{
+  background:url(img/zad/arch-gold.svg?v=119) center/100% 100% no-repeat!important;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))!important}
+#cats .ccard::after,#view-library .ccard::after,#view-more .ccard::after,.zad-card::after,.zad-tool::after{content:none!important;display:none!important}
+.zad-card b,.zad-tool b,#cats .ccard b,#view-library .ccard b,#view-more .ccard b{
+  color:#fff!important;font-size:14px!important;line-height:1.25!important;
+  text-shadow:0 2px 3px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.85)!important}
+.zad-card small,.zad-tool small,#cats .ccard small,#view-library .ccard small,#view-more .ccard small{
+  color:#fff!important;font-size:11.5px!important;line-height:1.35!important;
+  background:rgba(4,22,15,.72)!important;border-radius:7px;padding:1px 6px!important;
+  text-shadow:0 2px 3px rgba(0,0,0,.95)!important}
+.zad-card svg,.zad-tool svg,#cats .ccard svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.9))!important}
