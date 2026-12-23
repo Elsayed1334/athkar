@@ -580,3 +580,27 @@ body{
   background:rgba(4,22,15,.72)!important;border-radius:7px;padding:1px 6px!important;
   text-shadow:0 2px 3px rgba(0,0,0,.95)!important}
 .zad-card svg,.zad-tool svg,#cats .ccard svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.9))!important}
+
+/* v121 — خط أكبر بفرق ملموس + إطار ذهبي ناصع بلا وهج */
+.zad-card::before,.zad-tool::before,.zad-player::before,#cats .ccard::before,#view-library .ccard::before,#view-more .ccard::before{
+  background:url(img/zad/arch-gold.svg?v=121) center/100% 100% no-repeat!important;
+  filter:saturate(1.35) brightness(1.22) drop-shadow(0 1px 2px rgba(0,0,0,.8))!important}
+.zad-card b,.zad-tool b,.zad-tool span,#cats .ccard b,#view-library .ccard b,#view-more .ccard b{
+  color:#fff!important;font-size:16px!important;font-weight:700!important;line-height:1.28!important;
+  text-shadow:0 2px 3px rgba(0,0,0,1),0 0 7px rgba(0,0,0,.9)!important}
+.zad-card small,.zad-tool small,#cats .ccard small,#view-library .ccard small,#view-more .ccard small{
+  color:#fff!important;font-size:13px!important;font-weight:600!important;line-height:1.4!important;
+  background:rgba(3,18,12,.78)!important;padding:2px 7px!important;border-radius:8px;
+  text-shadow:0 2px 3px rgba(0,0,0,1)!important}
+.zad-card{min-height:132px!important;padding:20px 8px 26px!important;gap:5px!important}
+.zad-tool{min-height:96px!important;padding:18px 6px 22px!important}
+#cats .ccard,#view-library .ccard,#view-more .ccard{min-height:150px!important;padding:28px 12px 24px!important}
+#cats .ccard b,#view-library .ccard b,#view-more .ccard b{font-size:17px!important}
+#cats .ccard small,#view-library .ccard small,#view-more .ccard small{font-size:13.5px!important}
+.zad-card svg{width:26px!important;height:26px!important}
+.zad-tool svg{width:24px!important;height:24px!important}
+.zad-ptext{font-size:17px!important;line-height:1.9!important;color:#fff!important;font-weight:500!important;text-shadow:0 2px 4px rgba(0,0,0,.95)!important}
+.zad-pt,.zad-now,.zad-stitle{font-size:15px!important;font-weight:700!important}
+.zad-player{padding:16px 16px 18px!important;min-height:150px!important}
+.zad-player button,.zad-player .zbtn{font-size:16px!important}
+.bottomnav,.tabbar,.zad-nav{font-size:14px!important}
