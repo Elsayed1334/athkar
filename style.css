@@ -541,3 +541,10 @@ body{
 .zad-card b{font-size:13px!important;line-height:1.25!important}
 .zad-card small{font-size:10px!important;line-height:1.3!important;margin-top:1px!important}
 .zad-tool{padding:12px 4px 14px!important}
+
+/* نزّل صف الكروت لتحت + وسّع مساحة الشيلد والكتاب فوق */
+.zad-hero{padding:8px 16px 0!important}
+.zad-shieldimg{width:min(272px,70%)!important}
+.zad-book{width:100%;margin:-10px 0 -6px!important}
+.zad-bookimg{width:min(322px,84%)!important}
+.zad-cards{margin-top:16px!important;padding-top:0!important}
