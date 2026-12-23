@@ -635,3 +635,24 @@ body{
 .zad-ptext{padding:0 2px!important}
 .zad-thumb{width:66px!important;height:52px!important;border-radius:8px!important;flex:0 0 66px!important;margin-top:2px!important}
 .zad-prow{padding:6px 10px 0!important}
+
+/* v124 — كل الصفحات الداخلية على لغة زاد الغامقة (بدون أي خلفية بيضا) */
+.scard,.card,.sitem,.extrow{
+  background:rgba(6,30,21,.82)!important;
+  border:1.5px solid rgba(216,180,90,.72)!important;
+  border-radius:16px!important;color:#fff!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.35)!important}
+.scard .sname{color:#ffe9a8!important}
+.scard .stitle,.scard .sdur,.scard .ssrc{color:#e9f3ec!important}
+.scard .splay,.scard .sdl{background:rgba(216,180,90,.16)!important;color:#ffe9a8!important;border:1.5px solid rgba(216,180,90,.8)!important}
+.scard.playing{box-shadow:0 0 0 2px #d8b45a,0 6px 18px rgba(0,0,0,.45)!important}
+.scard.playing .splay{background:#d8b45a!important;color:#0b1f16!important}
+.rbtn{background:rgba(6,30,21,.82)!important;border:1.5px solid rgba(216,180,90,.75)!important;color:#ffe9a8!important}
+.tabs5{background:rgba(4,20,14,.96)!important;border-top:1px solid rgba(216,180,90,.55)!important}
+.tabs5 .tab{color:#dfeee5!important}
+.tabs5 .tab.active{color:#ffe9a8!important}
+.btn.ghost,.btn.w{background:rgba(6,30,21,.85)!important;color:#ffe9a8!important;border:1.5px solid rgba(216,180,90,.7)!important}
+.card .card-title,.card p,.card b,.card .lbl,.card .val{color:#fff!important}
+.src-note{color:#dfeee5!important}
+.src-note a{color:#ffe9a8!important}
+.zad-player,.zad-card,.zad-tool,#cats .ccard,#view-library .ccard,#view-more .ccard,.scard,.card,.rbtn{backdrop-filter:none!important}
