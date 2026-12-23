@@ -604,3 +604,19 @@ body{
 .zad-player{padding:16px 16px 18px!important;min-height:150px!important}
 .zad-player button,.zad-player .zbtn{font-size:16px!important}
 .bottomnav,.tabbar,.zad-nav{font-size:14px!important}
+
+/* v122 — ضبط الصف بعد التكبير: بدون تراكب وبدون قص */
+.zad-cards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;margin-bottom:16px!important}
+.zad-card{padding:15px 2px 20px!important;min-height:122px!important;gap:3px!important}
+.zad-card b{font-size:16px!important;line-height:1.2!important;letter-spacing:-.2px!important}
+.zad-card small{font-size:12.5px!important;padding:1px 4px!important}
+.zad-player{margin-top:6px!important}
+.zad-tools{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+.zad-tool{padding:16px 2px 20px!important;min-height:92px!important}
+.zad-tool b,.zad-tool span{font-size:15px!important}
+.zad-tool small{font-size:12px!important;padding:1px 4px!important}
+@media (max-width:374px){
+  .zad-card b,.zad-tool b,.zad-tool span{font-size:15px!important}
+  .zad-card small,.zad-tool small{font-size:12px!important}
+  #cats .ccard b,#view-library .ccard b,#view-more .ccard b{font-size:16px!important}
+}
