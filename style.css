@@ -656,3 +656,15 @@ body{
 .src-note{color:#dfeee5!important}
 .src-note a{color:#ffe9a8!important}
 .zad-player,.zad-card,.zad-tool,#cats .ccard,#view-library .ccard,#view-more .ccard,.scard,.card,.rbtn{backdrop-filter:none!important}
+
+/* v125 — شريط التنقل السفلي والعلوي غامق بذهبي في كل الصفحات (تأكيد نهائي) */
+html body nav.tabs,html body nav.tabs5,html body .tabs.tabs5{
+  background:rgba(4,20,14,.97)!important;background-image:none!important;
+  border-top:1px solid rgba(216,180,90,.6)!important;backdrop-filter:none!important}
+html body nav.tabs .tab,html body .tabs5 .tab{
+  background:transparent!important;color:#cfe3d8!important;border:0!important}
+html body nav.tabs .tab.active,html body .tabs5 .tab.active{color:#ffe9a8!important}
+html body nav.tabs .tab svg,html body .tabs5 .tab svg{fill:#cfe3d8!important;stroke:#cfe3d8!important}
+html body nav.tabs .tab.active svg,html body .tabs5 .tab.active svg{fill:#ffe9a8!important;stroke:#ffe9a8!important}
+.storybar,.reader-head{background:rgba(4,20,14,.9)!important;border-bottom:1px solid rgba(216,180,90,.45)!important;color:#fff!important}
+.storybar .stitle,.storybar .back,.reader-head .reader-title{color:#ffe9a8!important}
