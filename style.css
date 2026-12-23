@@ -532,8 +532,8 @@ body{
 .zad-card,.zad-tool,.zad-player,#cats .ccard,#view-library .ccard,#view-more .ccard{position:relative!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .zad-card::before,.zad-tool::before,.zad-player::before,#cats .ccard::before,#view-library .ccard::before,#view-more .ccard::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:0;
-  background:url(img/zad/card-frame-bright.png) center/100% 100% no-repeat;
-  filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)) brightness(1.05) contrast(1.04)}
+  background:url(img/zad/arch-frame.svg) center/100% 100% no-repeat;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(255,215,130,.35))}
 .zad-card>*,.zad-tool>*,.zad-player>*,#cats .ccard>*,#view-library .ccard>*,#view-more .ccard>*{position:relative;z-index:1}
 /* كروت الرئيسية: مقاس أقرب لأرت التصميم + النص جوه الإطار */
 .zad-card{min-height:106px!important;padding:14px 4px 20px!important;gap:2px!important}
