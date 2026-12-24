@@ -251,10 +251,27 @@ function makeSoundSection(cfg){
  var cs=box.querySelectorAll('.scard.loading');
  for(var i=0;i<cs.length;i++) cs[i].classList.remove('loading');
  }
+ function ensurePlayer(){
+  var pl=document.getElementById('sPlayer');
+  if(pl) return pl;
+  pl=document.createElement('div'); pl.id='sPlayer'; pl.className='splayer';
+  pl.innerHTML='<button class="spv" aria-label="السابق">‹</button><div class="spmeta"><b id="spName">—</b><span id="spTitle">—</span></div><button class="spn" aria-label="التالي">›</button><button class="spx" aria-label="إغلاق">✕</button>';
+  document.body.appendChild(pl);
+  pl.querySelector('.spv').onclick=function(){ if(cur>0) play(cur-1, box.querySelector('[data-play="'+(cur-1)+'"]')); };
+  pl.querySelector('.spn').onclick=function(){ if(cur>=0 && cur+1<S().length) play(cur+1, box.querySelector('[data-play="'+(cur+1)+'"]')); };
+  pl.querySelector('.spx').onclick=function(){ stop(); };
+  return pl;
+ }
+ function paintPlayer(){
+  var pl=ensurePlayer(), s=S()[cur]||{};
+  var n=pl.querySelector('#spName'), t=pl.querySelector('#spTitle');
+  if(n) n.textContent=s.name||''; if(t) t.textContent=s.title||'';
+  pl.classList.add('on');
+ }
  function onPlaying(){
  var c=box.querySelector('.scard.playing .splay');
  if(c) c.textContent=' إيقاف';
- clearLoad();
+ clearLoad(); paintPlayer();
  }
  function onErr(){
  var c=box.querySelector('.scard.playing .splay');
@@ -263,6 +280,7 @@ function makeSoundSection(cfg){
  }
  function stop(){
  clearLoad();
+ var _pl=document.getElementById('sPlayer'); if(_pl) _pl.classList.remove('on');
  if(audio){ try{audio.pause()}catch(e){} }
  cur=-1;
  var bs=document.querySelectorAll('.splay');
@@ -272,7 +290,7 @@ function makeSoundSection(cfg){
  }
  function render(){
  var list=S(), h='';
- h+='<p class="note">'+(cfg.countPrefix?('<b>'+list.length+' '+cfg.countPrefix+'</b> — '):'')+cfg.note+'</p>';
+ h+='<p class="sline">'+(cfg.countPrefix?('<b>'+list.length+' '+cfg.countPrefix+'</b> · '):'')+cfg.note+'</p>';
  h+='<div class="dlbar"><button class="dlall" id="dlAll"> تحميل القسم كله</button><span class="dlused" id="dlUsed"></span><button class="dlclr" id="dlClear">مسح التحميلات</button></div>';
  h+='<div class="sch">';
  for(var i=0;i<list.length;i++){
@@ -318,7 +336,7 @@ function makeSoundSection(cfg){
  var s=S()[i]; if(!s) return;
  if(cur===i && audio && !audio.paused){ stop(); return; }
  stop();
- if(!audio){ audio=new Audio(); audio.preload='metadata'; audio.addEventListener('ended',stop); audio.addEventListener('playing',onPlaying); }
+ if(!audio){ audio=new Audio(); audio.preload='metadata'; audio.addEventListener('ended',function(){ if(cur>=0 && cur+1<S().length){ var nb=box.querySelector('[data-play="'+(cur+1)+'"]'); if(nb){ play(cur+1,nb); return; } } stop(); }); audio.addEventListener('playing',onPlaying); }
  cur=i;
  b.textContent=' بيحمّل…'; b.classList.add('on');
  var _c=b.closest?b.closest('.scard'):null; if(_c) _c.classList.add('loading');
