@@ -318,7 +318,7 @@ function makeSoundSection(cfg){
  var s=S()[i]; if(!s) return;
  if(cur===i && audio && !audio.paused){ stop(); return; }
  stop();
- if(!audio){ audio=new Audio(); audio.preload='metadata'; audio.addEventListener('ended',stop); audio.addEventListener('playing',onPlaying); audio.addEventListener('error',onErr); }
+ if(!audio){ audio=new Audio(); audio.preload='metadata'; audio.addEventListener('ended',stop); audio.addEventListener('playing',onPlaying); }
  cur=i;
  b.textContent=' بيحمّل…'; b.classList.add('on');
  var _c=b.closest?b.closest('.scard'):null; if(_c) _c.classList.add('loading');
@@ -332,7 +332,7 @@ function makeSoundSection(cfg){
  var web='https://athkar.itqan-ifrs.com/'+s.file;
  var srcs = u ? [u] : [s.file,web,s.url].filter(Boolean), si=0;
  function attempt(){
- if(si>=srcs.length){ b.textContent=' مش قادر يشغّل'; return; }
+ if(si>=srcs.length){ onErr(); b.textContent=' مش قادر يشغّل'; return; }
  audio.src=srcs[si++];
  var pr=audio.play(); if(pr&&pr.catch) pr.catch(attempt);
  }
