@@ -288,5 +288,7 @@
     loadMS(); applyMS(); paintAuto();
     bindNav();
     var st=$('openSettings'); if(st) st.onclick=function(){ sv('settings'); };
+    window.__openSurah=openSurah;
+    window.__setMushaf=function(){ MS.mode='mushaf'; saveMS(); applyMS(); };
   });
 })();
