@@ -102,6 +102,7 @@
     $('sPlay').textContent='▶ تشغيل: '+s.name;
     paintPlayer(n);
     sv('surah');
+    try{history.pushState({q:'surah'},'')}catch(e){}
     window.scrollTo(0,0);
   }
 
@@ -184,7 +185,8 @@
       };
     });
   }
-  window.quranOpen=function(){ sv('quran'); ensure(function(){}); };
+  function stopAudio(){ try{ if(window.__qa){ window.__qa.pause(); } }catch(e){} showMini(false); if($('qMiniToggle')) $('qMiniToggle').textContent='▶'; }
+  window.quranOpen=function(){ sv('quran'); try{history.pushState({q:'quran'},'')}catch(e){} ensure(function(){}); };
 
   document.addEventListener('DOMContentLoaded',function(){
     var oq=$('openQuran'); if(oq) oq.onclick=function(){ window.quranOpen(); };
@@ -197,6 +199,13 @@
       a.play().then(function(){ if($('qMiniToggle')) $('qMiniToggle').textContent='⏸'; }).catch(function(){ alert('تعذر التشغيل — تحقق من الاتصال'); });
       a.onended=function(){ showMini(false); };
     };
+    var qc=$('qpClose'); if(qc) qc.onclick=function(){ stopAudio(); sv('quran'); };
+    window.addEventListener('popstate',function(){
+      var act=document.querySelector('.view.active');
+      var id=act?act.id:'';
+      if(id==='view-surah'){ sv('quran'); }
+      else if(id==='view-quran'){ sv('library'); }
+    });
     var mt=$('qMiniToggle'); if(mt) mt.onclick=function(){ var a=window.__qa; if(!a) return; if(a.paused){ a.play(); mt.textContent='⏸'; } else { a.pause(); mt.textContent='▶'; } };
     var ms=$('qMiniStop'); if(ms) ms.onclick=function(){ var a=window.__qa; if(a){ a.pause(); } showMini(false); };
     var dl=$('sDl'); if(dl) dl.onclick=function(){ download(curSurah,dl); };
