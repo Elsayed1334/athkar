@@ -2,6 +2,26 @@
 (function(){
   var Q=null, R=null, rec=0, sty=0, curSurah=1, loading=false;
   var MS={mode:'list',theme:'day',fs:100};
+  var AUTO=(localStorage.getItem('zad-auto')!=='0');
+  var curVar={sh:-1,cl:-1};
+  function paintAuto(){
+    var b=$('qpAuto'); if(!b) return;
+    b.textContent = AUTO ? 'التشغيل المتواصل: يعمل (اضغط للإيقاف)' : 'التشغيل المتواصل: متوقف (اضغط للتشغيل)';
+    b.classList.toggle('on',AUTO);
+  }
+  function playVarietyClip(sh,cl){
+    var V=window.__VARIETY; if(!V||!V.sheikhs[sh]) return;
+    var clip=V.sheikhs[sh].clips[cl]; if(!clip) return;
+    curVar={sh:sh,cl:cl};
+    var a=window.__qva||(window.__qva=new Audio());
+    a.src=clip.u; a.play().catch(function(){ alert('تعذر التشغيل — تحقق بالاتصال'); });
+    a.onended=function(){
+      if(!AUTO) return;
+      var sh2=V.sheikhs[sh];
+      if(cl+1<sh2.clips.length){ playVarietyClip(sh,cl+1); }
+      else if(sh+1<V.sheikhs.length){ playVarietyClip(sh+1,0); }
+    };
+  }
   function loadMS(){ try{ var s=JSON.parse(localStorage.getItem('zad-mushaf')||'{}'); if(s&&s.mode)MS=s; }catch(e){} }
   function saveMS(){ try{ localStorage.setItem('zad-mushaf',JSON.stringify(MS)); }catch(e){} }
   function applyMS(){
@@ -58,6 +78,7 @@
     document.body.classList.toggle('has-qmini',!!on);
   }
   function pad(n){return ('00'+n).slice(-3)}
+  function arNum(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}) }
   function idx(n){var i=0;for(var k=0;k<n-1;k++)i+=Q.surahs[k].ayahs;return i}
   function recObj(){return R[rec]}
   function srv(){var r=R[rec];var st=r.styles[sty]||r.styles[0];return st.server}
@@ -116,8 +137,9 @@
     curSurah=n;
     var s=Q.surahs[n-1], start=idx(n), h='';
     for(var k=0;k<s.ayahs;k++){
-      h+='<div class="qay"><span class="qayn">'+(k+1)+'</span><span class="qayt">'+Q.ayahs[start+k]+'</span></div>';
+      h+='<div class="qay"><span class="qayn">'+arNum(k+1)+'</span><span class="qayt">'+Q.ayahs[start+k]+'</span></div>';
     }
+    if(n!==1 && n!==9){ h='<div class="qbasm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>'+h; }
     $('sTitle').textContent=s.name+' — '+s.ayahs+' آية';
     $('sBody').innerHTML=h;
     $('sPlay').textContent='▶ تشغيل: '+s.name;
@@ -200,12 +222,12 @@
     var sh=V.sheikhs[i], h='<div class="qgroup">'+sh.name+'</div>';
     for(var k=0;k<sh.clips.length;k++){
       h+='<div class="qclip"><span class="qclipt">'+sh.clips[k].t+'</span>'+
-         '<button class="qplay" data-u="'+sh.clips[k].u+'">▶</button>'+
+         '<button class="qplay" data-u="'+sh.clips[k].u+'" data-sh="'+i+'" data-cl="'+k+'">▶</button>'+
          '<button class="qdl" data-u="'+sh.clips[k].u+'" data-n="'+sh.name+'">⬇</button></div>';
     }
     var box=$('qVarietyClips'); box.innerHTML=h;
     box.querySelectorAll('.qplay').forEach(function(b){
-      b.onclick=function(){ var a=window.__qva||(window.__qva=new Audio()); a.src=b.dataset.u; a.play().catch(function(){alert('تعذر التشغيل — تحقق من الاتصال')}); };
+      b.onclick=function(){ playVarietyClip(parseInt(b.dataset.sh,10),parseInt(b.dataset.cl,10)); };
     });
     box.querySelectorAll('.qdl').forEach(function(b){
       b.onclick=function(){
@@ -231,7 +253,10 @@
       a.src=url(curSurah);
       playingRec=rec; playingSty=sty; markPlaying(); paintPlayer(curSurah); showMini(true);
       a.play().then(function(){ if($('qMiniToggle')) $('qMiniToggle').textContent='⏸'; }).catch(function(){ alert('تعذر التشغيل — تحقق من الاتصال'); });
-      a.onended=function(){ showMini(false); };
+      a.onended=function(){
+        if(AUTO){ var before=curSurah; stepSurah(1); if(curSurah!==before && $('sPlay')) $('sPlay').click(); return; }
+        showMini(false);
+      };
     };
     var qc=$('qpClose'); if(qc) qc.onclick=function(){ stopAudio(); sv('quran'); };
     window.addEventListener('popstate',function(){
@@ -259,7 +284,8 @@
         saveMS(); applyMS();
       };
     });
-    loadMS(); applyMS();
+    var au=$('qpAuto'); if(au) au.onclick=function(e){ e.stopPropagation(); AUTO=!AUTO; try{localStorage.setItem('zad-auto',AUTO?'1':'0')}catch(err){} paintAuto(); };
+    loadMS(); applyMS(); paintAuto();
     bindNav();
     var st=$('openSettings'); if(st) st.onclick=function(){ sv('settings'); };
   });

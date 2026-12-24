@@ -1,3 +1,4 @@
+@font-face{font-family:'KFGQPC Hafs';src:url('fonts/KFGQPC-Hafs18.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 :root{
   --bg:#f7f4ec; --bg2:#efe9db; --card:#fffdf8; --ink:#16241f; --mut:#6b7d75;
   --accent:#1f6f57; --accent2:#123a33; --gold:#c08b2c; --line:#e6dfd0; --shadow:0 6px 20px rgba(22,36,31,.08);
@@ -721,7 +722,7 @@ html body nav.tabs5 .tab svg,html body nav.tabs5 .tab svg *,html body nav.tabs5 
   border-radius:12px;padding:10px 11px}
 .qayn{flex:0 0 auto;min-width:26px;height:26px;border-radius:50%;background:rgba(216,180,90,.18);color:#ffe9a8;
   font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.qayt{flex:1;font-size:17px;line-height:2.05;color:#fff;text-align:right;direction:rtl}
+.qayt{flex:1;font-size:18px;line-height:2.15;color:#fff;text-align:right;direction:rtl;font-family:'KFGQPC Hafs','AmiriQuran',serif}
 .qnav{display:flex;gap:8px;margin:6px 0 20px}
 .qnav button{flex:1;background:rgba(4,20,14,.9);color:#cfe3d8;border:1.5px solid rgba(216,180,90,.55);
   border-radius:10px;padding:10px;font-family:inherit;font-size:12.5px;cursor:pointer}
@@ -784,16 +785,23 @@ html body nav.tabs5 .tab svg,html body nav.tabs5 .tab svg *,html body nav.tabs5 
 .qdisp .qdb.on{background:#0e7c7b;color:#fff;border-color:#0e7c7b}
 .qdisp .qsep{width:1px;height:22px;background:rgba(128,128,128,.35);margin:0 4px}
 .qdisp .qfsz{font-size:13px;opacity:.8;min-width:44px;text-align:center}
-.qayahs.mushaf{display:block!important;text-align:justify;line-height:2.35;padding:14px 16px;border-radius:14px;font-family:'Amiri','Scheherazade New',serif}
+​.qayahs.mushaf{box-shadow:0 3px 14px rgba(0,0,0,.18)}
+.qayahs.mushaf{display:block!important;direction:rtl;text-align:justify;text-align-last:center;line-height:2.5;padding:16px 18px;border-radius:14px;font-family:'KFGQPC Hafs','AmiriQuran',serif;font-size:1.16em;word-spacing:normal}
 .qayahs.mushaf .qay{display:inline!important;background:none!important;border:0!important;padding:0!important;margin:0!important}
-.qayahs.mushaf .qayn{display:inline;font-size:.72em;vertical-align:super;color:#0e7c7b;margin:0 3px;background:none;border:0;min-width:0;width:auto;height:auto;padding:0}
-.qayahs.mushaf .qayt{display:inline}
-.qayahs.t-day{background:rgba(255,255,255,.55)}
-.qayahs.t-sepia{background:#f6ecd8;color:#3b2f1e}
+.qayahs.mushaf .qayn{display:inline;min-width:0;width:auto;height:auto;line-height:1;padding:0 .18em;margin:0 .12em;font-size:.6em;vertical-align:baseline;border:1px solid currentColor;border-radius:50%;background:none;color:inherit;opacity:.72}
+.qayahs.mushaf .qayt{display:inline;color:inherit}
+.qayahs.t-day{background:#fdfcf8;color:#16211f}
+.qayahs.t-sepia{background:#f6ecd8;color:#2f2517}
 .qayahs.t-sepia .qayn{color:#8a6a2f}
-.qayahs.t-night{background:#111a1c;color:#e9e4d8}
+.qayahs.t-night{background:#0e1517;color:#efe9dc}
 .qayahs.t-night .qayn{color:#7fd4c8}
 .qayahs.t-night .qay{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
 
 .qhint{position:fixed;left:50%;bottom:86px;transform:translate(-50%,14px);background:#0e7c7b;color:#fff;font-size:15px;font-weight:700;padding:10px 16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:86vw;text-align:center}
 .qhint.on{opacity:1;transform:translate(-50%,0)}
+
+.qbasm{display:block;text-align:center;font-family:'KFGQPC Hafs','AmiriQuran',serif;font-size:1.12em;margin:2px 0 10px;color:inherit}
+.qayahs.mushaf .qbasm{margin:0 0 10px}
+
+.qpAuto{width:100%;min-height:44px;margin:6px 0 4px;border-radius:12px;border:1px solid rgba(216,180,90,.55);background:rgba(216,180,90,.12);color:inherit;font-weight:700;font-size:14px}
+.qpAuto.on{background:rgba(14,124,123,.22);border-color:#0e7c7b}
