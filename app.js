@@ -421,10 +421,13 @@ var secSch=makeSoundSection({body:'scholarBody',list:'SCHOLARS',tab:'scholars',n
 var secAbt=makeSoundSection({body:'abtahelBody',list:'ABTAHEL',tab:'abtahel',links:'ABTAHEL_LINKS',countPrefix:'ابتهال',note:'ابتهالات للمبتهلين الكبار. اضغط على الكارت نفسه يشتغل. كل ابتهال مكتوب معاه مصدره وترخيصه من أرشيف الإنترنت، وتقدر تحمّله وتشغّله بعد كده من غير نت.'});
 var secTobar=makeSoundSection({body:'tobarBody',list:'ABTAHEL_TOBAR',tab:'abtahel-tobar',countPrefix:'ابتهال',note:'ابتهالات الشيخ نصر الدين طوبار. اللي عليه شارة «من الأرشيف» بيتشغّل من أرشيف الإنترنت مع لينك المصدر، والباقي محمّل جوه التطبيق وتقدر تحمّله وتشغّله من غير نت.'});
 var secNaq=makeSoundSection({body:'naqshBody',list:'ABTAHEL_NAQSH',tab:'abtahel-naqsh',countPrefix:'ابتهال',note:'ابتهالات الشيخ سيد النقشبندي. اللي عليه شارة «من الأرشيف» بيتشغّل من أرشيف الإنترنت مع لينك المصدر، والمحمّل جوه التطبيق تقدر تحمّله وتشغّله من غير نت.'});
-(function(){var rb=document.querySelectorAll('.rbtn');for(var gi=0;gi<rb.length;gi++){(function(b){b.onclick=function(){var v=b.getAttribute('data-go');if(v==='abtahel-tobar'){if(secTobar)secTobar.render();}else{if(secNaq)secNaq.render();}show(v);};})(rb[gi]);}if(el('cntTobar'))el('cntTobar').textContent='('+((window.ABTAHEL_TOBAR||[]).length)+')';
+var secMore=makeSoundSection({body:'moreBody',list:'ABTAHEL',tab:'abtahel-more',countPrefix:'ابتهال',note:'ابتهالات لمبتهلين كبار. اللي عليه شارة «من الأرشيف» بيتشغّل من أرشيف الإنترنت مع لينك المصدر، والمحمّل جوه التطبيق تقدر تحمّله وتشغّله من غير نت.'});
+(function(){var rb=document.querySelectorAll('.rbtn');for(var gi=0;gi<rb.length;gi++){(function(b){b.onclick=function(){var v=b.getAttribute('data-go');var map={'abtahel-tobar':secTobar,'abtahel-naqsh':secNaq,'abtahel-more':secMore};var s=map[v];if(s)s.render();show(v);};})(rb[gi]);}if(el('cntTobar'))el('cntTobar').textContent='('+((window.ABTAHEL_TOBAR||[]).length)+')';
+ if(el('cntMore'))el('cntMore').textContent='('+((window.ABTAHEL||[]).length)+')';
 if(el('cntNaqsh'))el('cntNaqsh').textContent='('+((window.ABTAHEL_NAQSH||[]).length)+')';
 if(el('backFromTobar'))el('backFromTobar').onclick=function(){if(secTobar)secTobar.stop();if(secAbt)secAbt.render();show('abtahel');};
-if(el('backFromNaqsh'))el('backFromNaqsh').onclick=function(){if(secNaq)secNaq.stop();if(secAbt)secAbt.render();show('abtahel');};})();
+if(el('backFromNaqsh'))el('backFromNaqsh').onclick=function(){if(secNaq)secNaq.stop();if(secAbt)secAbt.render();show('abtahel');};
+ if(el('backFromMore'))el('backFromMore').onclick=function(){if(secMore)secMore.stop();show('abtahel');};})();
 window.__renderScholars=secSch?secSch.render:null;
 if(el('backFromSch'))el('backFromSch').onclick=function(){ if(secSch)secSch.stop(); renderHome(); show('home'); };
 if(el('backFromAbt'))el('backFromAbt').onclick=function(){ if(secAbt)secAbt.stop(); renderHome(); show('home'); };
