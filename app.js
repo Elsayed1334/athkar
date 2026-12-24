@@ -197,7 +197,7 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{upda
  var it=W.items||[], st=W.page*W.PAGE, en=Math.min(st+W.PAGE,it.length), h='';
  for(var i=st;i<en;i++){
  var w=it[i], t=String(w.text||'');
- h+='<div class="wcard"><img loading="lazy" decoding="async" src="'+w.img+'" alt="خلفية: '+t.slice(0,40)+'">'
+ h+='<div class="wcard"><img loading="lazy" decoding="async" src="'+(w.thumb||w.img)+'" onerror="this.onerror=null;this.src=\''+w.img+'\'" alt="خلفية: '+t.slice(0,40)+'">'
  +'<div class="wbody"><div class="wtxt">'+t+'</div><div class="wmeta">'+(w.cat||'')+(w.src?' · '+w.src:'')+'</div>'
  +'<div class="wbtns"><a href="'+w.img+'" download="'+w.id+'.jpg" target="_blank" rel="noopener"> تحميل</a>'
  +'<button data-wshare="'+w.img+'">↗ مشاركة</button></div></div></div>';
@@ -208,6 +208,7 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{upda
  }
  function load(){
  if(W.items){ render(); return }
+ if(window.__WALLS && window.__WALLS.length){ W.items=window.__WALLS; render(); return; }
  fetch('wall/items.json').then(function(r){return r.json()}).then(function(d){ W.items=d||[]; render(); })
  .catch(function(){ var g=$('wallGrid'); if(g)g.innerHTML='<p class="src-note">مش قادر يحمّل الخلفيات دلوقتي. اتأكد من النت وجرّب تاني.</p>'; });
  }
