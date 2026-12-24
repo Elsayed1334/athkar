@@ -816,3 +816,13 @@ html body nav.tabs5 .tab svg,html body nav.tabs5 .tab svg *,html body nav.tabs5 
 .splayer .spmeta span{display:block;color:#eaf3ee;font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .splayer .spv,.splayer .spn,.splayer .spx{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;width:34px;height:34px;font-size:17px;line-height:1;cursor:pointer}
 .splayer .spx{width:30px;height:30px;font-size:14px}
+
+/* مشغّل التلاوات المتنوعة */
+.vplayer{position:fixed;left:8px;right:8px;bottom:calc(58px + env(safe-area-inset-bottom,0));display:none;align-items:center;gap:8px;background:linear-gradient(180deg,#0f6b4f,#0a4d36);border:1px solid rgba(216,180,90,.55);border-radius:14px;padding:8px 10px;z-index:30;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.vplayer.on{display:flex}
+.vplayer .vpmeta{flex:1;min-width:0;text-align:center}
+.vplayer .vpmeta b{display:block;color:#f0c76a;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vplayer .vpmeta span{display:block;color:#eaf3ee;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vplayer .vpv,.vplayer .vpn,.vplayer .vpx{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;width:34px;height:34px;font-size:17px;cursor:pointer}
+.vplayer .vpx{width:30px;height:30px;font-size:14px}
+#qVarietyClips .qclip.on{background:rgba(14,124,123,.18);border-radius:10px}

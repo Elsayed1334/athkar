@@ -9,18 +9,62 @@
     b.textContent = AUTO ? 'التشغيل المتواصل: يعمل (اضغط للإيقاف)' : 'التشغيل المتواصل: متوقف (اضغط للتشغيل)';
     b.classList.toggle('on',AUTO);
   }
+  /* مشغّل التلاوات المتنوعة: شريط ظاهر باسم الشيخ والعنوان + سابق/تالي + إغلاق + بث مباشر */
+  var varTimer=null;
+  function varBar(){
+    var b=document.getElementById('varPlayer');
+    if(b) return b;
+    b=document.createElement('div'); b.id='varPlayer'; b.className='vplayer';
+    b.innerHTML='<button class="vpv" aria-label="السابق">‹</button>'
+      +'<div class="vpmeta"><b id="vpName">—</b><span id="vpTitle">—</span></div>'
+      +'<button class="vpn" aria-label="التالي">›</button>'
+      +'<button class="vpx" aria-label="إغلاق">✕</button>';
+    document.body.appendChild(b);
+    b.querySelector('.vpv').onclick=function(){ if(curVar && curVar.cl>0) playVarietyClip(curVar.sh,curVar.cl-1); else if(curVar && curVar.sh>0){ var V=window.__VARIETY; var p=V.sheikhs[curVar.sh-1]; playVarietyClip(curVar.sh-1,p.clips.length-1); } };
+    b.querySelector('.vpn').onclick=function(){ var V=window.__VARIETY; if(!curVar||!V) return; if(this.textContent==='↻'){ playVarietyClip(curVar.sh,curVar.cl); return; } var sh=V.sheikhs[curVar.sh]; if(curVar.cl+1<sh.clips.length) playVarietyClip(curVar.sh,curVar.cl+1); else if(curVar.sh+1<V.sheikhs.length) playVarietyClip(curVar.sh+1,0); };
+    b.querySelector('.vpx').onclick=function(){ stopVariety(); };
+    return b;
+  }
+  function stopVariety(){
+    if(varTimer){ clearTimeout(varTimer); varTimer=null; }
+    var a=window.__qva; if(a){ try{a.pause();}catch(e){} }
+    var b=document.getElementById('varPlayer'); if(b) b.classList.remove('on');
+    Array.prototype.forEach.call(document.querySelectorAll('#qVarietyClips .qclip'),function(x){ x.classList.remove('on'); });
+  }
+  function varFail(msg){
+    var b=document.getElementById('varPlayer'); if(!b) return;
+    var t=b.querySelector('#vpTitle'); if(t) t.textContent=msg||'تعذر التشغيل — جرّب تاني';
+    var nx=b.querySelector('.vpn'); if(nx) nx.textContent='↻';
+  }
   function playVarietyClip(sh,cl){
     var V=window.__VARIETY; if(!V||!V.sheikhs[sh]) return;
     var clip=V.sheikhs[sh].clips[cl]; if(!clip) return;
     curVar={sh:sh,cl:cl};
+    var b=varBar(); b.classList.add('on');
+    var n=b.querySelector('#vpName'), t=b.querySelector('#vpTitle'), nx=b.querySelector('.vpn');
+    if(n) n.textContent=V.sheikhs[sh].name||'';
+    if(t) t.textContent=clip.t||'';
+    if(nx) nx.textContent='›';
+    Array.prototype.forEach.call(document.querySelectorAll('#qVarietyClips .qclip'),function(x){ x.classList.remove('on'); });
+    var rows=document.querySelectorAll('#qVarietyClips .qclip');
+    for(var i=0;i<rows.length;i++){ var pb=rows[i].querySelector('.qplay'); if(pb && +pb.dataset.sh===sh && +pb.dataset.cl===cl){ rows[i].classList.add('on'); } }
     var a=window.__qva||(window.__qva=new Audio());
-    a.src=clip.u; a.play().catch(function(){ alert('تعذر التشغيل — تحقق بالاتصال'); });
+    try{ a.pause(); }catch(e){}
+    a.preload='auto';
+    a.onplaying=function(){ if(varTimer){ clearTimeout(varTimer); varTimer=null; } var bb=document.getElementById('varPlayer'); if(bb){ bb.classList.remove('failed'); } };
+    a.onerror=function(){ varFail('تعذر التشغيل — اضغط ↻ للمحاولة'); };
     a.onended=function(){
       if(!AUTO) return;
       var sh2=V.sheikhs[sh];
       if(cl+1<sh2.clips.length){ playVarietyClip(sh,cl+1); }
       else if(sh+1<V.sheikhs.length){ playVarietyClip(sh+1,0); }
     };
+    a.src=clip.u;
+    var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){ varFail('تعذر التشغيل — اضغط ↻ للمحاولة'); });
+    if(varTimer) clearTimeout(varTimer);
+    varTimer=setTimeout(function(){
+      try{ if(a.readyState<2 || a.currentTime<0.05){ varFail('الشبكة بطيئة — اضغط ↻ للمحاولة'); } }catch(e){}
+    }, 8000);
   }
   function loadMS(){ try{ var s=JSON.parse(localStorage.getItem('zad-mushaf')||'{}'); if(s&&s.mode)MS=s; }catch(e){} }
   function saveMS(){ try{ localStorage.setItem('zad-mushaf',JSON.stringify(MS)); }catch(e){} }
