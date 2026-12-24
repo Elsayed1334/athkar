@@ -704,3 +704,29 @@ html body nav.tabs5 .tab.active::after{content:none!important;display:none!impor
 html body main{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
 html body nav.tabs5 .tab svg,html body nav.tabs5 .tab svg *,html body nav.tabs5 .tab svg path{
   opacity:1!important;visibility:visible!important}
+
+/* ===== v218 — المصحف الشريف ===== */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:8px 0 14px}
+.qs{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;
+  background:rgba(6,30,21,.82);border:1.5px solid rgba(216,180,90,.6);color:#f2f8f4;font-family:inherit;cursor:pointer}
+.qs .qsn{font-size:11px;color:#d8b45a;font-weight:800}
+.qs .qst{font-size:12.5px;font-weight:700;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.qs .qsa{font-size:10px;opacity:.7}
+.qbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.qbar button{flex:1 1 auto;min-width:110px;background:rgba(216,180,90,.16);color:#ffe9a8;border:1.5px solid rgba(216,180,90,.75);
+  border-radius:10px;padding:9px 10px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.qbar button:disabled{opacity:.6}
+.qayahs{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.qay{display:flex;gap:8px;align-items:flex-start;background:rgba(6,30,21,.72);border:1px solid rgba(216,180,90,.35);
+  border-radius:12px;padding:10px 11px}
+.qayn{flex:0 0 auto;min-width:26px;height:26px;border-radius:50%;background:rgba(216,180,90,.18);color:#ffe9a8;
+  font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.qayt{flex:1;font-size:17px;line-height:2.05;color:#fff;text-align:right;direction:rtl}
+.qnav{display:flex;gap:8px;margin:6px 0 20px}
+.qnav button{flex:1;background:rgba(4,20,14,.9);color:#cfe3d8;border:1.5px solid rgba(216,180,90,.55);
+  border-radius:10px;padding:10px;font-family:inherit;font-size:12.5px;cursor:pointer}
+/* v218 — تنسيق ملاحظة المصدر ومسافات قائمة القرّاء */
+#view-quran #qSrc{margin:2px 0 10px!important;line-height:1.85!important;font-size:11.5px!important;position:relative;z-index:1}
+#view-quran .rbar{margin:6px 0 10px!important;display:flex;flex-wrap:wrap;gap:6px}
+#view-quran .rbtn{flex:1 1 44%;min-width:0;font-size:12px!important;padding:8px 6px!important;line-height:1.35!important}
+#view-quran .rbtn b{display:block;font-size:10px;opacity:.75;font-weight:600}
