@@ -1,7 +1,28 @@
 /* v218 — المصحف الشريف: نص عثماني (تنزيل) + صوت ٨ قرّاء + تحميل للسور */
 (function(){
   var Q=null, R=null, rec=0, sty=0, curSurah=1, loading=false;
+  var MS={mode:'list',theme:'day',fs:100};
+  function loadMS(){ try{ var s=JSON.parse(localStorage.getItem('zad-mushaf')||'{}'); if(s&&s.mode)MS=s; }catch(e){} }
+  function saveMS(){ try{ localStorage.setItem('zad-mushaf',JSON.stringify(MS)); }catch(e){} }
+  function applyMS(){
+    var b=$('sBody'); if(!b) return;
+    b.className='qayahs'+(MS.mode==='mushaf'?' mushaf':'')+' t-'+(MS.theme||'day');
+    b.style.fontSize=(MS.fs||100)+'%';
+    if($('qFsz')) $('qFsz').textContent=(MS.fs||100)+'%';
+    Array.prototype.forEach.call(document.querySelectorAll('#qDisp .qdb'),function(x){
+      if(x.dataset.mode) x.classList.toggle('on', x.dataset.mode===MS.mode);
+      if(x.dataset.theme) x.classList.toggle('on', x.dataset.theme===MS.theme);
+    });
+  }
   function $(id){return document.getElementById(id)}
+  var __hT=null;
+  function hint(msg){
+    var el=$('qhint');
+    if(!el){ el=document.createElement('div'); el.id='qhint'; el.className='qhint'; document.body.appendChild(el); }
+    el.textContent=msg; el.classList.add('on');
+    if(__hT) clearTimeout(__hT);
+    __hT=setTimeout(function(){ el.classList.remove('on'); },2400);
+  }
   function sv(v){
     var vs=document.querySelectorAll('.view');
     for(var i=0;i<vs.length;i++) vs[i].classList.toggle('active', vs[i].id==='view-'+v);
@@ -60,7 +81,7 @@
     }
     $('qReciters').innerHTML=h;
     Array.prototype.forEach.call($('qReciters').querySelectorAll('.qrec'),function(b){
-      b.onclick=function(){ rec=parseInt(b.dataset.r,10); sty=0; renderReciters(); renderStyles(); };
+      b.onclick=function(){ rec=parseInt(b.dataset.r,10); sty=0; renderReciters(); renderStyles(); hint('اختر السورة من أسفل'); };
     });
     renderStyles();
   }
@@ -101,11 +122,24 @@
     $('sBody').innerHTML=h;
     $('sPlay').textContent='▶ تشغيل: '+s.name;
     paintPlayer(n);
+    applyMS();
     sv('surah');
     try{history.pushState({q:'surah'},'')}catch(e){}
     window.scrollTo(0,0);
   }
 
+  function recSurahList(){ var r=recObj(); return (r && r.surahs && r.surahs.length)?r.surahs:null }
+  function stepSurah(dir){
+    var list=recSurahList(), n=curSurah;
+    if(list){
+      var i=list.indexOf(n); if(i<0) i=0;
+      var j2=i+dir; if(j2<0||j2>=list.length) return;
+      n=list[j2];
+    } else { n=curSurah+dir; if(n<1||n>114) return; }
+    var wasPlaying=(window.__qa && !window.__qa.paused);
+    openSurah(n);
+    if(wasPlaying && $('sPlay')) $('sPlay').click();
+  }
   function url(n){ return srv()+pad(n)+'.mp3' }
   function fileName(n){ return 'quran-'+pad(n)+'-'+recObj().name.replace(/[^\u0621-\u064A0-9a-zA-Z]+/g,'-')+'-'+(recObj().styles[sty]||recObj().styles[0]).label+'.mp3' }
 
@@ -157,7 +191,7 @@
     var box=$('qVariety'); if(!box) return;
     box.innerHTML=V.sheikhs.map(function(sh,i){return '<button class="rbtn qvar" data-i="'+i+'">'+sh.name+' <b>'+sh.clips.length+' تلاوة</b></button>'}).join('');
     Array.prototype.forEach.call(box.querySelectorAll('.qvar'),function(b){
-      b.onclick=function(){ showVarietyClips(parseInt(b.dataset.i,10)); };
+      b.onclick=function(){ showVarietyClips(parseInt(b.dataset.i,10)); hint('تلاوات الشيخ تحت'); };
     });
     showVarietyClips(0);
   }
@@ -211,7 +245,21 @@
     var dl=$('sDl'); if(dl) dl.onclick=function(){ download(curSurah,dl); };
     var al=$('sAll'); if(al) al.onclick=function(){ downloadAll(al); };
     var pv=$('sPrev'); if(pv) pv.onclick=function(){ if(curSurah>1) openSurah(curSurah-1); };
-    var nx=$('sNext'); if(nx) nx.onclick=function(){ if(curSurah<114) openSurah(curSurah+1); };
+    var nx=$('sNext'); if(nx) nx.onclick=function(){ stepSurah(1); };
+    var qpv=$('qpPrev'); if(qpv) qpv.onclick=function(e){ e.stopPropagation(); stepSurah(-1); };
+    var qpn=$('qpNext'); if(qpn) qpn.onclick=function(e){ e.stopPropagation(); stepSurah(1); };
+    var qpl=$('qPlayer'); if(qpl) qpl.onclick=function(e){ if(e.target.closest('button')) return; openSurah(curSurah); window.scrollTo(0,0); };
+    var qm=$('qMini'); if(qm) qm.onclick=function(e){ if(e.target.closest('button')) return; openSurah(curSurah); };
+    Array.prototype.forEach.call(document.querySelectorAll('#qDisp .qdb'),function(x){
+      x.onclick=function(){
+        if(x.dataset.mode){ MS.mode=x.dataset.mode; }
+        else if(x.dataset.theme){ MS.theme=x.dataset.theme; }
+        else if(x.id==='qFPlus'){ MS.fs=Math.min(160,(MS.fs||100)+10); }
+        else if(x.id==='qFMinus'){ MS.fs=Math.max(70,(MS.fs||100)-10); }
+        saveMS(); applyMS();
+      };
+    });
+    loadMS(); applyMS();
     bindNav();
     var st=$('openSettings'); if(st) st.onclick=function(){ sv('settings'); };
   });
