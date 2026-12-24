@@ -93,6 +93,18 @@
     next();
   }
 
+
+  function bindNav(){
+    var q=$('navQuran'); if(q) q.onclick=function(){ window.quranOpen(); };
+    var a=$('navAdhkar'); if(a) a.onclick=function(){ try{renderHome()}catch(e){} sv('cats'); };
+    var b=$('navAbt'); if(b) b.onclick=function(){ sv('abtahel'); };
+    var w=$('navWall'); if(w) w.onclick=function(){ if(window.__openWall){window.__openWall()} else {sv('wall')} };
+    var m=$('navMore'); if(m) m.onclick=function(){ sv('more'); };
+    var lg=document.querySelector('#view-home .zad-home img, #view-home .zad-home');
+    if(lg){ lg.style.cursor='pointer'; lg.onclick=function(){ try{renderHome()}catch(e){} sv('home'); }; }
+    var titles=document.querySelectorAll('.storybar .stitle');
+    for(var i=0;i<titles.length;i++){ titles[i].style.cursor='pointer'; titles[i].title='الرئيسية'; titles[i].onclick=function(){ sv('home'); }; }
+  }
   window.quranOpen=function(){ sv('quran'); ensure(function(){}); };
 
   document.addEventListener('DOMContentLoaded',function(){
@@ -104,6 +116,7 @@
     var al=$('sAll'); if(al) al.onclick=function(){ downloadAll(al); };
     var pv=$('sPrev'); if(pv) pv.onclick=function(){ if(curSurah>1) openSurah(curSurah-1); };
     var nx=$('sNext'); if(nx) nx.onclick=function(){ if(curSurah<114) openSurah(curSurah+1); };
+    bindNav();
     var st=$('openSettings'); if(st) st.onclick=function(){ sv('settings'); };
   });
 })();
