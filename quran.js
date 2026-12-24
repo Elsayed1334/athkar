@@ -21,7 +21,7 @@
     if(window.__QURAN&&window.__RECITERS){
       Q=window.__QURAN; R=window.__RECITERS.reciters;
       $('qSrc').textContent='النص: '+Q.source+' — السور ١١٤ والآيات '+Q.ayahs.length+'، والصوت من mp3quran.net (تحققنا من سور ١ و٣٦ و١١٤ لكل قارئ).';
-      renderReciters(); renderList(); cb(); return;
+      renderReciters(); renderList(); renderVariety(); cb(); return;
     }
     $('quranList').innerHTML='<div class="note">تعذر تحميل بيانات المصحف.</div>';
   }
@@ -122,6 +122,40 @@
     if(lg){ lg.style.cursor='pointer'; lg.onclick=function(){ try{renderHome()}catch(e){} sv('home'); }; }
     var titles=document.querySelectorAll('.storybar .stitle');
     for(var i=0;i<titles.length;i++){ titles[i].style.cursor='pointer'; titles[i].title='الرئيسية'; titles[i].onclick=function(){ sv('home'); }; }
+  }
+
+  function renderVariety(){
+    var V=window.__VARIETY; if(!V||!V.sheikhs) return;
+    var box=$('qVariety'); if(!box) return;
+    box.innerHTML=V.sheikhs.map(function(sh,i){return '<button class="rbtn qvar" data-i="'+i+'">'+sh.name+' <b>'+sh.clips.length+' تلاوة</b></button>'}).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.qvar'),function(b){
+      b.onclick=function(){ showVarietyClips(parseInt(b.dataset.i,10)); };
+    });
+    showVarietyClips(0);
+  }
+  function showVarietyClips(i){
+    var V=window.__VARIETY; if(!V||!V.sheikhs[i]) return;
+    var sh=V.sheikhs[i], h='<div class="qgroup">'+sh.name+'</div>';
+    for(var k=0;k<sh.clips.length;k++){
+      h+='<div class="qclip"><span class="qclipt">'+sh.clips[k].t+'</span>'+
+         '<button class="qplay" data-u="'+sh.clips[k].u+'">▶</button>'+
+         '<button class="qdl" data-u="'+sh.clips[k].u+'" data-n="'+sh.name+'">⬇</button></div>';
+    }
+    var box=$('qVarietyClips'); box.innerHTML=h;
+    box.querySelectorAll('.qplay').forEach(function(b){
+      b.onclick=function(){ var a=window.__qva||(window.__qva=new Audio()); a.src=b.dataset.u; a.play().catch(function(){alert('تعذر التشغيل — تحقق من الاتصال')}); };
+    });
+    box.querySelectorAll('.qdl').forEach(function(b){
+      b.onclick=function(){
+        var btn=b; btn.disabled=true; btn.textContent='…';
+        fetch(b.dataset.u).then(function(r){return r.blob()}).then(function(bl){
+          var fr=new FileReader(); fr.onload=function(){
+            try{ window.Android.saveFileB64('tilawa-'+Date.now()+'.mp3', String(fr.result).split(',')[1], 'audio/mpeg'); }catch(e){ alert('تعذر الحفظ'); }
+            btn.disabled=false; btn.textContent='⬇';
+          }; fr.readAsDataURL(bl);
+        }).catch(function(){ btn.disabled=false; btn.textContent='⬇'; alert('تعذر التحميل'); });
+      };
+    });
   }
   window.quranOpen=function(){ sv('quran'); ensure(function(){}); };
 
