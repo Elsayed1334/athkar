@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<style id="inline-css-base">
+/* شبكة إتقان — أساس الاستجابة للموبايل (ملف واحد لكل المواقع)
+   سطر واحد في كل موقع. لو حصلت مشكلة في موقع: امسح السطر من عنده بس.
+   لا يغيّر ألوان ولا خطوط الهوية — بس أحجام القراءة، أهداف اللمس، ومنع التمرير الأفقي. */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+@media (max-width: 640px) {
+  /* 1) منع التمرير الأفقي */
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body * { min-width: 0; }
+  img, video, iframe, embed, object, svg, canvas { max-width: 100% !important; height: auto; }
+  pre, code { max-width: 100%; overflow-x: auto; }
+
+  /* 2) الجداول: سكرول داخلي بدل ما تفيض الصفحة */
+  table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl, .table-wrap, .table-responsive { max-width: 100%; overflow-x: auto; }
+
+  /* 3) حد أدنى للخط: 12px للتفاصيل والشرائح، 15px للمتن */
+  p, li, dd, dt, td, th, blockquote, label, figcaption { font-size: max(15px, 1em) !important; }
+  small, time, cite, figcaption,
+  .small, .meta, .sub, .subtitle, .note, .hint, .date, .time, .tag, .tags, .chip, .chips,
+  .badge, .badges, .pill, .pills, .lvl, .label, .eyebrow, .crumb, .breadcrumb, .foot, footer,
+  .muted, .src, .source, .count, .stat, .stats,
+  [class*="badge"], [class*="tag"], [class*="chip"], [class*="pill"], [class*="meta"], [class*="sub-"],
+  [class*="author"], [class*="freq"], [class*="sat"], [class*="cover"], [class*="mark"], [class*="bcard"],
+  [class*="card-"], .b, .b * {
+    font-size: max(12px, 1em) !important;
+  }
+
+  /* 4) أهداف اللمس 44px */
+  a, button, [role="button"], input, select, textarea,
+  .btn, .btn-sm, .btn-mini, .mini, .icon-btn, .iconbtn, .tab, .chip, .pill, .toggle, .lang, .lang-btn {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+  /* روابط النص جوه الفقرات والقوائم مش أزرار: الارتفاع بس */
+  a:not([class]):not([role]), p a, li a, td a, .txt a, .desc a, .card p a { min-width: 0 !important; }
+
+  /* 5) الهيدرات والأشرطة: تلفّ ولا تفيض */
+  header, .header, .topbar, .top-bar, .site-header, .mihna-top, .hero, .toolbar, nav {
+    max-width: 100%;
+    overflow-x: auto;
+    flex-wrap: wrap;
+  }
+  header > *, .header > *, .topbar > *, .site-header > * { max-width: 100%; }
+
+  /* 6) جولة ٢: حملة النص الصغير المتبقي (عناصر inline بدون كلاس + كلاسات المواقع) */
+  span, b, i, em, strong, small, cite, time, sup, sub, mark, abbr, code, kbd, s, u, q, dfn {
+    font-size: max(12px, 1em) !important;
+  }
+  .tsub, .nen, .lbl, .tpl, .tgroup, .plat, .cur, .brand-sub, .en, .ar, .origlbl,
+  .cnum, .lb, .empty, .themebtn, .langbtn, .no, .offi, .freq, .satname {
+    font-size: max(12px, 1em) !important;
+  }
+
+  /* 7) جولة ٢: أهداف اللمس — الحشو مش تكبير الخط */
+  a, button, [role="button"] { display: inline-flex; align-items: center; justify-content: center; }
+  a:not([class]), a.open, button.langbtn, button.tpl, button.btn, .themebtn {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding-block: 8px;
+    padding-inline: 6px;
+  }
+  /* روابط النص جوه المتن: مساحة اللمس من السطر نفسه، مش بلوك ٤٤px */
+  p a, li a, td a, dd a, .prose a, .desc a, .txt a, .card p a, .hero p a {
+    min-height: 0 !important;
+    min-width: 0 !important;
+    padding-block: 0;
+    display: inline;
+  }
+}
+
+/* ===== إعلانات (نسخة نهائية 18 ديسمبر): مقاس الشبكة زي ما هو، متمركز، بدون قص ===== */
+html body .adsx,html body .adsx-slot,html body [data-adsx-slot],html body [class*="ad-slot"],html body [class*="adslot"]{
+  display:block!important;width:auto!important;max-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  margin:14px auto!important;padding:0!important;overflow:visible!important;
+  border-radius:14px;box-shadow:0 6px 18px rgba(15,42,29,.10);background:transparent;text-align:center;
+}
+html body .adsx iframe,html body .adsx-slot iframe,html body [data-adsx-slot] iframe,html body [class*="ad-slot"] iframe,html body [class*="adslot"] iframe{
+  max-width:100%!important;border:0!important;border-radius:12px!important;display:block!important;margin:0 auto!important;
+}
+html body .adsx img,html body .adsx-slot img,html body [data-adsx-slot] img{max-width:100%!important;height:auto!important;display:block!important;margin:0 auto!important;border-radius:12px!important}
+html body .adsx:empty,html body .adsx-slot:empty,html body [data-adsx-slot]:empty{display:none!important}
+body:has([data-adsx-slot="end-of-main"]) > .adsx[data-adsx-slot="before-main"],
+body:has([data-adsx-slot="end-of-main"]) > .adsx-top{display:none!important}
+#app:has(> .adsx-top),.app:has(> .adsx-top){display:flex!important;flex-direction:column!important}
+#app > .adsx-top,.app > .adsx-top,#app > .adsx[data-adsx-slot="before-main"],.app > .adsx[data-adsx-slot="before-main"]{order:9!important}
+</style>
+<meta name="8c6bf3cf24cef087c53f6056ec2bf4c8929abeac" content="8c6bf3cf24cef087c53f6056ec2bf4c8929abeac" />
+
+<style id="inline-css-xnet">
+/* شريط شبكة إتقان المشترك — ملف واحد لكل المواقع
+   على الموبايل بيلفّ على سطرين بدل ما آخر عنصر يتقطع عند الحد */
+@media (max-width:640px){
+  #netstrip,.xnet{
+    flex-wrap:wrap!important;
+    white-space:normal!important;
+    overflow-x:visible!important;
+    justify-content:center!important;
+    row-gap:5px!important;
+    padding-top:7px!important;
+    padding-bottom:9px!important;
+  }
+  #netstrip>*,.xnet>*{white-space:normal!important}
+}
+
+/* ===== إعلانات (نسخة نهائية 18 ديسمبر): مقاس الشبكة زي ما هو، متمركز، بدون قص ===== */
+html body .adsx,html body .adsx-slot,html body [data-adsx-slot],html body [class*="ad-slot"],html body [class*="adslot"]{
+  display:block!important;width:auto!important;max-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  margin:14px auto!important;padding:0!important;overflow:visible!important;
+  border-radius:14px;box-shadow:0 6px 18px rgba(15,42,29,.10);background:transparent;text-align:center;
+}
+html body .adsx iframe,html body .adsx-slot iframe,html body [data-adsx-slot] iframe,html body [class*="ad-slot"] iframe,html body [class*="adslot"] iframe{
+  max-width:100%!important;border:0!important;border-radius:12px!important;display:block!important;margin:0 auto!important;
+}
+html body .adsx img,html body .adsx-slot img,html body [data-adsx-slot] img{max-width:100%!important;height:auto!important;display:block!important;margin:0 auto!important;border-radius:12px!important}
+html body .adsx:empty,html body .adsx-slot:empty,html body [data-adsx-slot]:empty{display:none!important}
+body:has([data-adsx-slot="end-of-main"]) > .adsx[data-adsx-slot="before-main"],
+body:has([data-adsx-slot="end-of-main"]) > .adsx-top{display:none!important}
+#app:has(> .adsx-top),.app:has(> .adsx-top){display:flex!important;flex-direction:column!important}
+#app > .adsx-top,.app > .adsx-top,#app > .adsx[data-adsx-slot="before-main"],.app > .adsx[data-adsx-slot="before-main"]{order:9!important}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>زاد الذاكرين — أذكار وأدعية يومية</title>
+<meta name="description" content="زاد الذاكرين: أذكار الصباح والمساء والنوم والاستيقاظ والأكل والسفر والصلاة، وأدعية مأثورة، كل ذكر بنصه وفضله ومصدره. مجاني.">
+<meta name="theme-color" content="#0f2b26">
+<link rel="manifest" href="manifest.json?v=3"><link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="img/icons/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="img/icons/apple-touch-icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=126">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1QWMDDZC1F"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-1QWMDDZC1F");</script>
+<script src="https://elsayed1334.github.io/ads/ads.js?v=1" defer></script>
+<style id="tap44">@media (max-width:640px){button,[role=button],.btn,.chip,.tab,.icon-btn,.iconbtn,.fav,.fav-btn,.qact,.cat-chip,.tag,.l,.q,.mini,.mini-wa,.tool,.tpl,.sw,.ico,.x,.copy,.lang,.lang-btn,.langsw,.cpb,.theme-btn,.prod-store,.link-more,.offer-meta,.btn-sm,.btn.sm,.btn.ghost,.btn.gold,.btn.primary,.btn.s,.on,.rm-b,.rm-x,.pb,.js-copyrss{min-height:44px;display:inline-flex;align-items:center;justify-content:center}button,.icon-btn,.iconbtn,.fav,.fav-btn,.x,.ico,.tool,.sw,.copy,.lang,.lang-btn,.theme-btn,.lang-toggle,.mini,.mini-wa,.qact,.rm-b,.rm-x{min-width:44px}}</style> <link rel="canonical" href="https://athkar.itqan-ifrs.com/">
+</head>
+<body>
+<div id="eimanNet" dir="rtl" style="display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px;background:#f7f4ec;color:#16241f;font-family:inherit;font-size:12px;font-weight:500;line-height:1.55;border-bottom:1px solid #c9a22766;text-align:center"><span class="en-brand" style="color:#8a6d2c">الشبكة الإيمانية</span><span class="en-sep">·</span><a href="https://nour.itqan-ifrs.com/" style="color:#16241f;text-decoration:none;font-weight:500">نور الله</a><span class="en-sep">·</span><span style="color:#8a6d2c;font-weight:600">زاد الذاكرين</span><span class="en-sep">·</span><a href="https://anbiya.itqan-ifrs.com/" style="color:#16241f;text-decoration:none;font-weight:500">حكاية نبي</a></div><style id="eimanNetCss">#eimanNet a,#eimanNet span{font-weight:500;letter-spacing:0}#eimanNet a{padding:1px 2px}#eimanNet .en-brand{font-weight:600}#eimanNet .en-sep{opacity:.55;font-weight:400;padding:0 1px}@media(max-width:430px){#eimanNet{font-size:11.5px;gap:8px;padding:9px 10px;line-height:1.5}}body.night #eimanNet,.night #eimanNet{background:#0d1613!important;color:#eef3ef!important;border-bottom-color:#c9a22755!important}body.night #eimanNet a,.night #eimanNet a,body.night #eimanNet .en-brand,.night #eimanNet .en-brand{color:#eef3ef!important}</style>
+<header class="top"> <div class="brand"><div class="logo"><img class="brand-logo" src="img/icons/icon-192.png" alt="زاد الذاكرين" width="42" height="42"></div><div><div class="brand-name">زاد الذاكرين</div><div class="brand-sub">ذكر وطمأنينة</div></div></div> <div class="hstats"> <button class="icon-btn" id="nightBtn" title="الوضع الليلي"></button> </div>
+</header> <main> <div class="remind" id="remind" hidden> <div class="rm-t" id="remindT"></div> <button class="rm-b" id="remindGo">افتح الأذكار</button> <button class="rm-x" id="remindX" title="إخفاء">×</button> </div> <section class="view active" id="view-home"> <div class="zad-home">
+ <div class="zad-top">
+  <button class="zad-ico" id="zadGear" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M12 8.6A3.4 3.4 0 1 0 12 15.4 3.4 3.4 0 0 0 12 8.6m8.4 4.7v-2.6l-2.2-.4a6.6 6.6 0 0 0-.8-1.9l1.3-1.8-1.8-1.8-1.8 1.3a6.6 6.6 0 0 0-1.9-.8L12.8 3h-2.6l-.4 2.2a6.6 6.6 0 0 0-1.9.8L6.1 4.7 4.3 6.5l1.3 1.8a6.6 6.6 0 0 0-.8 1.9L2.6 10.7v2.6l2.2.4a6.6 6.6 0 0 0 .8 1.9l-1.3 1.8 1.8 1.8 1.8-1.3a6.6 6.6 0 0 0 1.9.8l.4 2.2h2.6l.4-2.2a6.6 6.6 0 0 0 1.9-.8l1.8 1.3 1.8-1.8-1.3-1.8a6.6 6.6 0 0 0 .8-1.9z"/></svg></button>
+  <button class="zad-ico" id="zadBell" aria-label="التنبيهات"><svg viewBox="0 0 24 24"><path d="M12 3a5.6 5.6 0 0 0-5.6 5.6v3.2L5 15.4h14l-1.4-3.6V8.6A5.6 5.6 0 0 0 12 3m0 18a2.6 2.6 0 0 0 2.5-2h-5A2.6 2.6 0 0 0 12 21"/></svg><i class="zad-badge">1</i></button>
+ </div>
+ <div class="zad-hero">
+  <div class="zad-shieldwrap"><h1 class="zad-sr">زاد الذاكرين — ذكر.. طمأنينة.. قرب من الله</h1><img class="zad-shieldimg" src="img/zad/shield4.png" alt="زاد الذاكرين — ذكر.. طمأنينة.. قرب من الله"></div><div class="zad-book"><img class="zad-bookimg" src="img/zad/book.png" alt=""></div>
+ </div>
+ <div class="zad-cards">
+  <button class="zad-card" data-zv="cats"><svg viewBox="0 0 24 24"><path d="M4 4.5h7V20H4zM13 4.5h7V20h-7z"/></svg><b>الأذكار</b><small>كل الأذكار</small></button>
+  <button class="zad-card" data-zv="fav"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.8l6.1-.7z"/></svg><b>المفضلة</b><small>أذكارك المفضلة</small></button>
+  <button class="zad-card" data-zv="tasbeeh"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 2.2a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="16.2" cy="8.2" r="1.6"/><circle cx="17.6" cy="12" r="1.6"/><circle cx="16.2" cy="15.8" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="7.8" cy="15.8" r="1.6"/><circle cx="6.4" cy="12" r="1.6"/><circle cx="7.8" cy="8.2" r="1.6"/></svg><b>التسبيح</b><small>سبح بحمده</small></button>
+  <button class="zad-card" id="zadNight"><svg viewBox="0 0 24 24"><path d="M15.5 3.2a9 9 0 1 0 5.3 14.6A9.6 9.6 0 0 1 15.5 3.2"/></svg><b>وضع الليل</b><small>راحة أعينكم</small></button>
+ </div>
+ <div class="zad-player">
+  <div class="zad-pt"><span>أذكار اليوم</span><svg viewBox="0 0 40 20" class="zad-wave"><path d="M2 10h3M7 6v8M11 3v14M15 7v6M19 5v10M23 8v4M27 4v12M31 7v6M35 9v2" stroke="#f6d98a" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div class="zad-pbody">
+   <div class="zad-thumb"></div>
+   <p class="zad-ptext">بِسْمِ اللَّهِ، الَّذِي لا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ.</p>
+  </div>
+  <div class="zad-prow">
+   <button class="zad-pbtn" id="zadPrev" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zm3.5 7L18 5v14z"/></svg></button>
+   <button class="zad-pbtn zad-play" id="zadPlay" aria-label="تشغيل"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></button>
+   <button class="zad-pbtn" id="zadNext" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM6 5l8.5 7L6 19z"/></svg></button>
+   <div class="zad-prog"><input type="range" id="zadSeek" min="0" max="1000" value="0"><div class="zad-times"><span id="zadCur">00:00</span><span id="zadDur">01:24</span></div></div>
+   <button class="zad-pbtn" id="zadVol" aria-label="الصوت"><svg viewBox="0 0 24 24"><path d="M4 9h3l4-3.5v13L7 15H4zm11 .5a4 4 0 0 1 0 5M17.5 7a7.5 7.5 0 0 1 0 10" stroke="#f6d98a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  </div>
+ </div>
+ <div class="zad-tools">
+  <button class="zad-tool" data-zv="wall"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v7l4-4 3 3 3-3 4 4V7z"/></svg><span>الخلفيات الإسلامية</span></button>
+  <button class="zad-tool" data-zv="settings"><svg viewBox="0 0 24 24"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h16v2H4z"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><span>التنبيهات اليومية</span></button>
+  <button class="zad-tool" data-zv="times"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 2.2a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6M11 7.5h2v5.2l4 2.3-1 1.7-5-2.9z"/></svg><span>أوقات الأذكار</span></button>
+  <button class="zad-tool" id="zadShare"><svg viewBox="0 0 24 24"><path d="M18 8a3 3 0 1 0-2.8-4H15a3 3 0 0 0 .3 1.3L8.6 9.2A3 3 0 1 0 6 14.9l6.7 3.9A3 3 0 1 0 18 16a3 3 0 0 0-2.6 1.5L8.7 13.6a3 3 0 0 0 0-1.2l6.7-3.9A3 3 0 0 0 18 8"/></svg><span>مشاركة التطبيق</span></button>
+ </div>
+</div> </section>
+<section class="view" id="view-cats"> <div class="storybar"><div class="stitle">الأقسام</div></div> <p class="lead">اختار القسم، واضغط على الدائرة بعد كل ذكر لحد ما تخلص عدده.</p> <div class="grid" id="cats"></div> </section>
+<section class="view" id="view-library"> <div class="storybar"><div class="stitle">المكتبة</div></div> <div class="grid"> <button class="ccard" data-zv="abtahel"><b>ابتهالات</b><small>طوبار والنقشبندي وغيرهم</small></button> <button class="ccard" data-zv="scholars"><b>أدعية الشيوخ</b><small>تسجيلات أدعية</small></button> <a class="ccard" href="dua/"><b>فهرس الأدعية</b><small>كل الصفحات</small></a> <a class="ccard" href="https://athkar.itqan-ifrs.com/wall/"><b>الخلفيات</b><small>صور وأذكار</small></a> </div> </section>
+<section class="view" id="view-settings"> <div class="storybar"><div class="stitle">الإعدادات</div></div> <div class="card"><div class="tip-t">تنبيه الصباح والمساء</div><p>التطبيق يفكّرك بأذكار الصباح والمساء لما تفتحه في وقتها. لو عايز إشعار من المتصفح كمان:</p><button class="btn ghost" id="notifBtn">تشغيل إشعار المتصفح</button><div class="tip-s" id="notifState"></div></div> <div class="card"><div class="tip-t">وضع الليل</div><p>خلفية داكنة مريحة للعين.</p><button class="btn ghost" id="setNight">تبديل وضع الليل</button></div> <div class="card"><div class="tip-t">حجم الخط</div><div class="row"><button class="btn ghost" id="fontDown">أ‎−‎</button><button class="btn ghost" id="fontUp">أ+</button></div></div> </section>
+<section class="view" id="view-times"> <div class="storybar"><button class="back" id="backTimes">‹ الرئيسية</button><div class="stitle">أوقات الأذكار</div></div> <div class="card"><div class="tip-t">أوقات الأذكار المرتبطة بالوقت</div><p>أذكار الصباح تبدأ من بعد الفجر لحد الضحى، وأذكار المساء من بعد العصر لحد المغرب. التطبيق بيفكّرك بيهم لما تفتحه في وقتهم.</p><button class="btn ghost" id="timesNotif">شغّل إشعار المتصفح</button><div class="tip-s" id="timesState"></div></div> <div class="card"><div class="tip-t">مواقيت الصلاة</div><p>هنضيف المواقيت حسب موقعك في التحديث الجاي. دلوقتي تقدر تشغّل تنبيه الصباح والمساء من الإعدادات.</p><button class="btn" data-zv="settings">افتح الإعدادات</button></div> </section>
+<section class="view" id="view-more"> <div class="storybar"><div class="stitle">المزيد</div></div> <div class="grid"> <button class="ccard" data-zv="support"><b>دعم التطبيق</b><small>التطبيق مجاني دائمًا</small></button> <button class="ccard" data-zv="zad-stats"><b>إحصائياتي</b><small>تقدمك وعدادك</small></button> <button class="ccard" data-zv="zad-wird"><b>الورد اليومي</b><small>وردك من الذكر</small></button> <a class="ccard" href="privacy.html"><b>الخصوصية</b><small>سياسة التطبيق</small></a> </div> </section>
+<section class="view" id="view-cat"> <div class="storybar"> <button class="back" id="backHome">‹ الأقسام</button> <div class="stitle" id="catTitle"></div> </div> <div class="catbar"><div class="catfill" id="catFill"></div></div> <div class="items" id="items"></div> </section> <section class="view" id="view-fav"> <div class="storybar"> <button class="back" id="backHome2">‹ الأقسام</button> <div class="stitle">المفضلة</div> </div> <div class="items" id="favItems"></div> </section> <section class="view" id="view-abtahel"> <div class="storybar"><button class="back" id="backFromAbt">‹ الأقسام</button><div class="stitle">ابتهالات</div></div><div class="rbar"><button class="rbtn" data-go="abtahel-tobar">الشيخ نصر الدين طوبار <b id="cntTobar"></b></button><button class="rbtn" data-go="abtahel-naqsh">الشيخ سيد النقشبندي <b id="cntNaqsh"></b></button></div> <div id="abtahelBody"></div> </section><section class="view" id="view-abtahel-tobar"> <div class="storybar"><button class="back" id="backFromTobar">‹ الابتهالات</button><div class="stitle">ابتهالات الشيخ نصر الدين طوبار</div></div> <div id="tobarBody"></div> </section><section class="view" id="view-abtahel-naqsh"> <div class="storybar"><button class="back" id="backFromNaqsh">‹ الابتهالات</button><div class="stitle">ابتهالات الشيخ سيد النقشبندي</div></div> <div id="naqshBody"></div> </section> <section class="view" id="view-scholars"> <div class="storybar"><button class="back" id="backFromSch">‹ الأقسام</button><div class="stitle">أدعية الشيوخ</div></div> <div id="scholarBody"></div> </section> <section class="view" id="view-wall"> <div class="storybar"><div class="stitle">الخلفيات</div><span class="wcnt" id="wallCnt"></span></div> <p class="src-note">خلفيات موبايل بدقة 1080×1920 عليها أذكار وأدعية، ونسخة مربعة للمشاركة. اضغط «تحميل» تحفظ الصورة على جهازك.</p> <div class="wgrid" id="wallGrid"></div> <div class="wpager"><button id="wPrev">السابق</button><span id="wInfo"></span><button id="wNext">التالي</button></div> </section> <section class="view" id="view-zad-counter"><div id="zadCounterBox"></div></section><section class="view" id="view-zad-wird"><div id="zadWirdBox"></div></section><section class="view" id="view-zad-stats"><div id="zadStatsBox"></div></section><section class="view" id="view-support"> <div class="card"> <p class="sup-p">التطبيق <b>مجاني</b> بالكامل، بلا اشتراكات.</p> <div class="sup-ways"><div>١) شارك التطبيق مع أهلك وأصحابك</div><div>٢) للقادرين: دعم تطوعي على الحساب التالي</div></div> <div class="bank"> <div class="row"><div><div class="lbl">اسم المستفيد</div><div class="val">السيد ابراهيم السيد اسماعيل</div></div></div> <div class="row"><div><div class="lbl">البنك</div><div class="val">مصرف الراجحي</div></div></div> <div class="row"><div><div class="lbl">رقم الحساب</div><div class="val" dir="ltr">077010010006080450838</div></div><button class="cp" data-v="077010010006080450838">نسخ</button></div> <div class="row"><div><div class="lbl">الآيبان (IBAN)</div><div class="val" dir="ltr">SA62 8000 0856 6080 1045 0838</div></div><button class="cp" data-v="SA62 8000 0856 6080 1045 0838">نسخ</button></div> </div> <button class="btn share" id="shareBtn">مشاركة التطبيق</button> </div> <p class="src-note" id="quranRefNote">النصوص القرآنية في التطبيق مطابقة للنص العثماني من مشروع تنزيل (<a href="https://tanzil.net" target="_blank" rel="noopener" style="color:#f0c76a;font-weight:700">tanzil.net</a> — Tanzil Uthmani، المطابق لمصحف مجمع الملك فهد)، مراجَعة آليًا حرف بحرف مقابل المصدر: ٠ فروق · الأذكار والأدعية بمصادرها (البخاري، مسلم، أبو داود، الترمذي، ابن ماجه) مذكورة مع كل ذكر.<br><span style="display:block;margin-top:6px">إشعار الترخيص كما هو منشور في صفحة تنزيل تنزيل:</span><span dir="ltr" style="display:block;text-align:left;font-size:11px;opacity:.8;margin-top:2px">Permission is granted to copy and distribute verbatim copies of the Quran text provided here, but changing the text is not allowed. The text can be used in any website or application, provided that its source (Tanzil Project) is clearly indicated, and a link is made to tanzil.net to enable users to keep track of changes.</span></p><p class="src-note">كل ذكر مكتوب بنصه، ومعه فضله ومصدره (البخاري، مسلم، أبو داود، الترمذي، ابن ماجه، وأحاديث صحيحة أخرى). الآيات مكتوبة باسم السورة ورقم الآية.</p> <p class="src-note"><a href="dua/" style="color:#0f6b4f;font-weight:700">فهرس كل الأدعية والأذكار والابتهالات (728 صفحة)</a></p> <p class="src-note"><a href="#" data-gowall="1" style="color:#0f6b4f;font-weight:700">صور وخلفيات أدعية وأذكار (تحميل ومشاركة)</a></p> </section>
+</main> <nav class="tabs tabs5"> <button class="tab" data-v="cats"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>الأقسام</button> <button class="tab" data-v="library"><svg viewBox="0 0 24 24"><path d="M4 4.5h6.5V20H4zM13.5 4.5H20V20h-6.5z"/></svg>المكتبة</button> <button class="tab active" data-v="home"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-5v-5h-2v5H6v-9H3z"/></svg>الرئيسية</button> <button class="tab" data-v="settings"><svg viewBox="0 0 24 24"><path d="M12 8.6A3.4 3.4 0 1 0 12 15.4 3.4 3.4 0 0 0 12 8.6m8.4 4.7v-2.6l-2.2-.4a6.6 6.6 0 0 0-.8-1.9l1.3-1.8-1.8-1.8-1.8 1.3a6.6 6.6 0 0 0-1.9-.8L12.8 3h-2.6l-.4 2.2a6.6 6.6 0 0 0-1.9.8L6.1 4.7 4.3 6.5l1.3 1.8a6.6 6.6 0 0 0-.8 1.9L2.6 10.7v2.6l2.2.4a6.6 6.6 0 0 0 .8 1.9l-1.3 1.8 1.8 1.8 1.8-1.3a6.6 6.6 0 0 0 1.9.8l.4 2.2h2.6l.4-2.2a6.6 6.6 0 0 0 1.9-.8l1.8 1.3 1.8-1.8-1.3-1.8a6.6 6.6 0 0 0 .8-1.9z"/></svg>الإعدادات</button> <button class="tab" data-v="more"><svg viewBox="0 0 24 24"><path d="M5 5h6v6H5zm8 0h6v6h-6zM5 13h6v6H5zm8 0h6v6h-6z" opacity=".9"/></svg>المزيد</button> </nav> <script src="athkar.js?v=23"></script>
+<script src="scholars.js?v=24"></script>
+<script src="abtahel.js?v=23"></script>
+<script src="abtahel-tobar.js?v=1"></script>
+<script src="abtahel-naqsh.js?v=1"></script>
+<script src="abtahel-links.js?v=22"></script>
+<script src="audiolist.js?v=22"></script>
+<script src="dl.js?v=25"></script>
+<script src="app.js?v=124"></script>
+<script src="zad-extras.js?v=3"></script>
+<!--itqan-net-footer--><nav class="itqan-net" aria-label="مواقع شبكة إتقان" style="margin:28px 0 0;padding:16px 12px;border-top:1px solid rgba(128,128,128,.35);display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;align-items:center;font-size:13px;line-height:1.9;text-align:center"><b style="font-weight:700">شبكة إتقان:</b> <a href="https://eqtbas.itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">اقتباس</a> <a href="https://nour.itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">نور</a> <a href="https://riwaq.itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">رواق</a> <a href="https://anbiya.itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">قصص الأنبياء للأطفال</a> <a href="https://itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">إتقان IFRS</a> <a href="https://network.itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">كل مواقع الشبكة</a></nav>
+<div style="text-align:center;padding:16px 12px;font-size:13px"><a href="privacy.html" style="color:inherit;text-decoration:underline">سياسة الخصوصية · Privacy Policy</a></div>
+</body>
+</html>
