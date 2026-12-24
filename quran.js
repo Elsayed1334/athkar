@@ -1,6 +1,6 @@
 /* v218 — المصحف الشريف: نص عثماني (تنزيل) + صوت ٨ قرّاء + تحميل للسور */
 (function(){
-  var Q=null, R=null, rec=0, curSurah=1, loading=false;
+  var Q=null, R=null, rec=0, sty=0, curSurah=1, loading=false;
   function $(id){return document.getElementById(id)}
   function sv(v){
     var vs=document.querySelectorAll('.view');
@@ -13,6 +13,8 @@
   function pad(n){return ('00'+n).slice(-3)}
   function idx(n){var i=0;for(var k=0;k<n-1;k++)i+=Q.surahs[k].ayahs;return i}
   function recObj(){return R[rec]}
+  function srv(){var r=R[rec];var st=r.styles[sty]||r.styles[0];return st.server}
+  function styleLabel(){var r=R[rec];var st=r.styles[sty]||r.styles[0];return r.name+' — '+st.label}
 
   function ensure(cb){
     if(Q&&R){cb();return}
@@ -25,13 +27,29 @@
   }
 
   function renderReciters(){
-    var h='';
+    var h='', lastG='';
     for(var i=0;i<R.length;i++){
-      h+='<button class="rbtn qrec'+(i===rec?' on':'')+'" data-r="'+i+'">'+R[i].name+' <b>'+R[i].rewaya+'</b></button>';
+      if(R[i].group!==lastG){ lastG=R[i].group; h+='<div class="qgroup">'+lastG+'</div>'; }
+      h+='<button class="rbtn qrec'+(i===rec?' on':'')+'" data-r="'+i+'">'+R[i].name+(R[i].styles.length>1?' <b>'+R[i].styles.length+' روايات</b>':' <b>'+R[i].styles[0].label+'</b>')+'</button>';
     }
     $('qReciters').innerHTML=h;
     Array.prototype.forEach.call($('qReciters').querySelectorAll('.qrec'),function(b){
-      b.onclick=function(){ rec=parseInt(b.dataset.r,10); renderReciters(); };
+      b.onclick=function(){ rec=parseInt(b.dataset.r,10); sty=0; renderReciters(); renderStyles(); };
+    });
+    renderStyles();
+  }
+
+  function renderStyles(){
+    var box=$('qStyles'); if(!box) return;
+    var r=R[rec];
+    if(!r || r.styles.length<2){ box.innerHTML=''; return; }
+    var h='<span class="qlab">الرواية:</span>';
+    for(var i=0;i<r.styles.length;i++){
+      h+='<button class="chip qsty'+(i===sty?' on':'')+'" data-s="'+i+'">'+r.styles[i].label+'</button>';
+    }
+    box.innerHTML=h;
+    Array.prototype.forEach.call(box.querySelectorAll('.qsty'),function(b){
+      b.onclick=function(){ sty=parseInt(b.dataset.s,10); renderStyles(); };
     });
   }
 
@@ -60,8 +78,8 @@
     window.scrollTo(0,0);
   }
 
-  function url(n){ return recObj().server+pad(n)+'.mp3' }
-  function fileName(n){ return 'quran-'+pad(n)+'-'+recObj().name.replace(/[^\u0621-\u064A0-9a-zA-Z]+/g,'-')+'.mp3' }
+  function url(n){ return srv()+pad(n)+'.mp3' }
+  function fileName(n){ return 'quran-'+pad(n)+'-'+recObj().name.replace(/[^\u0621-\u064A0-9a-zA-Z]+/g,'-')+'-'+(recObj().styles[sty]||recObj().styles[0]).label+'.mp3' }
 
   function saveBlob(name,blob,btn){
     var fr=new FileReader();

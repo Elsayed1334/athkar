@@ -730,3 +730,16 @@ html body nav.tabs5 .tab svg,html body nav.tabs5 .tab svg *,html body nav.tabs5 
 #view-quran .rbar{margin:6px 0 10px!important;display:flex;flex-wrap:wrap;gap:6px}
 #view-quran .rbtn{flex:1 1 44%;min-width:0;font-size:12px!important;padding:8px 6px!important;line-height:1.35!important}
 #view-quran .rbtn b{display:block;font-size:10px;opacity:.75;font-weight:600}
+/* v219 — مجموعات القرّاء والروايات */
+#view-quran .qgroup{width:100%;font-size:11px;font-weight:800;color:#d8b45a;margin:6px 0 2px;opacity:.95}
+#view-quran .qstyles{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+#view-quran .qstyles .qlab{font-size:11px;color:#cfe3d8;opacity:.85}
+#view-quran .qstyles .chip{padding:6px 10px;font-size:11.5px}
+/* v219b — ضبط بطاقات القرّاء والمجموعات */
+#view-quran #qSrc{margin:0 0 12px!important;padding:0!important;position:relative;z-index:3;background:rgba(4,20,14,.55);border-radius:8px;padding:6px 8px!important}
+#view-quran .rbar{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:0 0 12px!important;position:relative;z-index:2}
+#view-quran .qgroup{flex:0 0 100%!important;width:100%!important;display:block!important;margin:8px 0 2px!important;font-size:11.5px!important;font-weight:800!important;color:#e7c877!important;letter-spacing:.2px}
+#view-quran .rbtn{flex:1 1 calc(50% - 6px)!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;text-align:center!important;white-space:normal!important;line-height:1.3!important;font-size:12px!important;padding:7px 5px!important;overflow:hidden!important}
+#view-quran .rbtn b{display:block!important;font-size:10px!important;opacity:.72!important;font-weight:600!important;margin-top:1px}
+#view-quran .rbar .qgroup:first-child{margin-top:2px!important}
+#view-quran #qSrc{padding-bottom:8px!important}
