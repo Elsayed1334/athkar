@@ -198,10 +198,19 @@ body:has([data-adsx-slot="end-of-main"]) > .adsx-top{display:none!important}
 </section>
 <section class="view" id="view-surah">
   <div class="storybar"><button class="back" id="sBack">‹ المصحف</button><div class="stitle" id="sTitle"></div></div>
+  <div class="qplayer" id="qPlayer">
+    <div class="qpRow"><span class="qpLbl">القارئ</span><span class="qpName" id="qpName">—</span></div>
+    <div class="qpMeta"><span class="qpRiwaya" id="qpRiwaya">—</span><span class="qpSep">•</span><span class="qpSurah" id="qpSurah">—</span></div>
+  </div>
   <div class="qbar"><button id="sPlay">▶ تشغيل</button><button id="sDl">⬇ تحميل السورة</button><button id="sAll">⬇ المصحف كامل</button></div>
   <div class="qayahs" id="sBody"></div>
   <div class="qnav"><button id="sPrev">السورة السابقة</button><button id="sNext">السورة التالية</button></div>
 </section>
+<div class="qmini" id="qMini" hidden>
+  <button class="qminiBtn" id="qMiniToggle" aria-label="تشغيل/إيقاف">⏸</button>
+  <div class="qminiTxt"><b id="qmName">—</b><span id="qmMeta">—</span></div>
+  <button class="qminiBtn" id="qMiniStop" aria-label="إغلاق">✕</button>
+</div>
 </main> <nav class="tabs tabs5">
 <button class="tab" id="navQuran" data-v="quran"><svg viewBox="0 0 24 24"><path d="M4 4.5h7.2A2.8 2.8 0 0 1 14 7.3V20a3.2 3.2 0 0 0-2.8-1.6H4zM20 4.5h-4.8A2.8 2.8 0 0 0 12.4 7.3V20a3.2 3.2 0 0 1 2.8-1.6H20z"/></svg>القرآن</button>
 <button class="tab" id="navAdhkar" data-v="cats"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.8 19.4l1.2-6L3.5 9.3l6-.7z"/></svg>أذكار وأدعية</button>

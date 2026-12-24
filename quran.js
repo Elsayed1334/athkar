@@ -10,6 +10,32 @@
     for(var j=0;j<tb.length;j++) tb[j].classList.toggle('active', tb[j].dataset.v===want);
     window.scrollTo(0,0);
   }
+
+  var playingRec=-1, playingSty=-1;
+  function pInfo(n){
+    var r=R[rec]||{name:'',styles:[{label:''}]};
+    var st=r.styles[sty]||r.styles[0]||{label:''};
+    var su=(Q&&Q.surahs[n-1])?Q.surahs[n-1].name:'';
+    return {name:r.name, riwaya:st.label, surah:su};
+  }
+  function paintPlayer(n){
+    var i=pInfo(n);
+    if($('qpName')) $('qpName').textContent=i.name;
+    if($('qpRiwaya')) $('qpRiwaya').textContent=i.riwaya;
+    if($('qpSurah')) $('qpSurah').textContent='سورة '+i.surah;
+    if($('qmName')) $('qmName').textContent=i.name+' — '+i.riwaya;
+    if($('qmMeta')) $('qmMeta').textContent='سورة '+i.surah;
+  }
+  function markPlaying(){
+    Array.prototype.forEach.call(document.querySelectorAll('#qReciters .qrec'),function(b){
+      b.classList.toggle('playing', parseInt(b.dataset.r,10)===playingRec && playingRec>=0);
+    });
+  }
+  function showMini(on){
+    var m=$('qMini'); if(!m) return;
+    m.hidden=!on;
+    document.body.classList.toggle('has-qmini',!!on);
+  }
   function pad(n){return ('00'+n).slice(-3)}
   function idx(n){var i=0;for(var k=0;k<n-1;k++)i+=Q.surahs[k].ayahs;return i}
   function recObj(){return R[rec]}
@@ -74,6 +100,7 @@
     $('sTitle').textContent=s.name+' — '+s.ayahs+' آية';
     $('sBody').innerHTML=h;
     $('sPlay').textContent='▶ تشغيل: '+s.name;
+    paintPlayer(n);
     sv('surah');
     window.scrollTo(0,0);
   }
@@ -163,7 +190,15 @@
     var oq=$('openQuran'); if(oq) oq.onclick=function(){ window.quranOpen(); };
     var qb=$('qBack'); if(qb) qb.onclick=function(){ sv('library'); };
     var sb=$('sBack'); if(sb) sb.onclick=function(){ sv('quran'); };
-    var pl=$('sPlay'); if(pl) pl.onclick=function(){ var a=window.__qa||(window.__qa=new Audio()); a.src=url(curSurah); a.play().catch(function(){alert('تعذر التشغيل — تحقق من الاتصال')}); };
+    var pl=$('sPlay'); if(pl) pl.onclick=function(){
+      var a=window.__qa||(window.__qa=new Audio());
+      a.src=url(curSurah);
+      playingRec=rec; playingSty=sty; markPlaying(); paintPlayer(curSurah); showMini(true);
+      a.play().then(function(){ if($('qMiniToggle')) $('qMiniToggle').textContent='⏸'; }).catch(function(){ alert('تعذر التشغيل — تحقق من الاتصال'); });
+      a.onended=function(){ showMini(false); };
+    };
+    var mt=$('qMiniToggle'); if(mt) mt.onclick=function(){ var a=window.__qa; if(!a) return; if(a.paused){ a.play(); mt.textContent='⏸'; } else { a.pause(); mt.textContent='▶'; } };
+    var ms=$('qMiniStop'); if(ms) ms.onclick=function(){ var a=window.__qa; if(a){ a.pause(); } showMini(false); };
     var dl=$('sDl'); if(dl) dl.onclick=function(){ download(curSurah,dl); };
     var al=$('sAll'); if(al) al.onclick=function(){ downloadAll(al); };
     var pv=$('sPrev'); if(pv) pv.onclick=function(){ if(curSurah>1) openSurah(curSurah-1); };
