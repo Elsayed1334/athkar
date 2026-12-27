@@ -24,7 +24,7 @@ var store = {
   set:function(k,v){ try{ localStorage.setItem('rmd_'+k,JSON.stringify(v)); }catch(e){} }
 };
 var city = store.get('city', null) || CITIES[0];
-var days = null, tab = 'month';
+var days = null, tab = (typeof window!=='undefined' && window.innerWidth<620) ? 'day' : 'month';
 
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -95,7 +95,7 @@ function monthHTML(){
     return '<tr><td class="h">'+d.h+'</td><td class="wd">'+esc(d.wd)+'</td><td class="g">'+esc(d.g)+'</td>'+
       [d.imsak,d.fajr,d.sunrise,d.dhuhr,d.asr,d.maghrib,d.isha].map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+'</tr>';
   }).join('');
-  return '<div class="rmd-scroll"><table class="rmd-table"><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+
+  return '<div class="rmd-hint">اسحب الجدول أفقيًا لعرض كل الأعمدة ←</div><div class="rmd-scroll-wrap"><div class="rmd-scroll"><table class="rmd-table"><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
     '<div class="rmd-note">'+esc(city.n)+' — '+days.length+' يوم · المواقيت من Aladhan بطريقة أم القرى. تأكد من تقويم بلدك قبل الصيام.</div>';
 }
 function dayIdx(){
