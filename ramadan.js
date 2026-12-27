@@ -364,8 +364,8 @@ function drawDayCard(ctx,W,H,d,style){
     ctx.fillStyle='#f7efd8'; ctx.beginPath(); ctx.arc(W-250,220,110,0,7); ctx.fill();
     ctx.fillStyle='#0a1430'; ctx.beginPath(); ctx.arc(W-300,190,100,0,7); ctx.fill();
     ctx.strokeStyle=gold; ctx.lineWidth=5;
-    ctx.beginPath(); ctx.moveTo(0,H-330); ctx.quadraticCurveTo(W*0.2,H-470,W*0.4,H-330); ctx.quadraticCurveTo(W*0.6,H-470,W*0.8,H-330); ctx.quadraticCurveTo(W*0.9,H-400,W,H-330); ctx.stroke();
-    ctx.fillStyle='rgba(212,175,55,.10)'; ctx.fillRect(0,H-330,W,330);
+    ctx.beginPath(); ctx.moveTo(0,H-120); ctx.quadraticCurveTo(W*0.2,H-215,W*0.4,H-120); ctx.quadraticCurveTo(W*0.6,H-215,W*0.8,H-120); ctx.quadraticCurveTo(W*0.9,H-170,W,H-120); ctx.stroke();
+    ctx.fillStyle='rgba(212,175,55,.10)'; ctx.fillRect(0,H-120,W,120);
     [180,W-180].forEach(function(lx){
       ctx.strokeStyle=gold; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(lx,120); ctx.lineTo(lx,300); ctx.stroke();
       ctx.fillStyle='rgba(212,175,55,.85)'; ctx.fillRect(lx-40,300,80,120);
@@ -378,7 +378,7 @@ function drawDayCard(ctx,W,H,d,style){
     ctx.fillStyle=gold; ctx.font='bold 96px Cairo, system-ui, sans-serif';
     ctx.fillText(d.h+' رمضان', W/2, 660);
     dayRows(d).forEach(function(r,i){
-      var y=760+i*80;
+      var y=735+i*76;
       ctx.fillStyle='rgba(255,255,255,.06)'; ctx.fillRect(120,y-48,W-240,68);
       ctx.fillStyle=light; ctx.textAlign='right'; ctx.font='36px Cairo, system-ui, sans-serif'; ctx.fillText(r[0], W-160, y);
       ctx.fillStyle=gold; ctx.textAlign='left'; ctx.font='bold 42px Cairo, system-ui, sans-serif'; ctx.fillText(r[1], 160, y);
