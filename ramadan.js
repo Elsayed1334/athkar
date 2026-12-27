@@ -78,7 +78,7 @@ function fetchMonth(c){
 
 /* ---------- واجهة ---------- */
 function tabsHTML(){
-  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['image','صورة'],['prep','التحضير']];
+  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['report','التقرير'],['greet','تهنئة'],['image','صورة'],['prep','التحضير']];
   return '<div class="rmd-tabs">'+t.map(function(x){
     return '<button class="rmd-tab'+(tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+x[1]+'</button>';
   }).join('')+'</div>';
@@ -461,6 +461,106 @@ function printA4(){
   w.document.close();
 }
 
+/* ---------- المرحلة ٣: تقرير رمضان + بطاقات تهنئة ---------- */
+function qiyamNights(){ return store.get('qiyam_'+YEAR,0); }
+function reportStats(){
+  var m=fastMap(), fasts=0;
+  for(var k in m){ if(m[k]) fasts++; }
+  var pages=store.get('khat_read',0);
+  return {fasts:fasts, pages:pages, juz:Math.floor(pages/20), qiyam:qiyamNights()};
+}
+function reportHTML(){
+  var s=reportStats();
+  return '<div class="rmd-card"><div class="rmd-card-t">تقرير رمضان ١٤٤٨</div>'+
+    '<div class="rmd-stats">'+
+      '<div class="rmd-stat"><b>'+s.fasts+'</b><span>يوم صيام</span></div>'+
+      '<div class="rmd-stat"><b>'+s.juz+'</b><span>جزء مقروء</span></div>'+
+      '<div class="rmd-stat"><b>'+s.qiyam+'</b><span>ليلة قيام</span></div>'+
+    '</div>'+
+    '<button class="rmd-btn" id="rmdAddQiyam">+ سجّل ليلة قيام</button>'+
+    '<div class="rmd-img-wrap" style="margin-top:10px"><canvas id="rmdReportCanvas" width="1080" height="1350"></canvas></div>'+
+    '<button class="rmd-btn gold" id="rmdReportSave">حمّل التقرير صورة</button>'+
+    '<div class="rmd-note" id="rmdReportNote">الأرقام من نشاطك على الجهاز بس — مفيش حساب ولا مشاركة تلقائية.</div></div>';
+}
+function drawReport(){
+  var c=el('rmdReportCanvas'); if(!c) return;
+  var ctx=c.getContext('2d'), W=c.width, H=c.height, s=reportStats();
+  var gold='#d4af37', light='#f7efd8';
+  var g=ctx.createLinearGradient(0,0,0,H);
+  if(THEME==='zad'){ g.addColorStop(0,'#0b0b0b'); g.addColorStop(1,'#1a1409'); }
+  else { g.addColorStop(0,'#0f3d2e'); g.addColorStop(1,'#08281d'); }
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=gold; ctx.lineWidth=8; ctx.strokeRect(40,40,W-80,H-80);
+  ctx.textAlign='center';
+  ctx.fillStyle=gold; ctx.font='bold 64px Cairo, system-ui, sans-serif';
+  ctx.fillText(APPNAME, W/2, 170);
+  ctx.fillStyle=light; ctx.font='bold 54px Cairo, system-ui, sans-serif';
+  ctx.fillText('تقرير رمضان ١٤٤٨', W/2, 280);
+  var rows=[['يوم صيام',s.fasts],['جزء مقروء',s.juz],['ليلة قيام',s.qiyam]];
+  rows.forEach(function(r,i){
+    var y=470+i*230;
+    ctx.fillStyle='rgba(212,175,55,.12)'; ctx.fillRect(120,y-120,W-240,180);
+    ctx.fillStyle=gold; ctx.font='bold 110px Cairo, system-ui, sans-serif';
+    ctx.fillText(String(r[1]), W/2, y);
+    ctx.fillStyle=light; ctx.font='40px Cairo, system-ui, sans-serif';
+    ctx.fillText(r[0], W/2, y+55);
+  });
+  ctx.fillStyle='rgba(247,239,216,.75)'; ctx.font='32px Cairo, system-ui, sans-serif';
+  ctx.fillText('تقبّل الله منا ومنكم', W/2, H-190);
+  ctx.fillStyle=gold; ctx.font='bold 34px Cairo, system-ui, sans-serif';
+  ctx.fillText(SITE.replace('https://',''), W/2, H-110);
+}
+var GREET=[
+ {t:'رمضان كريم',s:'كل عام وأنتم بخير',bg:'#0f3d2e',fg:'#d4af37'},
+ {t:'تهنئة بالشهر الكريم',s:'جعله الله شهر خير وبركة عليكم',bg:'#0b0b0b',fg:'#d4af37'},
+ {t:'رمضان مبارك',s:'تقبّل الله صيامكم وقيامكم',bg:'#12324a',fg:'#e8c46a'}
+];
+var greetIdx=store.get('greet',0);
+function greetHTML(){
+  return '<div class="rmd-chips2">'+GREET.map(function(g,i){
+      return '<button class="rmd-chip'+(i===greetIdx?' on':'')+'" data-greet="'+i+'">'+esc(g.t)+'</button>';
+    }).join('')+'</div>'+
+    '<div class="rmd-img-wrap"><canvas id="rmdGreetCanvas" width="1080" height="1080"></canvas></div>'+
+    '<button class="rmd-btn gold" id="rmdGreetSave">حمّل بطاقة التهنئة</button>'+
+    '<div class="rmd-note">بطاقة ١٠٨٠×١٠٨٠ جاهزة لواتساب — من غير أي أسماء أو بيانات شخصية.</div>';
+}
+function drawGreet(){
+  var c=el('rmdGreetCanvas'); if(!c) return;
+  var g=GREET[greetIdx]||GREET[0];
+  var ctx=c.getContext('2d'), W=c.width, H=c.height;
+  ctx.fillStyle=g.bg; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=g.fg; ctx.lineWidth=8; ctx.strokeRect(44,44,W-88,H-88);
+  ctx.textAlign='center';
+  ctx.fillStyle=g.fg; ctx.beginPath(); ctx.arc(W/2,300,120,0,7); ctx.fill();
+  ctx.fillStyle=g.bg; ctx.beginPath(); ctx.arc(W/2+55,265,105,0,7); ctx.fill();
+  ctx.fillStyle=g.fg; ctx.font='bold 72px Cairo, system-ui, sans-serif';
+  ctx.fillText(g.t, W/2, 560);
+  ctx.fillStyle='#f7efd8'; ctx.font='40px Cairo, system-ui, sans-serif';
+  ctx.fillText(g.s, W/2, 650);
+  ctx.fillStyle=g.fg; ctx.font='bold 34px Cairo, system-ui, sans-serif';
+  ctx.fillText(APPNAME+' · '+SITE.replace('https://',''), W/2, H-110);
+}
+function saveCanvas(id,name){
+  var c=el(id); if(!c) return;
+  function openTab(url){
+    var w=null; try{ w=window.open('','_blank'); }catch(e){}
+    if(w&&w.document){
+      w.document.write('<!doctype html><meta name="viewport" content="width=device-width"><title>'+name+'</title><body style="margin:0;background:#111;text-align:center"><img src="'+url+'" style="max-width:100%;height:auto"><div style="color:#fff;font-family:system-ui;padding:10px">اضغط مطولًا على الصورة واحفظها في الصور</div></body>');
+      w.document.close(); return true;
+    }
+    var a=document.createElement('a'); a.href=url; a.download=name+'.png'; document.body.appendChild(a); a.click(); a.remove(); return false;
+  }
+  function fallback(){ openTab(c.toDataURL('image/png')); }
+  if(c.toBlob){
+    c.toBlob(function(b){
+      if(!b){ fallback(); return; }
+      var f=null; try{ f=new File([b],name+'.png',{type:'image/png'}); }catch(e){}
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){ navigator.share({files:[f],title:name}).catch(fallback); }
+      else fallback();
+    },'image/png');
+  } else fallback();
+}
+
 /* ---------- الرسم ---------- */
 function render(){
   var box=el('ramadanBox'); if(!box) return;
@@ -470,11 +570,15 @@ function render(){
   else if(tab==='track') body=trackHTML();
   else if(tab==='khatma') body=khatmaHTML();
   else if(tab==='dua') body=duaHTML();
+  else if(tab==='report') body=reportHTML();
+  else if(tab==='greet') body=greetHTML();
   else if(tab==='image') body=imageHTML();
   else body=prepHTML();
   box.innerHTML = countdownHTML()+shareBlockHTML()+tabsHTML()+cityHTML()+body;
   bind();
   if(tab==='image') drawCard();
+  if(tab==='report') drawReport();
+  if(tab==='greet') drawGreet();
 }
 function bind(){
   var box=el('ramadanBox'); if(!box) return;
@@ -497,6 +601,10 @@ function bind(){
     if(Notification.permission==='granted'){ scheduleToday(); render(); return; }
     Notification.requestPermission().then(function(p){ render(); if(p==='granted') scheduleToday(); });
   };
+  var rs=el('rmdReportSave'); if(rs) rs.onclick=function(){ saveCanvas('rmdReportCanvas','ramadan-report-1448'); };
+  var rq=el('rmdAddQiyam'); if(rq) rq.onclick=function(){ store.set('qiyam_'+YEAR, qiyamNights()+1); render(); };
+  var gs=el('rmdGreetSave'); if(gs) gs.onclick=function(){ saveCanvas('rmdGreetCanvas','ramadan-greeting-1448'); };
+  box.querySelectorAll('[data-greet]').forEach(function(b){ b.onclick=function(){ greetIdx=parseInt(b.dataset.greet,10); store.set('greet',greetIdx); render(); }; });
   var dl=el('rmdDownload'); if(dl) dl.onclick=saveImage;
   var pr=el('rmdPrint'); if(pr) pr.onclick=printA4;
   box.querySelectorAll('[data-design]').forEach(function(b){ b.onclick=function(){ design=b.dataset.design; store.set('design',design); render(); }; });
