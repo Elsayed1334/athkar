@@ -78,7 +78,7 @@ function fetchMonth(c){
 
 /* ---------- واجهة ---------- */
 function tabsHTML(){
-  var t=[['month','إمساكية الشهر'],['day','يوم بيوم'],['image','صورة للمشاركة'],['prep','التحضير لرمضان']];
+  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['image','صورة'],['prep','التحضير']];
   return '<div class="rmd-tabs">'+t.map(function(x){
     return '<button class="rmd-tab'+(tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+x[1]+'</button>';
   }).join('')+'</div>';
@@ -115,7 +115,7 @@ function dayHTML(){
   return '<div class="rmd-day">'+
     '<div class="rmd-day-h"><div class="rmd-day-n">'+d.h+' رمضان</div><div class="rmd-day-d">'+esc(d.wd)+' · '+esc(d.g)+'</div><div class="rmd-day-c">'+esc(city.n)+'</div></div>'+
     '<div class="rmd-day-grid">'+rows.map(function(r){return '<div class="rmd-cell"><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>';}).join('')+'</div>'+
-    '<div class="rmd-day-f">من Aladhan — طريقة أم القرى</div>'+
+    '<div class="rmd-day-f">من Aladhan — طريقة أم القرى</div>'+notifHTML()+
     '<div class="rmd-day-nav"><button class="rmd-btn" id="rmdPrev">‹ اليوم السابق</button><button class="rmd-btn" id="rmdNext">اليوم التالي ›</button></div>'+
   '</div>';
 }
@@ -235,6 +235,70 @@ function doShare(withImage){
   if(ok) alert(SHARE_TEXT);
 }
 
+/* ---------- المرحلة ٢: تتبع الصيام + خطة الختم + أدعية الصائم + التنبيهات ---------- */
+var YEAR=1448;
+function fastMap(){ return store.get('fast_'+YEAR,{}); }
+function fastSave(m){ store.set('fast_'+YEAR,m); }
+function trackHTML(){
+  var m=fastMap(), n=0;
+  for(var k in m){ if(m[k]) n++; }
+  var rows=days?days.map(function(d){
+    var on=!!m[d.h];
+    return '<button class="rmd-daychip'+(on?' on':'')+'" data-fast="'+d.h+'"><b>'+d.h+'</b><span>'+esc(d.g)+'</span></button>';
+  }).join(''):'<div class="rmd-msg">بنجهز الأيام…</div>';
+  return '<div class="rmd-card"><div class="rmd-card-t">صيام رمضان — صمت '+n+' من '+(days?days.length:29)+' يوم</div>'+
+    '<div class="rmd-grid-days">'+rows+'</div>'+
+    '<div class="rmd-note">اضغط على اليوم لما تصومه — بيتحفظ على جهازك بس، ومفيش أي حساب أو تسجيل.</div></div>';
+}
+function khatmaHTML(){
+  var per=store.get('khat_per',20), read=store.get('khat_read',0);
+  var total=604, pct=Math.min(100,Math.round(read/total*100));
+  var daysLeft=Math.max(1,Math.ceil((total-read)/per));
+  return '<div class="rmd-card"><div class="rmd-card-t">خطة ختم القرآن</div>'+
+    '<div class="rmd-chips2">'+[10,15,20,30,40].map(function(x){return '<button class="rmd-chip'+(per===x?' on':'')+'" data-per="'+x+'">'+x+' صفحة/يوم</button>';}).join('')+'</div>'+
+    '<div class="rmd-prog"><span style="width:'+pct+'%"></span></div>'+
+    '<div class="rmd-prog-t">'+read+' من '+total+' صفحة — '+pct+'% · باقي '+daysLeft+' يوم بنظام '+per+' صفحة</div>'+
+    '<div class="rmd-row"><button class="rmd-btn" data-read="'+per+'">+ سجّل ورد اليوم ('+per+' صفحة)</button><button class="rmd-btn" data-read="-1">تصفير</button></div>'+
+    '<div class="rmd-note">المصحف ٦٠٤ صفحات — الورد ٢٠ صفحة يوميًا يخلّص في ٣٠ يوم. التقدم محفوظ على جهازك.</div></div>';
+}
+var DUAS=[
+ {t:'دعاء الإفطار',d:'«ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ»',s:'رواه أبو داود — وقال ﷺ عند الفطر'},
+ {t:'دعاء ليلة القدر',d:'«اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي»',s:'رواه الترمذي وقال: حديث حسن صحيح'},
+ {t:'دعاء الصائم عند الإفطار',d:'«اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ»',s:'رواه أبو داود'},
+ {t:'أذكار الصيام',d:'«إِنِّي صَائِمٌ» — يقولها إذا سابّه أحد',s:'رواه البخاري ومسلم'},
+ {t:'دعاء رؤية الهلال',d:'«اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ»',s:'رواه الترمذي'}
+];
+function duaHTML(){
+  return DUAS.map(function(x){
+    return '<div class="rmd-card"><div class="rmd-card-t">'+esc(x.t)+'</div><div class="rmd-dua">'+esc(x.d)+'</div><div class="rmd-src">'+esc(x.s)+'</div></div>';
+  }).join('');
+}
+function notifSupported(){ return typeof Notification!=='undefined'; }
+function notifState(){ return notifSupported()?Notification.permission:'unsupported'; }
+function notifHTML(){
+  var st=notifState();
+  var label = st==='granted' ? 'التنبيهات مفعّلة' : st==='denied' ? 'التنبيهات مرفوضة من إعدادات المتصفح' : st==='unsupported' ? 'المتصفح لا يدعم التنبيهات' : 'فعّل تنبيه الإمساك والإفطار';
+  return '<div class="rmd-card"><div class="rmd-card-t">تنبيهات الإمساك والإفطار</div>'+
+    '<div class="rmd-note" style="margin-top:0">تنبيه قبل الفجر بـ١٠ دقايق، وتنبيه عند المغرب — بيشتغل والتطبيق مفتوح في الخلفية.</div>'+
+    '<button class="rmd-btn gold" id="rmdNotifBtn">'+esc(label)+'</button>'+
+    '<div class="rmd-note" id="rmdNotifNote"></div></div>';
+}
+function scheduleToday(){
+  if(!days||!notifSupported()||Notification.permission!=='granted') return;
+  var d=days[dayIdx()]; if(!d) return;
+  var now=new Date();
+  function at(hhmm,minusMin){
+    var p=hhmm.split(':'), t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),parseInt(p[0],10),parseInt(p[1],10),0,0);
+    t.setMinutes(t.getMinutes()-(minusMin||0));
+    var ms=t-now; return (ms>0&&ms<12*3600e3)?ms:null;
+  }
+  var mi=at(d.imsak,10), mm=at(d.maghrib,0), fired=[];
+  if(mi) setTimeout(function(){ try{ new Notification('الإمساك قرب',{body:'باقي ١٠ دقايق على الإمساك — '+d.imsak+' ('+city.n+')',icon:'icon.png'}); }catch(e){} }, mi);
+  if(mm) setTimeout(function(){ try{ new Notification('موعد الإفطار',{body:'المغرب '+d.maghrib+' — تقبّل الله صيامك',icon:'icon.png'}); }catch(e){} }, mm);
+  var n=el('rmdNotifNote');
+  if(n) n.textContent = (mi||mm) ? 'التنبيهات متظبطة لليوم: الإمساك '+d.imsak+' · المغرب '+d.maghrib : 'مواعيد اليوم عدّت — هتتظبط تاني بكرة.';
+}
+
 /* ---------- الرسم ---------- */
 function render(){
   var box=el('ramadanBox'); if(!box) return;
@@ -259,6 +323,14 @@ function bind(){
   if(next) next.onclick=function(){ dayShift(1); };
   var sh=el('rmdShare'); if(sh) sh.onclick=function(){ doShare(false); };
   var shi=el('rmdShareImg'); if(shi) shi.onclick=function(){ doShare(true); };
+  box.querySelectorAll('[data-fast]').forEach(function(b){ b.onclick=function(){ var m=fastMap(),k=b.dataset.fast; m[k]=!m[k]; fastSave(m); render(); }; });
+  box.querySelectorAll('[data-per]').forEach(function(b){ b.onclick=function(){ store.set('khat_per',parseInt(b.dataset.per,10)); render(); }; });
+  box.querySelectorAll('[data-read]').forEach(function(b){ b.onclick=function(){ var v=parseInt(b.dataset.read,10); var cur=store.get('khat_read',0); store.set('khat_read', v===-1?0:Math.min(604,cur+v)); render(); }; });
+  var nb=el('rmdNotifBtn'); if(nb) nb.onclick=function(){
+    if(!notifSupported()){ var n=el('rmdNotifNote'); if(n) n.textContent='المتصفح لا يدعم التنبيهات.'; return; }
+    if(Notification.permission==='granted'){ scheduleToday(); render(); return; }
+    Notification.requestPermission().then(function(p){ render(); if(p==='granted') scheduleToday(); });
+  };
   var dl=el('rmdDownload'); if(dl) dl.onclick=function(){
     var c=el('rmdCanvas'); if(!c) return;
     var a=document.createElement('a'); a.download='imsakiya-ramadan-1448-'+city.n+'.png'; a.href=c.toDataURL('image/png'); a.click();
