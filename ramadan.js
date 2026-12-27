@@ -124,13 +124,6 @@ function dayHTML(){
     '<div class="rmd-day-nav"><button class="rmd-btn" id="rmdPrev">‹ اليوم السابق</button><button class="rmd-btn" id="rmdNext">اليوم التالي ›</button></div>'+
   '</div>';
 }
-function imageHTML(){
-  if(!days) return '<div class="rmd-msg">بنجهز الإمساكية…</div>';
-  var d=days[dayIdx()];
-  return '<div class="rmd-img-wrap"><canvas id="rmdCanvas" width="1080" height="1350"></canvas></div>'+
-    '<button class="rmd-btn gold" id="rmdDownload">تحميل الصورة</button>'+
-    '<div class="rmd-note">الصورة جاهزة للمشاركة على واتساب أو أي تطبيق.</div>';
-}
 
 /* ---------- التحضير ---------- */
 var PLAN=[
@@ -304,6 +297,170 @@ function scheduleToday(){
   if(n) n.textContent = (mi||mm) ? 'التنبيهات متظبطة لليوم: الإمساك '+d.imsak+' · المغرب '+d.maghrib : 'مواعيد اليوم عدّت — هتتظبط تاني بكرة.';
 }
 
+var DESIGNS=[['classic','كلاسيكي'],['geo','هندسي'],['night','ليلي'],['a4','A4 للطباعة']];
+var design=store.get('design','classic');
+function imageHTML(){
+  if(!days) return '<div class="rmd-msg">بنجهز الإمساكية…</div>';
+  return '<div class="rmd-chips2">'+DESIGNS.map(function(x){
+      return '<button class="rmd-chip'+(design===x[0]?' on':'')+'" data-design="'+x[0]+'">'+x[1]+'</button>';
+    }).join('')+'</div>'+
+    '<div class="rmd-img-wrap"><canvas id="rmdCanvas" width="1080" height="1350"></canvas></div>'+
+    '<button class="rmd-btn gold" id="rmdDownload">حمّل الإمساكية صورة</button>'+
+    '<button class="rmd-btn" id="rmdPrint">اطبع أو احفظ PDF (A4)</button>'+
+    '<div class="rmd-note" id="rmdImgNote">على الآيفون: لو مفيش نافذة مشاركة، اضغط مطولًا على الصورة واحفظها في الصور.</div>';
+}
+function dayRows(d){
+  return [['الإمساك',d.imsak],['الفجر',d.fajr],['الشروق',d.sunrise],['الظهر',d.dhuhr],['العصر',d.asr],['المغرب',d.maghrib],['العشاء',d.isha]];
+}
+function drawDayCard(ctx,W,H,d,style){
+  var gold='#d4af37', light='#f7efd8';
+  if(style==='classic'){
+    ctx.fillStyle='#fbf8f1'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#0f3d2e'; ctx.fillRect(0,0,W,240);
+    ctx.strokeStyle=gold; ctx.lineWidth=4; ctx.strokeRect(24,24,W-48,H-48);
+    ctx.textAlign='center'; ctx.fillStyle=gold; ctx.font='bold 60px Cairo, system-ui, sans-serif';
+    ctx.fillText('إمساكية رمضان ١٤٤٨', W/2, 120);
+    ctx.fillStyle='#f7efd8'; ctx.font='38px Cairo, system-ui, sans-serif';
+    ctx.fillText(city.n+' · '+d.wd+' · '+d.g, W/2, 190);
+    ctx.fillStyle='#0f3d2e'; ctx.font='bold 120px Cairo, system-ui, sans-serif';
+    ctx.fillText(d.h+' رمضان', W/2, 390);
+    dayRows(d).forEach(function(r,i){
+      var y=520+i*105;
+      ctx.fillStyle= i%2? 'rgba(15,61,46,.06)':'rgba(15,61,46,.02)'; ctx.fillRect(110,y-58,W-220,86);
+      ctx.fillStyle='#3c4a42'; ctx.textAlign='right'; ctx.font='44px Cairo, system-ui, sans-serif';
+      ctx.fillText(r[0], W-150, y);
+      ctx.fillStyle='#0f3d2e'; ctx.textAlign='left'; ctx.font='bold 52px Cairo, system-ui, sans-serif';
+      ctx.fillText(r[1], 150, y);
+    });
+    ctx.textAlign='center'; ctx.fillStyle='#7d8b83'; ctx.font='28px Cairo, system-ui, sans-serif';
+    ctx.fillText('المواقيت من Aladhan — طريقة أم القرى', W/2, H-70);
+  } else if(style==='geo'){
+    ctx.fillStyle='#0f3d2e'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(212,175,55,.35)'; ctx.lineWidth=3;
+    for(var gx=60; gx<W; gx+=90){ for(var gy=60; gy<H; gy+=90){
+      ctx.beginPath(); ctx.moveTo(gx,gy-32); ctx.lineTo(gx+32,gy); ctx.lineTo(gx,gy+32); ctx.lineTo(gx-32,gy); ctx.closePath(); ctx.stroke();
+    }}
+    ctx.fillStyle='rgba(15,61,46,.92)'; ctx.fillRect(70,70,W-140,H-140);
+    ctx.strokeStyle=gold; ctx.lineWidth=6; ctx.strokeRect(70,70,W-140,H-140);
+    ctx.textAlign='center'; ctx.fillStyle=gold; ctx.font='bold 58px Cairo, system-ui, sans-serif';
+    ctx.fillText('إمساكية رمضان ١٤٤٨', W/2, 175);
+    ctx.fillStyle=light; ctx.font='36px Cairo, system-ui, sans-serif';
+    ctx.fillText(city.n+' · '+d.wd+' · '+d.g, W/2, 240);
+    ctx.fillStyle=gold; ctx.font='bold 110px Cairo, system-ui, sans-serif';
+    ctx.fillText(d.h+' رمضان', W/2, 400);
+    dayRows(d).forEach(function(r,i){
+      var y=500+i*105;
+      ctx.fillStyle='rgba(212,175,55,.10)'; ctx.fillRect(120,y-56,W-240,84);
+      ctx.fillStyle=light; ctx.textAlign='right'; ctx.font='42px Cairo, system-ui, sans-serif'; ctx.fillText(r[0], W-160, y);
+      ctx.fillStyle=gold; ctx.textAlign='left'; ctx.font='bold 50px Cairo, system-ui, sans-serif'; ctx.fillText(r[1], 160, y);
+    });
+    ctx.textAlign='center'; ctx.fillStyle='rgba(247,239,216,.6)'; ctx.font='28px Cairo, system-ui, sans-serif';
+    ctx.fillText('المواقيت من Aladhan — طريقة أم القرى', W/2, H-95);
+  } else if(style==='night'){
+    var grd=ctx.createLinearGradient(0,0,0,H); grd.addColorStop(0,'#0a1430'); grd.addColorStop(1,'#05070f');
+    ctx.fillStyle=grd; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='rgba(255,255,255,.75)';
+    for(var s=0;s<90;s++){ var sx=(s*137)%W, sy=(s*211)%Math.floor(H*0.55); ctx.beginPath(); ctx.arc(sx,sy,(s%3)+1,0,7); ctx.fill(); }
+    ctx.fillStyle='#f7efd8'; ctx.beginPath(); ctx.arc(W-250,220,110,0,7); ctx.fill();
+    ctx.fillStyle='#0a1430'; ctx.beginPath(); ctx.arc(W-300,190,100,0,7); ctx.fill();
+    ctx.strokeStyle=gold; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.moveTo(0,H-330); ctx.quadraticCurveTo(W*0.2,H-470,W*0.4,H-330); ctx.quadraticCurveTo(W*0.6,H-470,W*0.8,H-330); ctx.quadraticCurveTo(W*0.9,H-400,W,H-330); ctx.stroke();
+    ctx.fillStyle='rgba(212,175,55,.10)'; ctx.fillRect(0,H-330,W,330);
+    [180,W-180].forEach(function(lx){
+      ctx.strokeStyle=gold; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(lx,120); ctx.lineTo(lx,300); ctx.stroke();
+      ctx.fillStyle='rgba(212,175,55,.85)'; ctx.fillRect(lx-40,300,80,120);
+      ctx.strokeRect(lx-40,300,80,120);
+    });
+    ctx.textAlign='center'; ctx.fillStyle=gold; ctx.font='bold 58px Cairo, system-ui, sans-serif';
+    ctx.fillText('إمساكية رمضان ١٤٤٨', W/2, 470);
+    ctx.fillStyle=light; ctx.font='36px Cairo, system-ui, sans-serif';
+    ctx.fillText(city.n+' · '+d.wd+' · '+d.g, W/2, 535);
+    ctx.fillStyle=gold; ctx.font='bold 96px Cairo, system-ui, sans-serif';
+    ctx.fillText(d.h+' رمضان', W/2, 660);
+    dayRows(d).forEach(function(r,i){
+      var y=760+i*80;
+      ctx.fillStyle='rgba(255,255,255,.06)'; ctx.fillRect(120,y-48,W-240,68);
+      ctx.fillStyle=light; ctx.textAlign='right'; ctx.font='36px Cairo, system-ui, sans-serif'; ctx.fillText(r[0], W-160, y);
+      ctx.fillStyle=gold; ctx.textAlign='left'; ctx.font='bold 42px Cairo, system-ui, sans-serif'; ctx.fillText(r[1], 160, y);
+    });
+    ctx.textAlign='center'; ctx.fillStyle='rgba(247,239,216,.55)'; ctx.font='26px Cairo, system-ui, sans-serif';
+    ctx.fillText('المواقيت من Aladhan — طريقة أم القرى', W/2, H-40);
+  }
+}
+function drawMonthA4(ctx,W,H){
+  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
+  ctx.textAlign='center'; ctx.fillStyle='#0f3d2e'; ctx.font='bold 54px Cairo, system-ui, sans-serif';
+  ctx.fillText('إمساكية رمضان ١٤٤٨ — '+city.n, W/2, 90);
+  ctx.font='30px Cairo, system-ui, sans-serif'; ctx.fillStyle='#555';
+  ctx.fillText('المواقيت من Aladhan بطريقة أم القرى', W/2, 140);
+  var head=['رمضان','اليوم','ميلادي','الإمساك','الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
+  var cols=head.length, m=40, tw=W-2*m, cw=tw/cols, y0=200, rh=Math.min(46,(H-260)/((days?days.length:29)+1));
+  ctx.textAlign='center'; ctx.font='bold 24px Cairo, system-ui, sans-serif';
+  head.forEach(function(h,i){
+    var x=m+tw-((i+0.5)*cw);
+    ctx.fillStyle='#0f3d2e'; ctx.fillRect(x-cw/2,y0,cw,rh);
+    ctx.fillStyle='#fff'; ctx.fillText(h, x, y0+rh*0.7);
+  });
+  ctx.font='24px Cairo, system-ui, sans-serif';
+  (days||[]).forEach(function(d,ri){
+    var y=y0+rh*(ri+1);
+    var vals=[d.h,d.wd,d.g,d.imsak,d.fajr,d.sunrise,d.dhuhr,d.asr,d.maghrib,d.isha];
+    vals.forEach(function(v,i){
+      var x=m+tw-((i+0.5)*cw);
+      ctx.fillStyle= ri%2? '#f4f1e8':'#ffffff'; ctx.fillRect(x-cw/2,y,cw,rh);
+      ctx.fillStyle='#111'; ctx.fillText(String(v), x, y+rh*0.7);
+    });
+  });
+  ctx.strokeStyle='#0f3d2e'; ctx.lineWidth=2; ctx.strokeRect(m,y0,tw,rh*((days?days.length:29)+1));
+}
+function drawCard(){
+  var c=el('rmdCanvas'); if(!c||!days) return;
+  if(design==='a4'){ c.width=1240; c.height=1754; } else { c.width=1080; c.height=1350; }
+  var ctx=c.getContext('2d'), W=c.width, H=c.height;
+  var d=days[Math.min(Math.max(dayIdx()+shift,0),days.length-1)];
+  if(design==='a4') drawMonthA4(ctx,W,H); else drawDayCard(ctx,W,H,d,design);
+}
+function saveImage(){
+  var c=el('rmdCanvas'); if(!c) return;
+  var name='imsakiya-ramadan-1448-'+city.n+'.png';
+  function openTab(url){
+    var w=null;
+    try{ w=window.open('','_blank'); }catch(e){}
+    if(w&&w.document){
+      w.document.write('<!doctype html><meta name="viewport" content="width=device-width"><title>إمساكية رمضان</title><body style="margin:0;background:#111;text-align:center"><img src="'+url+'" style="max-width:100%;height:auto" alt="إمساكية"><div style="color:#fff;font-family:system-ui;padding:10px">اضغط مطولًا على الصورة واحفظها في الصور</div></body>');
+      w.document.close(); return true;
+    }
+    var a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); return false;
+  }
+  var note=el('rmdImgNote');
+  function fallback(){
+    var url=c.toDataURL('image/png');
+    var opened=openTab(url);
+    if(note) note.textContent = opened ? 'فتحنا الصورة في تاب جديد — اضغط عليها مطولًا واحفظها في الصور.' : 'نزّلنا الصورة — لو مش لاقيها، اضغط على الصورة مطولًا واحفظها.';
+  }
+  if(c.toBlob){
+    c.toBlob(function(blob){
+      if(!blob){ fallback(); return; }
+      var file=null; try{ file=new File([blob],name,{type:'image/png'}); }catch(e){}
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+        navigator.share({files:[file],title:'إمساكية رمضان ١٤٤٨'}).then(function(){
+          if(note) note.textContent='اختار «حفظ الصورة» من نافذة المشاركة.';
+        }).catch(function(){ fallback(); });
+      } else fallback();
+    },'image/png');
+  } else fallback();
+}
+function printA4(){
+  var c=el('rmdCanvas'); if(!c||!days) return;
+  var prev=design; design='a4'; drawCard();
+  var url=c.toDataURL('image/png');
+  design=prev; setTimeout(drawCard,50);
+  var w=window.open('','_blank');
+  if(!w){ if(el('rmdImgNote')) el('rmdImgNote').textContent='المتصفح منع فتح نافذة الطباعة — اسمح بالنوافذ المنبثقة.'; return; }
+  w.document.write('<!doctype html><title>إمساكية رمضان ١٤٤٨</title><style>@page{size:A4;margin:6mm}body{margin:0}img{width:100%;height:auto}</style><img src="'+url+'" onload="setTimeout(function(){window.print()},300)">');
+  w.document.close();
+}
+
 /* ---------- الرسم ---------- */
 function render(){
   var box=el('ramadanBox'); if(!box) return;
@@ -340,10 +497,9 @@ function bind(){
     if(Notification.permission==='granted'){ scheduleToday(); render(); return; }
     Notification.requestPermission().then(function(p){ render(); if(p==='granted') scheduleToday(); });
   };
-  var dl=el('rmdDownload'); if(dl) dl.onclick=function(){
-    var c=el('rmdCanvas'); if(!c) return;
-    var a=document.createElement('a'); a.download='imsakiya-ramadan-1448-'+city.n+'.png'; a.href=c.toDataURL('image/png'); a.click();
-  };
+  var dl=el('rmdDownload'); if(dl) dl.onclick=saveImage;
+  var pr=el('rmdPrint'); if(pr) pr.onclick=printA4;
+  box.querySelectorAll('[data-design]').forEach(function(b){ b.onclick=function(){ design=b.dataset.design; store.set('design',design); render(); }; });
   box.querySelectorAll('input[data-task]').forEach(function(inp){
     inp.onchange=function(){
       var key='plan_'+new Date().toDateString();
@@ -354,31 +510,6 @@ function bind(){
 }
 var shift=0;
 function dayShift(n){ shift+=n; render(); }
-function drawCard(){
-  var c=el('rmdCanvas'); if(!c||!days) return;
-  var d=days[Math.min(Math.max(dayIdx()+shift,0),days.length-1)];
-  var ctx=c.getContext('2d'), W=c.width, H=c.height;
-  var gold=THEME==='zad'?'#d4af37':'#d4af37', bg=THEME==='zad'?'#0b0b0b':'#0f3d2e';
-  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle=gold; ctx.lineWidth=6; ctx.strokeRect(30,30,W-60,H-60);
-  ctx.fillStyle=gold; ctx.textAlign='center'; ctx.font='bold 62px Cairo, system-ui, sans-serif';
-  ctx.fillText('إمساكية رمضان ١٤٤٨', W/2, 150);
-  ctx.font='40px Cairo, system-ui, sans-serif'; ctx.fillStyle='#f7efd8';
-  ctx.fillText(city.n+' · '+d.wd+' · '+d.g, W/2, 215);
-  ctx.font='bold 130px Cairo, system-ui, sans-serif'; ctx.fillStyle=gold;
-  ctx.fillText(d.h+' رمضان', W/2, 380);
-  var rows=[['الإمساك',d.imsak],['الفجر',d.fajr],['الشروق',d.sunrise],['الظهر',d.dhuhr],['العصر',d.asr],['المغرب',d.maghrib],['العشاء',d.isha]];
-  rows.forEach(function(r,i){
-    var y=520+i*105;
-    ctx.fillStyle='rgba(255,255,255,.06)'; ctx.fillRect(110,y-58,W-220,86);
-    ctx.fillStyle='#f7efd8'; ctx.textAlign='right'; ctx.font='44px Cairo, system-ui, sans-serif';
-    ctx.fillText(r[0], W-150, y);
-    ctx.fillStyle=gold; ctx.textAlign='left'; ctx.font='bold 52px Cairo, system-ui, sans-serif';
-    ctx.fillText(r[1], 150, y);
-  });
-  ctx.textAlign='center'; ctx.fillStyle='#9fb3a8'; ctx.font='30px Cairo, system-ui, sans-serif';
-  ctx.fillText('المواقيت من Aladhan — طريقة أم القرى', W/2, H-80);
-}
 function load(){
   fetchMonth(city).then(function(arr){ days=arr; render(); }).catch(function(){
     if(city.n===CITIES[0].n && FALLBACK){ days=FALLBACK; render(); return; }
