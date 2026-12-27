@@ -310,6 +310,9 @@ function render(){
   var body='';
   if(tab==='month') body=monthHTML();
   else if(tab==='day') body=dayHTML();
+  else if(tab==='track') body=trackHTML();
+  else if(tab==='khatma') body=khatmaHTML();
+  else if(tab==='dua') body=duaHTML();
   else if(tab==='image') body=imageHTML();
   else body=prepHTML();
   box.innerHTML = countdownHTML()+shareBlockHTML()+tabsHTML()+cityHTML()+body;
