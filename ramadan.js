@@ -84,6 +84,11 @@ function tabsHTML(){
   }).join('')+'</div>';
 }
 function cityHTML(){
+  if(window.innerWidth<620){
+    return '<div class="rmd-citysel"><select id="rmdCitySel" aria-label="اختر المدينة">'+CITIES.map(function(c){
+      return '<option value="'+esc(c.n)+'"'+(c.n===city.n?' selected':'')+'>'+esc(c.n)+'</option>';
+    }).join('')+'</select></div>';
+  }
   return '<div class="rmd-cities">'+CITIES.map(function(c){
     return '<button class="rmd-chip'+(c.n===city.n?' on':'')+'" data-city="'+esc(c.n)+'">'+esc(c.n)+'</button>';
   }).join('')+'</div>';
@@ -314,6 +319,7 @@ function render(){
 function bind(){
   var box=el('ramadanBox'); if(!box) return;
   box.querySelectorAll('.rmd-tab').forEach(function(b){ b.onclick=function(){ tab=b.dataset.tab; render(); }; });
+  var cs=el('rmdCitySel'); if(cs) cs.onchange=function(){ var c=CITIES.filter(function(x){return x.n===cs.value;})[0]; if(!c) return; city=c; store.set('city',c); days=null; render(); load(); };
   box.querySelectorAll('.rmd-chip').forEach(function(b){ b.onclick=function(){
     var c=CITIES.filter(function(x){return x.n===b.dataset.city;})[0];
     if(!c) return; city=c; store.set('city',c); days=null; render(); load();
