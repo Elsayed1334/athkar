@@ -171,6 +171,7 @@ function shareBlockHTML(){
   return '<div class="rmd-share">'+
     '<button class="rmd-btn gold" id="rmdShare">ادعُ أصدقاءك — شارك التطبيق</button>'+
     '<button class="rmd-btn" id="rmdShareImg">حمّل كارت الدعوة (صورة)</button>'+
+    '<button class="rmd-btn" id="rmdNight">'+(store.get('night',false)?'الوضع النهاري':'الوضع الليلي المريح')+'</button>'+
     '<div class="rmd-note" id="rmdShareNote">المشاركة بتروح واتساب أو فيسبوك أو أي تطبيق على جهازك — بدون تسجيل.</div>'+
     '<canvas id="rmdInvite" width="1080" height="1080" style="display:none"></canvas>'+
   '</div>';
@@ -575,6 +576,7 @@ function render(){
   else if(tab==='image') body=imageHTML();
   else body=prepHTML();
   box.innerHTML = countdownHTML()+shareBlockHTML()+tabsHTML()+cityHTML()+body;
+  var vr=el('view-ramadan'); if(vr) vr.classList.toggle('night', !!store.get('night',false));
   bind();
   if(tab==='image') drawCard();
   if(tab==='report') drawReport();
@@ -591,6 +593,7 @@ function bind(){
   var prev=el('rmdPrev'), next=el('rmdNext');
   if(prev) prev.onclick=function(){ dayShift(-1); };
   if(next) next.onclick=function(){ dayShift(1); };
+  var nb2=el('rmdNight'); if(nb2) nb2.onclick=function(){ store.set('night', !store.get('night',false)); render(); };
   var sh=el('rmdShare'); if(sh) sh.onclick=function(){ doShare(false); };
   var shi=el('rmdShareImg'); if(shi) shi.onclick=function(){ doShare(true); };
   box.querySelectorAll('[data-fast]').forEach(function(b){ b.onclick=function(){ var m=fastMap(),k=b.dataset.fast; m[k]=!m[k]; fastSave(m); render(); }; });
