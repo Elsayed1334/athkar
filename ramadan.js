@@ -198,14 +198,21 @@ function drawInvite(){
   ctx.fillText('مجاني · بدون تسجيل', W/2, 950);
   return c;
 }
-function copyText(txt){
-  try{
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt); return true; }
-  }catch(e){}
+function fallbackCopy(txt){
   try{
     var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
     document.execCommand('copy'); document.body.removeChild(ta); return true;
   }catch(e){ return false; }
+}
+function copyText(txt){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      var p=navigator.clipboard.writeText(txt);
+      if(p && p.catch){ p.catch(function(){ fallbackCopy(txt); }); }
+      return true;
+    }
+  }catch(e){}
+  return fallbackCopy(txt);
 }
 function note(msg){ var n=el('rmdShareNote'); if(n) n.textContent=msg; }
 function doShare(withImage){
