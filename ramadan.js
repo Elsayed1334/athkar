@@ -78,7 +78,7 @@ function fetchMonth(c){
 
 /* ---------- واجهة ---------- */
 function tabsHTML(){
-  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['report','التقرير'],['greet','تهنئة'],['image','صورة'],['prep','التحضير'],['ahkam','أحكام'],['quiz','مسابقة'],['badges','شارات'],['kids','أطفال'],['goal','هدف']];
+  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['report','التقرير'],['greet','تهنئة'],['image','صورة'],['prep','التحضير'],['ahkam','أحكام'],['quiz','مسابقة'],['badges','شارات'],['kids','أطفال'],['goal','هدف'],['search','بحث']];
   return '<div class="rmd-tabs">'+t.map(function(x){
     return '<button class="rmd-tab'+(tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+x[1]+'</button>';
   }).join('')+'</div>';
@@ -278,7 +278,7 @@ function notifHTML(){
   var st=notifState();
   var label = st==='granted' ? 'التنبيهات مفعّلة' : st==='denied' ? 'التنبيهات مرفوضة من إعدادات المتصفح' : st==='unsupported' ? 'المتصفح لا يدعم التنبيهات' : 'فعّل تنبيه الإمساك والإفطار';
   return '<div class="rmd-card"><div class="rmd-card-t">تنبيهات الإمساك والإفطار</div>'+
-    '<div class="rmd-note" style="margin-top:0">تنبيه قبل الفجر بـ١٠ دقايق، وتنبيه عند المغرب — بيشتغل والتطبيق مفتوح في الخلفية.</div>'+
+    '<div class="rmd-note" style="margin-top:0">تنبيه قبل الفجر بـ١٠ دقايق، وتنبيه عند المغرب، وتذكير بأذكار الصباح بعد الفجر بنص ساعة وبأذكار المساء بعد العصر بنص ساعة — بيشتغل والتطبيق مفتوح في الخلفية.</div>'+
     '<button class="rmd-btn gold" id="rmdNotifBtn">'+esc(label)+'</button>'+
     '<div class="rmd-note" id="rmdNotifNote"></div></div>';
 }
@@ -292,6 +292,10 @@ function scheduleToday(){
     var ms=t-now; return (ms>0&&ms<12*3600e3)?ms:null;
   }
   var mi=at(d.imsak,10), mm=at(d.maghrib,0), fired=[];
+  function atPlus(hhmm,plusMin){ var p=hhmm.split(':'), t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),parseInt(p[0],10),parseInt(p[1],10),0,0); t.setMinutes(t.getMinutes()+(plusMin||0)); var ms=t-now; return (ms>0&&ms<12*3600e3)?ms:null; }
+  var am=atPlus(d.fajr,30), ae=atPlus(d.asr,30);
+  if(am) setTimeout(function(){ try{ new Notification('أذكار الصباح',{body:'وقت أذكار الصباح — افتح زاد الذاكرين',icon:'icon.png'}); }catch(e){} }, am);
+  if(ae) setTimeout(function(){ try{ new Notification('أذكار المساء',{body:'وقت أذكار المساء — افتح زاد الذاكرين',icon:'icon.png'}); }catch(e){} }, ae);
   if(mi) setTimeout(function(){ try{ new Notification('الإمساك قرب',{body:'باقي ١٠ دقايق على الإمساك — '+d.imsak+' ('+city.n+')',icon:'icon.png'}); }catch(e){} }, mi);
   if(mm) setTimeout(function(){ try{ new Notification('موعد الإفطار',{body:'المغرب '+d.maghrib+' — تقبّل الله صيامك',icon:'icon.png'}); }catch(e){} }, mm);
   var n=el('rmdNotifNote');
@@ -579,6 +583,7 @@ function render(){
   else if(tab==='badges') body=badgesHTML();
   else if(tab==='kids') body=kidsHTML();
   else if(tab==='goal') body=goalHTML();
+  else if(tab==='search') body=searchHTML();
   else body=prepHTML();
   box.innerHTML = countdownHTML()+shareBlockHTML()+tabsHTML()+cityHTML()+body;
   var vr=el('view-ramadan'); if(vr) vr.classList.toggle('night', !!store.get('night',false));
@@ -601,6 +606,7 @@ function bind(){
   var nb2=el('rmdNight'); if(nb2) nb2.onclick=function(){ store.set('night', !store.get('night',false)); render(); };
   var sh=el('rmdShare'); if(sh) sh.onclick=function(){ doShare(false); };
   var shi=el('rmdShareImg'); if(shi) shi.onclick=function(){ doShare(true); };
+  var sq=el('rmdSQ'); if(sq) sq.oninput=function(){ runSearch(); };
   var gw=box.querySelector('[data-sharewird]'); if(gw) gw.onclick=function(){ doShareText(wirdText()); };
   box.querySelectorAll('[data-goal]').forEach(function(b){ b.onclick=function(){ var g=b.dataset.goal; store.set('goal_type',g); store.set('goal_target', g==='khatma'?604:30); render(); }; });
   var ga=box.querySelector('[data-goaladd]'); if(ga) ga.onclick=function(){ var st=goalState(); if(st.g==='wird'){ store.set('wird_days', (store.get('wird_days',0)+1)); } render(); };
@@ -846,6 +852,49 @@ function goalHTML(){
     (st.g==='khatma'?'<button class="rmd-btn" data-tab="khatma">افتح خطة الختم</button>':'')+'</div>'+
     '<div class="rmd-note">الهدف والتقدّم محفوظين على جهازك. ختم القرآن بيتحسب من خطة الختم، والصيام من تتبع الصيام.</div>'+
     '<div class="rmd-row"><button class="rmd-btn" data-sharewird="1">شارك وردك النهارده</button></div></div>';
+}
+
+
+/* ---------- المرحلة ٣: البحث الموحد ---------- */
+function searchIndex(){
+  var idx=[];
+  try{
+    if(window.ATHKAR && window.ATHKAR.length){
+      window.ATHKAR.forEach(function(c){
+        (c.items||[]).forEach(function(it){ idx.push({t:it.t||'', s:it.f||'', src:c.name||'أذكار', kind:'ذكر'}); });
+      });
+    }
+  }catch(e){}
+  try{
+    if(window.SCHOLARS && window.SCHOLARS.length){
+      window.SCHOLARS.forEach(function(x){ idx.push({t:(x.title||'')+' — '+(x.name||''), s:'', src:'أدعية الشيوخ', kind:'تلاوة'}); });
+    }
+  }catch(e){}
+  try{
+    DUAS.forEach(function(d){ idx.push({t:d.t, s:d.d, src:'أدعية رمضان', kind:'دعاء'}); });
+  }catch(e){}
+  return idx;
+}
+function searchHTML(){
+  return '<div class="rmd-card"><div class="rmd-card-t">بحث موحد</div>'+
+    '<input id="rmdSQ" type="search" placeholder="ابحث في الأذكار والأدعية وأدعية الشيوخ…" style="width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #cfdae5;font:inherit;background:#fff;color:#123" autocomplete="off">'+
+    '<div id="rmdSRes" style="margin-top:10px"><div class="rmd-note">اكتب حرفين على الأقل.</div></div></div>';
+}
+function runSearch(){
+  var inp=el('rmdSQ'), box=el('rmdSRes');
+  if(!inp||!box) return;
+  var q=(inp.value||'').trim();
+  if(q.length<2){ box.innerHTML='<div class="rmd-note">اكتب حرفين على الأقل.</div>'; return; }
+  var hits=searchIndex().filter(function(x){ return (x.t+' '+x.s+' '+x.src).indexOf(q)>-1; });
+  if(!hits.length){ box.innerHTML='<div class="rmd-note">مفيش نتائج لـ«'+esc(q)+'».</div>'; return; }
+  var n=Math.min(hits.length,25);
+  box.innerHTML='<div class="rmd-prog-t">'+hits.length+' نتيجة'+(hits.length>n?(' — أول '+n):'')+'</div>'+
+    hits.slice(0,n).map(function(h){
+      return '<div style="border:1px solid rgba(0,0,0,.10);border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.9">'+
+        '<div style="font-weight:700">'+esc(h.t.slice(0,120))+'</div>'+
+        (h.s?'<div style="font-size:13.5px;opacity:.85;margin-top:4px">'+esc(h.s.slice(0,140))+'</div>':'')+
+        '<div class="rmd-src">'+esc(h.kind)+' · '+esc(h.src)+'</div></div>';
+    }).join('');
 }
 
 })();
