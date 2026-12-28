@@ -258,7 +258,6 @@ function khatmaHTML(){
     '<div class="rmd-prog"><span style="width:'+pct+'%"></span></div>'+
     '<div class="rmd-prog-t">'+read+' من '+total+' صفحة — '+pct+'% · باقي '+daysLeft+' يوم بنظام '+per+' صفحة</div>'+
     '<div class="rmd-row"><button class="rmd-btn" data-read="'+per+'">+ سجّل ورد اليوم ('+per+' صفحة)</button><button class="rmd-btn" data-read="-1">تصفير</button></div>'+
-    '<div class="rmd-row"><button class="rmd-btn" data-sharewird="1">شارك وردك النهارده</button></div>'+
     '<div class="rmd-note">المصحف ٦٠٤ صفحات — الورد ٢٠ صفحة يوميًا يخلّص في ٣٠ يوم. التقدم محفوظ على جهازك.</div></div>';
 }
 var DUAS=[
@@ -601,7 +600,6 @@ function bind(){
   var nb2=el('rmdNight'); if(nb2) nb2.onclick=function(){ store.set('night', !store.get('night',false)); render(); };
   var sh=el('rmdShare'); if(sh) sh.onclick=function(){ doShare(false); };
   var shi=el('rmdShareImg'); if(shi) shi.onclick=function(){ doShare(true); };
-  var sw=box.querySelector('[data-sharewird]'); if(sw) sw.onclick=function(){ var r=store.get('khat_read',0), pr=store.get('khat_per',20), p=Math.min(100,Math.round(r/604*100)); var txt='وردي في خطة ختم القرآن: '+r+' من ٦٠٤ صفحة — '+p+'٪ · باقي '+Math.max(1,Math.ceil((604-r)/pr))+' يوم.\nمن تطبيق '+APPNAME; try{ if(navigator.share){ navigator.share({text:txt}).catch(function(){}); } else { copyText(txt); note('اتنسخ الورد — الصقه في أي مكان'); } }catch(e){ try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);note('اتنسخ الورد — الصقه في أي مكان');}catch(e2){ note(txt); } } };
   box.querySelectorAll('[data-kid]').forEach(function(b){ b.onclick=function(){ var m=kidMap(); m[b.dataset.kid]=!m[b.dataset.kid]; kidSave(m); render(); }; });
   box.querySelectorAll('[data-q]').forEach(function(b){ b.onclick=function(){ QANS[b.dataset.q]=+b.dataset.a; render(); }; });
   box.querySelectorAll('[data-fast]').forEach(function(b){ b.onclick=function(){ var m=fastMap(),k=b.dataset.fast; m[k]=!m[k]; fastSave(m); render(); }; });
