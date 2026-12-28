@@ -78,7 +78,7 @@ function fetchMonth(c){
 
 /* ---------- واجهة ---------- */
 function tabsHTML(){
-  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['report','التقرير'],['greet','تهنئة'],['image','صورة'],['prep','التحضير'],['ahkam','أحكام'],['quiz','مسابقة'],['badges','شارات']];
+  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['report','التقرير'],['greet','تهنئة'],['image','صورة'],['prep','التحضير'],['ahkam','أحكام'],['quiz','مسابقة'],['badges','شارات'],['kids','أطفال']];
   return '<div class="rmd-tabs">'+t.map(function(x){
     return '<button class="rmd-tab'+(tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+x[1]+'</button>';
   }).join('')+'</div>';
@@ -577,6 +577,7 @@ function render(){
   else if(tab==='ahkam') body=ahkamHTML();
   else if(tab==='quiz') body=quizHTML();
   else if(tab==='badges') body=badgesHTML();
+  else if(tab==='kids') body=kidsHTML();
   else body=prepHTML();
   box.innerHTML = countdownHTML()+shareBlockHTML()+tabsHTML()+cityHTML()+body;
   var vr=el('view-ramadan'); if(vr) vr.classList.toggle('night', !!store.get('night',false));
@@ -599,6 +600,7 @@ function bind(){
   var nb2=el('rmdNight'); if(nb2) nb2.onclick=function(){ store.set('night', !store.get('night',false)); render(); };
   var sh=el('rmdShare'); if(sh) sh.onclick=function(){ doShare(false); };
   var shi=el('rmdShareImg'); if(shi) shi.onclick=function(){ doShare(true); };
+  box.querySelectorAll('[data-kid]').forEach(function(b){ b.onclick=function(){ var m=kidMap(); m[b.dataset.kid]=!m[b.dataset.kid]; kidSave(m); render(); }; });
   box.querySelectorAll('[data-q]').forEach(function(b){ b.onclick=function(){ QANS[b.dataset.q]=+b.dataset.a; render(); }; });
   box.querySelectorAll('[data-fast]').forEach(function(b){ b.onclick=function(){ var m=fastMap(),k=b.dataset.fast; m[k]=!m[k]; fastSave(m); render(); }; });
   box.querySelectorAll('[data-per]').forEach(function(b){ b.onclick=function(){ store.set('khat_per',parseInt(b.dataset.per,10)); render(); }; });
@@ -757,6 +759,43 @@ function badgesHTML(){
         '<div style="font-size:12.5px;line-height:1.7;margin-top:4px">'+esc(x[2])+'</div></div>';
     }).join('')+'</div>'+
     '<div class="rmd-note">الشارات بتتحسب من اللي سجّلته على جهازك: الصيام، خطة الختم، والمسابقة. مفيش حساب ولا رفع بيانات.</div></div>';
+}
+
+
+/* ---------- المرحلة ٣: قسم الأطفال (بدون صور ذوات أرواح) ---------- */
+var KIDTASKS=[
+ ['fast','صمت النهارده كله'],
+ ['taraweeh','صليت التراويح'],
+ ['quran','قريت صفحة من القرآن'],
+ ['help','ساعدت ماما أو بابا'],
+ ['sadaqa','عملت صدقة أو إحسان'],
+ ['azkar','قلت أذكار الصباح والمساء']
+];
+function kidMap(){ return store.get('kids_'+YEAR,{}); }
+function kidSave(m){ store.set('kids_'+YEAR,m); }
+function kidsHTML(){
+  var m=kidMap(), n=0, total=KIDTASKS.length;
+  for(var k in m){ if(m[k]) n++; }
+  var doneToday=0; KIDTASKS.forEach(function(t){ if(m[t[0]]) doneToday++; });
+  var chips=KIDTASKS.map(function(t){
+    var on=!!m[t[0]];
+    return '<button class="rmd-btn" data-kid="'+t[0]+'" style="display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-bottom:8px;'+(on?'border-color:#d4af37':'')+'">'
+      +'<span>'+esc(t[1])+'</span><span style="font-size:18px">'+(on?'★':'☆')+'</span></button>';
+  }).join('');
+  var stars=Math.min(6,doneToday);
+  return '<div class="rmd-card"><div class="rmd-card-t">رمضان مع الأطفال</div>'
+    +'<div style="line-height:2;font-size:15px">'
+    +'<p>رمضان فرصة إن الطفل يتعلم الصيام بالتدريج وبمحبة، من غير إجبار ومن غير عقاب. خليك قدوة قبله، وامدح المحاولة مش النتيجة بس.</p>'
+    +'<p>والصيام بيتدرّب عليه الطفل بالتدريج. التطبيق مبيحددش سن التكليف ولا حكم الشرع في الأطفال — اسأل أهل العلم.</p>'
+    +'</div>'
+    +'<div style="text-align:center;font-size:26px;letter-spacing:6px;margin:12px 0;color:#d4af37">'
+    +Array.apply(null,Array(6)).map(function(_,i){return i<stars?'★':'☆';}).join('')
+    +'</div>'
+    +'<div class="rmd-prog-t">مهام النهارده: '+doneToday+' من '+total+'</div>'
+    +chips
+    +'<div class="rmd-note">المهام بتتحفظ على جهازك بس. القسم ده زخرفة ونصوص ورموز هندسية — مفيش أي صور لذوات الأرواح.</div>'
+    +'<div class="rmd-note">التطبيق لا يفتي، وللفتوى في حالتك اسأل أهل العلم.</div>'
+    +'</div>';
 }
 
 })();
