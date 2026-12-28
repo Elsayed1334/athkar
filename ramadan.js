@@ -78,7 +78,7 @@ function fetchMonth(c){
 
 /* ---------- واجهة ---------- */
 function tabsHTML(){
-  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['report','التقرير'],['greet','تهنئة'],['image','صورة'],['prep','التحضير'],['ahkam','أحكام'],['quiz','مسابقة'],['badges','شارات'],['kids','أطفال']];
+  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['report','التقرير'],['greet','تهنئة'],['image','صورة'],['prep','التحضير'],['ahkam','أحكام'],['quiz','مسابقة'],['badges','شارات'],['kids','أطفال'],['goal','هدف']];
   return '<div class="rmd-tabs">'+t.map(function(x){
     return '<button class="rmd-tab'+(tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+x[1]+'</button>';
   }).join('')+'</div>';
@@ -578,6 +578,7 @@ function render(){
   else if(tab==='quiz') body=quizHTML();
   else if(tab==='badges') body=badgesHTML();
   else if(tab==='kids') body=kidsHTML();
+  else if(tab==='goal') body=goalHTML();
   else body=prepHTML();
   box.innerHTML = countdownHTML()+shareBlockHTML()+tabsHTML()+cityHTML()+body;
   var vr=el('view-ramadan'); if(vr) vr.classList.toggle('night', !!store.get('night',false));
@@ -600,6 +601,9 @@ function bind(){
   var nb2=el('rmdNight'); if(nb2) nb2.onclick=function(){ store.set('night', !store.get('night',false)); render(); };
   var sh=el('rmdShare'); if(sh) sh.onclick=function(){ doShare(false); };
   var shi=el('rmdShareImg'); if(shi) shi.onclick=function(){ doShare(true); };
+  var gw=box.querySelector('[data-sharewird]'); if(gw) gw.onclick=function(){ doShareText(wirdText()); };
+  box.querySelectorAll('[data-goal]').forEach(function(b){ b.onclick=function(){ var g=b.dataset.goal; store.set('goal_type',g); store.set('goal_target', g==='khatma'?604:30); render(); }; });
+  var ga=box.querySelector('[data-goaladd]'); if(ga) ga.onclick=function(){ var st=goalState(); if(st.g==='wird'){ store.set('wird_days', (store.get('wird_days',0)+1)); } render(); };
   box.querySelectorAll('[data-kid]').forEach(function(b){ b.onclick=function(){ var m=kidMap(); m[b.dataset.kid]=!m[b.dataset.kid]; kidSave(m); render(); }; });
   box.querySelectorAll('[data-q]').forEach(function(b){ b.onclick=function(){ QANS[b.dataset.q]=+b.dataset.a; render(); }; });
   box.querySelectorAll('[data-fast]').forEach(function(b){ b.onclick=function(){ var m=fastMap(),k=b.dataset.fast; m[k]=!m[k]; fastSave(m); render(); }; });
@@ -796,6 +800,52 @@ function kidsHTML(){
     +'<div class="rmd-note">المهام بتتحفظ على جهازك بس. القسم ده زخرفة ونصوص ورموز هندسية — مفيش أي صور لذوات الأرواح.</div>'
     +'<div class="rmd-note">التطبيق لا يفتي، وللفتوى في حالتك اسأل أهل العلم.</div>'
     +'</div>';
+}
+
+
+/* ---------- المرحلة ٣: هدف رمضان + مشاركة الورد ---------- */
+function wirdText(){
+  var r=store.get('khat_read',0), pr=store.get('khat_per',20), p=Math.min(100,Math.round(r/604*100));
+  return 'وردي في خطة ختم القرآن: '+r+' من ٦٠٤ صفحة — '+p+'٪ · باقي '+Math.max(1,Math.ceil((604-r)/pr))+' يوم.\nمن تطبيق '+APPNAME;
+}
+function doShareText(txt){
+  if(navigator.share){
+    navigator.share({title:APPNAME,text:txt}).then(function(){ note('اتفتحت نافذة المشاركة — اختار التطبيق.'); }).catch(function(){ note('المشاركة اتلغت.'); });
+    return;
+  }
+  var ok=copyText(txt);
+  note(ok?'اتنسخ الورد — الصقه في واتساب أو أي تطبيق.':'مقدرناش ننسخ تلقائيًا — حدد النص بإيدك.');
+  if(ok) alert(txt);
+}
+var GOALS=[
+ ['khatma','ختم القرآن','صفحة من ٦٠٤'],
+ ['fast','صيام الشهر','يوم'],
+ ['wird','ورد يومي','يوم']
+];
+function goalState(){
+  var g=store.get('goal_type','khatma');
+  var t=store.get('goal_target', g==='khatma'?604:(g==='fast'?30:30));
+  return {g:g,t:t};
+}
+function goalProgress(g){
+  if(g==='khatma') return store.get('khat_read',0);
+  if(g==='fast'){ var m=fastMap(),n=0; for(var k in m){ if(m[k]) n++; } return n; }
+  return store.get('wird_days',0);
+}
+function goalHTML(){
+  var st=goalState(), cur=goalProgress(st.g), pct=Math.min(100,Math.round(cur/(st.t||1)*100));
+  var chips=GOALS.map(function(x){
+    return '<button class="rmd-chip'+(st.g===x[0]?' on':'')+'" data-goal="'+x[0]+'">'+esc(x[1])+'</button>';
+  }).join('');
+  var label=(GOALS.filter(function(x){return x[0]===st.g;})[0]||GOALS[0])[1];
+  return '<div class="rmd-card"><div class="rmd-card-t">هدف رمضان</div>'+
+    '<div class="rmd-chips2">'+chips+'</div>'+
+    '<div class="rmd-prog"><span style="width:'+pct+'%"></span></div>'+
+    '<div class="rmd-prog-t">'+esc(label)+': '+cur+' من '+st.t+' — '+pct+'٪</div>'+
+    '<div class="rmd-row"><button class="rmd-btn" data-goaladd="1">+ سجّل يوم من هدفك</button>'+
+    (st.g==='khatma'?'<button class="rmd-btn" data-tab="khatma">افتح خطة الختم</button>':'')+'</div>'+
+    '<div class="rmd-note">الهدف والتقدّم محفوظين على جهازك. ختم القرآن بيتحسب من خطة الختم، والصيام من تتبع الصيام.</div>'+
+    '<div class="rmd-row"><button class="rmd-btn" data-sharewird="1">شارك وردك النهارده</button></div></div>';
 }
 
 })();
