@@ -851,7 +851,7 @@ function goalHTML(){
     '<div class="rmd-row"><button class="rmd-btn" data-goaladd="1">+ سجّل يوم من هدفك</button>'+
     (st.g==='khatma'?'<button class="rmd-btn" data-tab="khatma">افتح خطة الختم</button>':'')+'</div>'+
     '<div class="rmd-note">الهدف والتقدّم محفوظين على جهازك. ختم القرآن بيتحسب من خطة الختم، والصيام من تتبع الصيام.</div>'+
-    '<div class="rmd-row"><button class="rmd-btn" data-sharewird="1">شارك وردك النهارده</button></div></div>';
+    '<div class="rmd-row"><button class="rmd-btn" data-sharewird="1">شارك وردك النهارده</button></div>'+'<div class="rmd-note" id="rmdShareNote"></div></div>';
 }
 
 
