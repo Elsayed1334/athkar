@@ -78,7 +78,7 @@ function fetchMonth(c){
 
 /* ---------- واجهة ---------- */
 function tabsHTML(){
-  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['report','التقرير'],['greet','تهنئة'],['image','صورة'],['prep','التحضير'],['ahkam','أحكام']];
+  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['report','التقرير'],['greet','تهنئة'],['image','صورة'],['prep','التحضير'],['ahkam','أحكام'],['quiz','مسابقة'],['badges','شارات']];
   return '<div class="rmd-tabs">'+t.map(function(x){
     return '<button class="rmd-tab'+(tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+x[1]+'</button>';
   }).join('')+'</div>';
@@ -270,7 +270,7 @@ var DUAS=[
 function duaHTML(){
   return DUAS.map(function(x){
     return '<div class="rmd-card"><div class="rmd-card-t">'+esc(x.t)+'</div><div class="rmd-dua">'+esc(x.d)+'</div><div class="rmd-src">'+esc(x.s)+'</div></div>';
-  }).join('');
+  }).join('')+'<div class="rmd-note">الأدعية والأذكار من مصادرها المذكورة. التطبيق لا يفتي، وللفتوى في حالتك اسأل أهل العلم.</div>';
 }
 function notifSupported(){ return typeof Notification!=='undefined'; }
 function notifState(){ return notifSupported()?Notification.permission:'unsupported'; }
@@ -575,6 +575,8 @@ function render(){
   else if(tab==='greet') body=greetHTML();
   else if(tab==='image') body=imageHTML();
   else if(tab==='ahkam') body=ahkamHTML();
+  else if(tab==='quiz') body=quizHTML();
+  else if(tab==='badges') body=badgesHTML();
   else body=prepHTML();
   box.innerHTML = countdownHTML()+shareBlockHTML()+tabsHTML()+cityHTML()+body;
   var vr=el('view-ramadan'); if(vr) vr.classList.toggle('night', !!store.get('night',false));
@@ -597,6 +599,7 @@ function bind(){
   var nb2=el('rmdNight'); if(nb2) nb2.onclick=function(){ store.set('night', !store.get('night',false)); render(); };
   var sh=el('rmdShare'); if(sh) sh.onclick=function(){ doShare(false); };
   var shi=el('rmdShareImg'); if(shi) shi.onclick=function(){ doShare(true); };
+  box.querySelectorAll('[data-q]').forEach(function(b){ b.onclick=function(){ QANS[b.dataset.q]=+b.dataset.a; render(); }; });
   box.querySelectorAll('[data-fast]').forEach(function(b){ b.onclick=function(){ var m=fastMap(),k=b.dataset.fast; m[k]=!m[k]; fastSave(m); render(); }; });
   box.querySelectorAll('[data-per]').forEach(function(b){ b.onclick=function(){ store.set('khat_per',parseInt(b.dataset.per,10)); render(); }; });
   box.querySelectorAll('[data-read]').forEach(function(b){ b.onclick=function(){ var v=parseInt(b.dataset.read,10); var cur=store.get('khat_read',0); store.set('khat_read', v===-1?0:Math.min(604,cur+v)); render(); }; });
@@ -689,6 +692,71 @@ function ahkamHTML(){
 
   +'<p style="font-size:13px;color:#6b7c8c;margin-top:18px">الأحكام منقولة من مصادرها المذكورة أعلاه. التطبيق لا يفتي، وللفتوى في حالتك اسأل أهل العلم.</p>'
   +'</div>';
+}
+
+
+/* ---------- المرحلة ٣: مسابقة وشارات ---------- */
+var QANS={};
+function QUIZ(){ return [
+ {q:'مقدار زكاة الفطر عن الفرد؟',a:['صاع من قوت البلد','مدّان من القمح','مبلغ نقدي يحدده المزكي'],c:0,s:'المصدر: بيان المفتي العام، واس، ٢٧ رمضان ١٤٤٧هـ'},
+ {q:'متى ينتهي وقت إخراج زكاة الفطر؟',a:['بغروب ليلة العيد','بصلاة العيد','بنهاية أيام التشريق'],c:1,s:'المصدر: بيان المفتي العام، واس'},
+ {q:'هل يجوز إخراج زكاة الفطر قيمة نقدية؟',a:['نعم بلا كراهة','لا، وهو قول جمهور أهل العلم','نعم إن كان أنفع للفقير'],c:1,s:'المصدر: بيان المفتي العام، واس'},
+ {q:'متى يبدأ وقت إخراج زكاة الفطر؟',a:['من غروب شمس آخر يوم من رمضان','من أول رمضان','من ليلة القدر'],c:0,s:'المصدر: بيان المفتي العام، واس'},
+ {q:'من أفطر ناسيًا في نهار رمضان؟',a:['عليه القضاء والكفارة','يتم صومه ولا شيء عليه','عليه القضاء فقط'],c:1,s:'المصدر: حديث أبي هريرة — رواه البخاري ومسلم (الدرر السنية)'},
+ {q:'كفارة الجماع في نهار رمضان على الترتيب؟',a:['إطعام ستين مسكينًا ثم الصيام','عتق رقبة، فإن لم يجد فصيام شهرين متتابعين، فإن لم يستطع فإطعام ستين مسكينًا','الصدقة بما تيسر'],c:1,s:'المصدر: الدرر السنية — الموسوعة الفقهية'},
+ {q:'الكبير العاجز عن الصيام ماذا يلزمه؟',a:['إطعام مسكين عن كل يوم','لا شيء عليه','القضاء فقط'],c:0,s:'المصدر: الدرر السنية — الموسوعة الفقهية'},
+ {q:'من أخّر زكاة الفطر عن وقتها؟',a:['لا شيء عليه','أثم وعليه التوبة وإخراجها للفقراء','تسقط عنه'],c:1,s:'المصدر: بيان المفتي العام، واس'}
+]; }
+function quizHTML(){
+  var qs=QUIZ(), done=0, right=0;
+  var cards=qs.map(function(x,i){
+    var picked=QANS[i];
+    if(picked!==undefined){ done++; if(picked===x.c) right++; }
+    var opts=x.a.map(function(o,j){
+      var cls='rmd-btn', mark='';
+      if(picked!==undefined){
+        if(j===x.c){ cls+=' on'; mark=' ✓'; }
+        else if(j===picked){ mark=' ✗'; }
+      }
+      return '<button class="'+cls+'" data-q="'+i+'" data-a="'+j+'"'+(picked!==undefined?' disabled':'')+'>'+esc(o)+mark+'</button>';
+    }).join(' ');
+    return '<div class="rmd-card"><div class="rmd-card-t">'+(i+1)+'. '+esc(x.q)+'</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">'+opts+'</div>'+
+      (picked!==undefined?'<div class="rmd-src" style="margin-top:8px">'+esc(x.s)+'</div>':'')+'</div>';
+  }).join('');
+  var best=store.get('quiz_best',-1);
+  if(done===qs.length){
+    var score=Math.round(right/qs.length*100);
+    if(best<0||score>best){ store.set('quiz_best',score); best=score; }
+  }
+  var head='<div class="rmd-card"><div class="rmd-card-t">مسابقة أحكام رمضان</div>'+
+    '<div class="rmd-prog-t">جاوبت '+done+' من '+qs.length+(done?(' · صح '+right):'')+(best>=0?(' · أفضل نتيجة '+best+'%'):'')+'</div>'+
+    '<div class="rmd-note">كل سؤال إجابته من الأحكام المنشورة في تبويب «أحكام» بمصدرها. النتيجة محفوظة على جهازك. التطبيق لا يفتي، وللفتوى في حالتك اسأل أهل العلم.</div></div>';
+  return head+cards;
+}
+function badgesHTML(){
+  var m=fastMap(), fastN=0; for(var k in m){ if(m[k]) fastN++; }
+  var read=store.get('khat_read',0), best=store.get('quiz_best',-1);
+  var total=days?days.length:30;
+  var list=[
+    ['🌱','أول يوم','تسجّل يوم صيام واحد',fastN>=1],
+    ['🔟','عشرة أيام','تسجّل ١٠ أيام صيام',fastN>=10],
+    ['🌗','نصف الشهر','تسجّل ١٥ يومًا',fastN>=15],
+    ['🌙','الشهر كامل','تسجّل صيام الشهر كله',fastN>=total&&fastN>0],
+    ['📖','ورد منتظم','١٠٠ صفحة في خطة الختم',read>=100],
+    ['📗','ختم القرآن','٦٠٤ صفحات في خطة الختم',read>=604],
+    ['🎯','مذاكرة','٦٠٪ أو أكتر في المسابقة',best>=60],
+    ['🏅','إتقان','١٠٠٪ في المسابقة',best>=100]
+  ];
+  var got=list.filter(function(x){return x[3];}).length;
+  return '<div class="rmd-card"><div class="rmd-card-t">شاراتك — '+got+' من '+list.length+'</div>'+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px">'+
+    list.map(function(x){
+      return '<div style="border:1.5px solid '+(x[3]?'var(--gold,#d4a13a)':'#3a4a58')+';border-radius:14px;padding:10px;text-align:center;opacity:'+(x[3]?'1':'.55')+'">'+
+        '<div style="font-size:26px">'+(x[3]?x[0]:'🔒')+'</div>'+
+        '<div style="font-weight:700;margin-top:4px">'+esc(x[1])+'</div>'+
+        '<div style="font-size:12.5px;line-height:1.7;margin-top:4px">'+esc(x[2])+'</div></div>';
+    }).join('')+'</div>'+
+    '<div class="rmd-note">الشارات بتتحسب من اللي سجّلته على جهازك: الصيام، خطة الختم، والمسابقة. مفيش حساب ولا رفع بيانات.</div></div>';
 }
 
 })();
