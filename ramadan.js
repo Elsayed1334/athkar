@@ -749,7 +749,7 @@ function badgesHTML(){
   ];
   var got=list.filter(function(x){return x[3];}).length;
   return '<div class="rmd-card"><div class="rmd-card-t">شاراتك — '+got+' من '+list.length+'</div>'+
-    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px">'+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:10px">'+
     list.map(function(x){
       return '<div style="border:1.5px solid '+(x[3]?'var(--gold,#d4a13a)':'#3a4a58')+';border-radius:14px;padding:10px;text-align:center;opacity:'+(x[3]?'1':'.55')+'">'+
         '<div style="font-size:26px">'+(x[3]?x[0]:'🔒')+'</div>'+
