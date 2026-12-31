@@ -286,6 +286,7 @@
     });
   }
   function stopAudio(){ try{ if(window.__qa){ window.__qa.pause(); } }catch(e){} showMini(false); if($('qMiniToggle')) $('qMiniToggle').textContent='▶'; }
+  window.quranOpenSurah=function(n){ try{ window.quranOpen(); }catch(e){} setTimeout(function(){ try{ openSurah(n); window.scrollTo(0,0); }catch(e){} },300); };
   window.quranOpen=function(){ sv('quran'); try{history.pushState({q:'quran'},'')}catch(e){} ensure(function(){}); };
 
   document.addEventListener('DOMContentLoaded',function(){

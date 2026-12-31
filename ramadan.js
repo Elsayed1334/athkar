@@ -880,7 +880,7 @@ function searchIndex(){
     }
   }catch(e){}
   /* القرآن — من نص المصحف المعتمد المحمّل في التطبيق */
-  if(QIDX) QIDX.forEach(function(r){ idx.push({t:r.t, s:'', src:r.ref, kind:'آية'}); });
+  if(QIDX) QIDX.forEach(function(r){ idx.push({t:r.t, s:r.ref, src:r.ref, kind:'آية', qs:r.s, qa:r.a}); });
   return idx;
 }
 /* ---------- فهرس القرآن للبحث (مرة واحدة) ---------- */
@@ -941,11 +941,19 @@ function runSearch(){
   var n=Math.min(hits.length,25);
   box.innerHTML='<div class="rmd-prog-t">'+hits.length+' نتيجة'+(hits.length>n?(' — أول '+n):'')+'</div>'+
     hits.slice(0,n).map(function(h){
-      return '<div style="border:1px solid rgba(0,0,0,.10);border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.9">'+
+      return '<div'+(h.kind==='آية'?(' data-qs="'+h.qs+'" data-qa="'+h.qa+'" style="cursor:pointer"'):'')+' style="border:1px solid rgba(0,0,0,.10);border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.9">'+
         '<div style="font-weight:700">'+esc(h.t.slice(0,(h.kind==='آية'?190:120)))+'</div>'+
         (h.s?'<div style="font-size:13.5px;opacity:.85;margin-top:4px">'+esc(h.s.slice(0,140))+'</div>':'')+
-        '<div class="rmd-src">'+esc(h.kind)+' · '+esc(h.src)+'</div></div>';
+        '<div class="rmd-src">'+esc(h.kind)+' · '+esc(h.src)+(h.kind==='آية'?' — اضغط تفتحها في المصحف':'')+'</div></div>';
     }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-qs]'),function(n){
+    n.onclick=function(){
+      var s2=+n.getAttribute('data-qs'), a2=+n.getAttribute('data-qa');
+      if(typeof window.openSurah==='function'){ try{ window.openSurah(s2,a2); return; }catch(e){} }
+      if(typeof window.quranOpenSurah==='function'){ try{ window.quranOpenSurah(s2); return; }catch(e){} }
+      if(typeof window.quranOpen==='function'){ try{ window.quranOpen(); return; }catch(e){} }
+    };
+  });
 }
 
 })();
