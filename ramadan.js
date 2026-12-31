@@ -877,14 +877,47 @@ function searchIndex(){
       window.SCHOLARS.forEach(function(x){ idx.push({t:(x.title||'')+' — '+(x.name||''), s:'', src:'أدعية الشيوخ', kind:'تلاوة'}); });
     }
   }catch(e){}
-  try{
-    DUAS.forEach(function(d){ idx.push({t:d.t, s:d.d, src:'أدعية رمضان', kind:'دعاء'}); });
-  }catch(e){}
+  /* القرآن — من نص المصحف المعتمد المحمّل في التطبيق */
+  if(QIDX) QIDX.forEach(function(r){ idx.push({t:r.t, s:'', src:r.ref, kind:'آية'}); });
   return idx;
+}
+/* ---------- فهرس القرآن للبحث (مرة واحدة) ---------- */
+var QIDX=null, QLOAD=false;
+function qnorm(s){
+  return String(s||'').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
+    .replace(/[\u0623\u0625\u0622\u0671\u0672\u0673]/g,'\u0627').replace(/\u0649/g,'\u064A')
+    .replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A').replace(/\u0629/g,'\u0647')
+    .replace(/[^\u0621-\u064A0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+}
+function qLoad(cb){
+  if(QIDX){cb&&cb();return;}
+  if(QLOAD){var t=0;(function w(){if(!QIDX&&t++<50){setTimeout(w,120);}else{cb&&cb();}})();return;}
+  QLOAD=true;
+  var Q=window.__QURAN;
+  if(Q&&Q.ayahs&&Q.ayahs.length){
+    var names={};(Q.surahs||[]).forEach(function(x){names[x.n]=x.name;});
+    var rows=[],k=0;
+    (Q.surahs||[]).forEach(function(x){
+      for(var i=1;i<=x.ayahs;i++){
+        var tx=Q.ayahs[k++]||'';
+        rows.push({t:tx, ref:'سورة '+(names[x.n]||x.n)+' — الآية '+i, s:x.n, a:i, n:qnorm(tx)});
+      }
+    });
+    QIDX=rows;QLOAD=false;cb&&cb();return;
+  }
+  var pIdx=(typeof fetch==='function')?fetch('data/index.json').then(function(r){return r.json()}).catch(function(){return [];}):Promise.resolve([]);
+  var pSr=(typeof fetch==='function')?fetch('data/search.json').then(function(r){return r.json()}).catch(function(){return [];}):Promise.resolve([]);
+  Promise.all([pIdx,pSr]).then(function(res){
+    var names={};(res[0]||[]).forEach(function(x){names[x.n]=String(x.name||'').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/^\s*سُ?و?ر?َةُ?\s*/,'').replace(/^سورة\s*/,'');});
+    QIDX=(res[1]||[]).map(function(x){
+      return {t:x.t||'', ref:'سورة '+(names[x.s]||('#'+x.s))+' — الآية '+x.a, s:x.s, a:x.a, n:qnorm(x.n||x.t||'')};
+    });
+    QLOAD=false;cb&&cb();
+  }).catch(function(){QIDX=[];QLOAD=false;cb&&cb();});
 }
 function searchHTML(){
   return '<div class="rmd-card"><div class="rmd-card-t">بحث موحد</div>'+
-    '<input id="rmdSQ" type="search" placeholder="ابحث في الأذكار والأدعية وأدعية الشيوخ…" style="width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #cfdae5;font:inherit;background:#fff;color:#123" autocomplete="off">'+
+    '<input id="rmdSQ" type="search" placeholder="ابحث في القرآن والأذكار والأدعية…" style="width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #cfdae5;font:inherit;background:#fff;color:#123" autocomplete="off">'+
     '<div id="rmdSRes" style="margin-top:10px"><div class="rmd-note">اكتب حرفين على الأقل.</div></div></div>';
 }
 function runSearch(){
@@ -892,13 +925,22 @@ function runSearch(){
   if(!inp||!box) return;
   var q=(inp.value||'').trim();
   if(q.length<2){ box.innerHTML='<div class="rmd-note">اكتب حرفين على الأقل.</div>'; return; }
-  var hits=searchIndex().filter(function(x){ return (x.t+' '+x.s+' '+x.src).indexOf(q)>-1; });
+  if(!QIDX){
+    box.innerHTML='<div class="rmd-note">بحمّل فهرس القرآن…</div>';
+    qLoad(function(){ var i2=el('rmdSQ'); if(i2&&(i2.value||'').trim()===q) runSearch(); });
+    return;
+  }
+  var qn=qnorm(q);
+  var hits=searchIndex().filter(function(x){
+    if(x.kind==='آية') return qn.length>1 && (qnorm(x.t).indexOf(qn)>-1);
+    return (x.t+' '+x.s+' '+x.src).indexOf(q)>-1 || (qn.length>2 && qnorm(x.t+' '+x.s).indexOf(qn)>-1);
+  });
   if(!hits.length){ box.innerHTML='<div class="rmd-note">مفيش نتائج لـ«'+esc(q)+'».</div>'; return; }
   var n=Math.min(hits.length,25);
   box.innerHTML='<div class="rmd-prog-t">'+hits.length+' نتيجة'+(hits.length>n?(' — أول '+n):'')+'</div>'+
     hits.slice(0,n).map(function(h){
       return '<div style="border:1px solid rgba(0,0,0,.10);border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.9">'+
-        '<div style="font-weight:700">'+esc(h.t.slice(0,120))+'</div>'+
+        '<div style="font-weight:700">'+esc(h.t.slice(0,(h.kind==='آية'?190:120)))+'</div>'+
         (h.s?'<div style="font-size:13.5px;opacity:.85;margin-top:4px">'+esc(h.s.slice(0,140))+'</div>':'')+
         '<div class="rmd-src">'+esc(h.kind)+' · '+esc(h.src)+'</div></div>';
     }).join('');
