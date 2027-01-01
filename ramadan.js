@@ -68,7 +68,7 @@ function fetchMonth(c){
     var arr=(j.data||[]).map(function(x){
       var t=x.timings, g=x.date.gregorian;
       return {h:parseInt(x.date.hijri.day,10), g:pad(parseInt(g.day,10))+'/'+pad(parseInt(g.month.number,10)),
-        wd:(g.weekday&&g.weekday.ar)||'', imsak:clean(t.Imsak), fajr:clean(t.Fajr), sunrise:clean(t.Sunrise),
+        wd:(function(){var W=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];try{return W[new Date(+g.year,(+g.month.number)-1,+g.day,12,0,0).getDay()];}catch(e){return '';}})(), imsak:clean(t.Imsak), fajr:clean(t.Fajr), sunrise:clean(t.Sunrise),
         dhuhr:clean(t.Dhuhr), asr:clean(t.Asr), maghrib:clean(t.Maghrib), isha:clean(t.Isha)};
     });
     if(!arr.length) throw new Error('empty');
@@ -95,12 +95,14 @@ function cityHTML(){
 }
 function monthHTML(){
   if(!days) return '<div class="rmd-msg">بنجهز الإمساكية…</div>';
-  var head=['رمضان','اليوم','ميلادي','الإمساك','الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
-  var rows=days.map(function(d){
-    return '<tr><td class="h">'+d.h+'</td><td class="wd">'+esc(d.wd)+'</td><td class="g">'+esc(d.g)+'</td>'+
-      [d.imsak,d.fajr,d.sunrise,d.dhuhr,d.asr,d.maghrib,d.isha].map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+'</tr>';
-  }).join('');
-  return '<div class="rmd-hint">اسحب الجدول أفقيًا لعرض كل الأعمدة ←</div><div class="rmd-scroll-wrap"><div class="rmd-scroll"><table class="rmd-table"><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
+  return '<div class="idl-list">'+days.map(function(d){
+    var cells=[['الإمساك',d.imsak],['الفجر',d.fajr],['الشروق',d.sunrise],['الظهر',d.dhuhr],['العصر',d.asr],['المغرب',d.maghrib],['العشاء',d.isha]];
+    return '<div class="idl-day"><div class="idl-day-h"><b>'+d.h+' رمضان</b><span>'+esc(d.wd)+' · '+esc(d.g)+'</span></div>'+
+      '<div class="idl-ts">'+cells.map(function(c){
+        var k=(c[0]==='الإمساك'||c[0]==='المغرب')?' k':'';
+        return '<div class="idl-t1'+k+'"><i>'+c[0]+'</i><b>'+esc(c[1])+'</b></div>';
+      }).join('')+'</div></div>';
+  }).join('')+'</div>'+
     '<div class="rmd-note">'+esc(city.n)+' — '+days.length+' يوم · المواقيت من Aladhan بطريقة أم القرى. تأكد من تقويم بلدك قبل الصيام.</div>';
 }
 function dayIdx(){
