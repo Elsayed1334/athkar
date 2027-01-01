@@ -25,7 +25,7 @@ var CITIES = [
 var DESIGNS = [['classic','كلاسيكي'],['lantern','فوانيس'],['kaaba','الكعبة'],['nabawi','المسجد النبوي'],['geo','هندسي'],['night','ليلي'],['gold','ذهبي'],['day','بطاقة اليوم']];
 var PHOTOS = {kaaba:'imsakiya/kaaba.jpg', nabawi:'imsakiya/nabawi.jpg'};
 var CREDIT = {kaaba:'صورة الكعبة: Shahin Olakara — CC BY 2.0 — ويكيميديا كومنز', nabawi:'صورة المسجد النبوي: Meshari Alawfi — CC BY 4.0 — ويكيميديا كومنز'};
-var ANCHOR = {kaaba:0.92, nabawi:0.5};
+var ANCHOR = {kaaba:0.92, nabawi:0.66};
 var IMGS = {};
 var PAL = {
  classic:{bg:'#fbf8f1',head:'#0f3d2e',accent:'#a8842a',text:'#1d2b24',alt:'rgba(15,61,46,.055)',line:'rgba(15,61,46,.16)',htext:'#f7efd8'},
@@ -155,10 +155,12 @@ function photoBand(ctx,W,pal,img,bh,key){
    var dw=iw*sc, dh=ih*sc;
    var anc=(typeof ANCHOR!=='undefined'&&ANCHOR[key])?ANCHOR[key]:0.5;
    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,bh); ctx.clip();
+   try{ ctx.filter='brightness(1.22) contrast(1.06) saturate(1.06)'; }catch(e){}
    ctx.drawImage(img,(W-dw)/2,-(dh-bh)*anc,dw,dh);
+   try{ ctx.filter='none'; }catch(e){}
    ctx.restore();
    var g=ctx.createLinearGradient(0,0,0,bh);
-   g.addColorStop(0,'rgba(0,0,0,.80)'); g.addColorStop(.30,'rgba(0,0,0,.62)'); g.addColorStop(.62,'rgba(0,0,0,.30)'); g.addColorStop(.88,'rgba(0,0,0,.72)'); g.addColorStop(1,'rgba(0,0,0,.92)');
+   g.addColorStop(0,'rgba(0,0,0,.88)'); g.addColorStop(.20,'rgba(0,0,0,.74)'); g.addColorStop(.46,'rgba(0,0,0,.16)'); g.addColorStop(.74,'rgba(0,0,0,.20)'); g.addColorStop(1,'rgba(0,0,0,.86)');
    ctx.fillStyle=g; ctx.fillRect(0,0,W,bh);
  } else { ctx.fillStyle=pal.head; ctx.fillRect(0,0,W,bh); }
  ctx.fillStyle=pal.accent; ctx.fillRect(0,bh-7,W,7);
@@ -185,9 +187,9 @@ function headArt(ctx,W,pal,style){
 function footer(ctx,W,H,pal){
  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
  ctx.fillStyle=pal.accent; ctx.font='bold 26px '+FONT;
- ctx.fillText('المواقيت من Aladhan — طريقة أم القرى', W/2, H-72);
+ ctx.fillText('المواقيت من Aladhan — طريقة أم القرى', W/2, H-86);
  ctx.fillStyle=pal.text; ctx.globalAlpha=.72; ctx.font='22px '+FONT;
- ctx.fillText(APP+(SITE?' · '+SITE:'')+' · تأكد من تقويم بلدك قبل الصيام', W/2, H-36);
+ ctx.fillText(APP+(SITE?' · '+SITE:'')+' · تأكد من تقويم بلدك قبل الصيام', W/2, H-52);
  ctx.globalAlpha=1;
 }
 function drawMonth(ctx,W,H,pal,style){
@@ -205,10 +207,10 @@ function drawMonth(ctx,W,H,pal,style){
    }
  }
  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
- ctx.fillStyle=pal.accent; ctx.font='bold '+(isPhoto?64:62)+'px '+FONT;
- ctx.fillText('إمساكية رمضان ١٤٤٨ هـ', W/2, isPhoto?170:106);
- ctx.fillStyle=isPhoto?'#f7efd8':pal.htext; ctx.font='30px '+FONT;
- ctx.fillText(state.city.n+'  ·  ١ رمضان = ٨ فبراير ٢٠٢٧  ·  المواقيت بطريقة أم القرى', W/2, isPhoto?236:164);
+ ctx.save(); ctx.shadowColor='rgba(0,0,0,.85)'; ctx.shadowBlur=18; ctx.fillStyle=pal.accent; ctx.font='bold '+(isPhoto?66:62)+'px '+FONT;
+ ctx.fillText('إمساكية رمضان ١٤٤٨ هـ', W/2, isPhoto?170:106); ctx.restore();
+ ctx.save(); ctx.shadowColor='rgba(0,0,0,.8)'; ctx.shadowBlur=12; ctx.fillStyle=isPhoto?'#f7efd8':pal.htext; ctx.font='30px '+FONT;
+ ctx.fillText(state.city.n+'  ·  ١ رمضان = ٨ فبراير ٢٠٢٧  ·  المواقيت بطريقة أم القرى', W/2, isPhoto?236:164); ctx.restore();
  if(isPhoto){ ctx.strokeStyle=pal.accent; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(W/2-120,270); ctx.lineTo(W/2+120,270); ctx.stroke(); }
 
  var days=state.days||[];
@@ -246,8 +248,10 @@ function drawMonth(ctx,W,H,pal,style){
  ctx.strokeStyle=pal.accent; ctx.lineWidth=2; ctx.strokeRect(m,top,W-2*m,y-top);
  footer(ctx,W,H,pal);
  if(CREDIT[style]){
-   ctx.textAlign='center'; ctx.fillStyle=pal.text; ctx.globalAlpha=.55; ctx.font='17px '+FONT;
-   ctx.fillText(CREDIT[style], W/2, H-8); ctx.globalAlpha=1;
+   ctx.textAlign='center'; ctx.globalAlpha=.75; ctx.fillStyle=pal.text;
+   var fs=18, txt=CREDIT[style];
+   do{ ctx.font=fs+'px '+FONT; if(ctx.measureText(txt).width<=W-120) break; fs--; }while(fs>11);
+   ctx.fillText(txt, W/2, H-18); ctx.globalAlpha=1;
  }
 }
 function drawDay(ctx,W,H,pal,style,d){
