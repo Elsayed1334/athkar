@@ -24,8 +24,8 @@ var CITIES = [
 ];
 var DESIGNS = [['classic','كلاسيكي'],['lantern','فوانيس'],['kaaba','الكعبة'],['nabawi','المسجد النبوي'],['geo','هندسي'],['night','ليلي'],['gold','ذهبي'],['day','بطاقة اليوم']];
 var PHOTOS = {kaaba:'imsakiya/kaaba.jpg', nabawi:'imsakiya/nabawi.jpg'};
-var CREDIT = {kaaba:'صورة الكعبة: Shahin Olakara — CC BY 2.0 — ويكيميديا كومنز', nabawi:'صورة المسجد النبوي: Meshari Alawfi — CC BY 4.0 — ويكيميديا كومنز'};
-var ANCHOR = {kaaba:0.92, nabawi:0.66};
+var CREDIT = {kaaba:'صورة الكعبة: Shahin Olakara — CC BY 2.0 — ويكيميديا كومنز', nabawi:'صورة المسجد النبوي: Bjelica — CC0 — ويكيميديا كومنز'};
+var ANCHOR = {kaaba:0.92, nabawi:0.60};
 var IMGS = {};
 var PAL = {
  classic:{bg:'#fbf8f1',head:'#0f3d2e',accent:'#a8842a',text:'#1d2b24',alt:'rgba(15,61,46,.055)',line:'rgba(15,61,46,.16)',htext:'#f7efd8'},
@@ -160,7 +160,7 @@ function photoBand(ctx,W,pal,img,bh,key){
    try{ ctx.filter='none'; }catch(e){}
    ctx.restore();
    var g=ctx.createLinearGradient(0,0,0,bh);
-   g.addColorStop(0,'rgba(0,0,0,.88)'); g.addColorStop(.20,'rgba(0,0,0,.74)'); g.addColorStop(.46,'rgba(0,0,0,.16)'); g.addColorStop(.74,'rgba(0,0,0,.20)'); g.addColorStop(1,'rgba(0,0,0,.86)');
+   g.addColorStop(0,'rgba(0,0,0,.94)'); g.addColorStop(.16,'rgba(0,0,0,.88)'); g.addColorStop(.32,'rgba(0,0,0,.55)'); g.addColorStop(.52,'rgba(0,0,0,.18)'); g.addColorStop(.76,'rgba(0,0,0,.24)'); g.addColorStop(1,'rgba(0,0,0,.88)');
    ctx.fillStyle=g; ctx.fillRect(0,0,W,bh);
  } else { ctx.fillStyle=pal.head; ctx.fillRect(0,0,W,bh); }
  ctx.fillStyle=pal.accent; ctx.fillRect(0,bh-7,W,7);
@@ -186,7 +186,7 @@ function headArt(ctx,W,pal,style){
 }
 function footer(ctx,W,H,pal,style){
  var hasC=!!(typeof CREDIT!=='undefined' && CREDIT && CREDIT[style]);
- var y1=hasC?H-110:H-86, y2=hasC?H-76:H-52;
+ var y1=hasC?H-96:H-86, y2=hasC?H-64:H-52;
  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
  ctx.fillStyle=pal.accent; ctx.font='bold 26px '+FONT;
  ctx.fillText('المواقيت من Aladhan — طريقة أم القرى', W/2, y1);
@@ -200,6 +200,9 @@ function drawMonth(ctx,W,H,pal,style){
  frame(ctx,W,H,pal,style);
  if(isPhoto){
    photoBand(ctx,W,pal,IMGS[style],bh,style);
+   var gt=ctx.createLinearGradient(0,88,0,292);
+   gt.addColorStop(0,'rgba(0,0,0,0)'); gt.addColorStop(.22,'rgba(0,0,0,.60)'); gt.addColorStop(.62,'rgba(0,0,0,.58)'); gt.addColorStop(1,'rgba(0,0,0,0)');
+   ctx.fillStyle=gt; ctx.fillRect(0,88,W,204);
  } else {
    headArt(ctx,W,pal,style);
    if(style==='lantern'){
@@ -253,7 +256,7 @@ function drawMonth(ctx,W,H,pal,style){
    ctx.textAlign='center'; ctx.globalAlpha=.75; ctx.fillStyle=pal.text;
    var fs=18, txt=CREDIT[style];
    do{ ctx.font=fs+'px '+FONT; if(ctx.measureText(txt).width<=W-120) break; fs--; }while(fs>11);
-   ctx.fillText(txt, W/2, H-48); ctx.globalAlpha=1;
+   ctx.fillText(txt, W/2, H-30); ctx.globalAlpha=1;
  }
 }
 function drawDay(ctx,W,H,pal,style,d){
