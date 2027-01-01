@@ -187,9 +187,9 @@ function headArt(ctx,W,pal,style){
 function footer(ctx,W,H,pal){
  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
  ctx.fillStyle=pal.accent; ctx.font='bold 26px '+FONT;
- ctx.fillText('المواقيت من Aladhan — طريقة أم القرى', W/2, H-86);
+ ctx.fillText('المواقيت من Aladhan — طريقة أم القرى', W/2, H-96);
  ctx.fillStyle=pal.text; ctx.globalAlpha=.72; ctx.font='22px '+FONT;
- ctx.fillText(APP+(SITE?' · '+SITE:'')+' · تأكد من تقويم بلدك قبل الصيام', W/2, H-52);
+ ctx.fillText(APP+(SITE?' · '+SITE:'')+' · تأكد من تقويم بلدك قبل الصيام', W/2, H-62);
  ctx.globalAlpha=1;
 }
 function drawMonth(ctx,W,H,pal,style){
@@ -251,7 +251,7 @@ function drawMonth(ctx,W,H,pal,style){
    ctx.textAlign='center'; ctx.globalAlpha=.75; ctx.fillStyle=pal.text;
    var fs=18, txt=CREDIT[style];
    do{ ctx.font=fs+'px '+FONT; if(ctx.measureText(txt).width<=W-120) break; fs--; }while(fs>11);
-   ctx.fillText(txt, W/2, H-18); ctx.globalAlpha=1;
+   ctx.fillText(txt, W/2, H-28); ctx.globalAlpha=1;
  }
 }
 function drawDay(ctx,W,H,pal,style,d){
