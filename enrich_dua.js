@@ -126,7 +126,7 @@ function audioMain(slug, rec) {
   return `<main><h1>${esc(title)}</h1>
 <p class="meta">${esc(name)}${dur ? ' · المدة: ' + esc(dur) : ''}</p>
 <div class="card"><audio class="audio" controls preload="none" src="${esc(audioSrc)}"></audio>
-<p class="meta">${page ? 'المصدر: <a href="' + esc(page) + '" rel="nofollow">' + esc(page) + '</a><br>' : ''}${lic ? 'الترخيص: <a href="' + esc(lic) + '" rel="nofollow">' + esc(lic) + '</a>' : ''}</p></div>
+<p class="meta" style="overflow-wrap:anywhere;word-break:break-word">${page ? 'المصدر: <a href="' + esc(page) + '" rel="nofollow">' + esc(page) + '</a><br>' : ''}${lic ? 'الترخيص: <a href="' + esc(lic) + '" rel="nofollow">' + esc(lic) + '</a>' : ''}</p></div>
 <div class="card"><h2>عن التسجيل</h2><p>${esc(rec.kind === 'scholar' ? 'دعاء بصوت ' + name : 'ابتهال بصوت ' + name)}${dur ? '، مدته ' + esc(dur) : ''}. التسجيل منشور بترخيص يتيح الاستماع، ورابط المصدر الأصلي مذكور أعلاه.</p></div>
 ${same.length ? `<div class="card"><h2>المزيد لنفس الشيخ</h2>${linkList(same)}</div>` : ''}
 ${others.length ? `<div class="card"><h2>تسجيلات أخرى</h2>${linkList(others)}</div>` : ''}
