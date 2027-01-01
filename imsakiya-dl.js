@@ -184,17 +184,19 @@ function headArt(ctx,W,pal,style){
    ctx.fillStyle='rgba(247,239,216,.10)'; ctx.fillRect(0,196,W,10);
  }
 }
-function footer(ctx,W,H,pal){
+function footer(ctx,W,H,pal,style){
+ var hasC=!!(typeof CREDIT!=='undefined' && CREDIT && CREDIT[style]);
+ var y1=hasC?H-110:H-86, y2=hasC?H-76:H-52;
  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
  ctx.fillStyle=pal.accent; ctx.font='bold 26px '+FONT;
- ctx.fillText('المواقيت من Aladhan — طريقة أم القرى', W/2, H-96);
+ ctx.fillText('المواقيت من Aladhan — طريقة أم القرى', W/2, y1);
  ctx.fillStyle=pal.text; ctx.globalAlpha=.72; ctx.font='22px '+FONT;
- ctx.fillText(APP+(SITE?' · '+SITE:'')+' · تأكد من تقويم بلدك قبل الصيام', W/2, H-62);
+ ctx.fillText(APP+(SITE?' · '+SITE:'')+' · تأكد من تقويم بلدك قبل الصيام', W/2, y2);
  ctx.globalAlpha=1;
 }
 function drawMonth(ctx,W,H,pal,style){
  var isPhoto=(style==='kaaba'||style==='nabawi');
- var bh = isPhoto ? 430 : 206;
+ var bh = isPhoto ? 430 : (style==='lantern' ? 300 : 206);
  frame(ctx,W,H,pal,style);
  if(isPhoto){
    photoBand(ctx,W,pal,IMGS[style],bh,style);
@@ -214,7 +216,7 @@ function drawMonth(ctx,W,H,pal,style){
  if(isPhoto){ ctx.strokeStyle=pal.accent; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(W/2-120,270); ctx.lineTo(W/2+120,270); ctx.stroke(); }
 
  var days=state.days||[];
- var m=48, top=(isPhoto?470:232), bottom=118;
+ var m=48, top=(isPhoto?470:(style==='lantern'?326:232)), bottom=118;
  var head=['رمضان','اليوم','ميلادي','الإمساك','الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
  var w0=[78,152,130];
  var tw=(W-2*m-w0[0]-w0[1]-w0[2])/7;
@@ -246,12 +248,12 @@ function drawMonth(ctx,W,H,pal,style){
    y+=rh;
  });
  ctx.strokeStyle=pal.accent; ctx.lineWidth=2; ctx.strokeRect(m,top,W-2*m,y-top);
- footer(ctx,W,H,pal);
+ footer(ctx,W,H,pal,style);
  if(CREDIT[style]){
    ctx.textAlign='center'; ctx.globalAlpha=.75; ctx.fillStyle=pal.text;
    var fs=18, txt=CREDIT[style];
    do{ ctx.font=fs+'px '+FONT; if(ctx.measureText(txt).width<=W-120) break; fs--; }while(fs>11);
-   ctx.fillText(txt, W/2, H-28); ctx.globalAlpha=1;
+   ctx.fillText(txt, W/2, H-48); ctx.globalAlpha=1;
  }
 }
 function drawDay(ctx,W,H,pal,style,d){
@@ -277,7 +279,7 @@ function drawDay(ctx,W,H,pal,style,d){
    ctx.textAlign='left'; ctx.fillStyle=(r[0]==='المغرب'||r[0]==='الإمساك')?pal.accent:pal.text;
    ctx.font='bold 54px '+FONT; ctx.fillText(r[1], 140, yy);
  });
- footer(ctx,W,H,pal);
+ footer(ctx,W,H,pal,style);
 }
 function todayIndex(){
  if(!state.days) return 0;
