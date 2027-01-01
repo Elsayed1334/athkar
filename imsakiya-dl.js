@@ -22,12 +22,19 @@ var CITIES = [
  {n:'الإسكندرية',lat:31.2001,lon:29.9187},
  {n:'المنصورة',lat:31.0409,lon:31.3785}
 ];
-var DESIGNS = [['classic','كلاسيكي'],['geo','هندسي'],['night','ليلي'],['gold','ذهبي'],['day','بطاقة اليوم']];
+var DESIGNS = [['classic','كلاسيكي'],['lantern','فوانيس'],['kaaba','الكعبة'],['nabawi','المسجد النبوي'],['geo','هندسي'],['night','ليلي'],['gold','ذهبي'],['day','بطاقة اليوم']];
+var PHOTOS = {kaaba:'imsakiya/kaaba.jpg', nabawi:'imsakiya/nabawi.jpg'};
+var CREDIT = {kaaba:'صورة الكعبة: Shahin Olakara — CC BY 2.0 — ويكيميديا كومنز', nabawi:'صورة المسجد النبوي: Meshari Alawfi — CC BY 4.0 — ويكيميديا كومنز'};
+var ANCHOR = {kaaba:0.92, nabawi:0.5};
+var IMGS = {};
 var PAL = {
  classic:{bg:'#fbf8f1',head:'#0f3d2e',accent:'#a8842a',text:'#1d2b24',alt:'rgba(15,61,46,.055)',line:'rgba(15,61,46,.16)',htext:'#f7efd8'},
  geo:{bg:'#0f3d2e',head:'#0a2c21',accent:'#d4af37',text:'#f2ead2',alt:'rgba(212,175,55,.09)',line:'rgba(212,175,55,.26)',htext:'#f7efd8'},
  night:{bg:'#0a1430',head:'#060c1d',accent:'#e2c76d',text:'#e9e3d1',alt:'rgba(255,255,255,.05)',line:'rgba(226,199,109,.22)',htext:'#f2ecd9'},
- gold:{bg:'#fdf7e6',head:'#6f5210',accent:'#b8912f',text:'#3a2d0c',alt:'rgba(184,145,47,.10)',line:'rgba(111,82,16,.22)',htext:'#fdf7e6'}
+ gold:{bg:'#fdf7e6',head:'#6f5210',accent:'#b8912f',text:'#3a2d0c',alt:'rgba(184,145,47,.10)',line:'rgba(111,82,16,.22)',htext:'#fdf7e6'},
+ lantern:{bg:'#07120e',head:'#0c2a21',accent:'#e8c86a',text:'#efe7d2',alt:'rgba(232,200,106,.08)',line:'rgba(232,200,106,.20)',htext:'#f7efd8'},
+ kaaba:{bg:'#fbf8f1',head:'#0f3d2e',accent:'#a8842a',text:'#1d2b24',alt:'rgba(15,61,46,.055)',line:'rgba(15,61,46,.16)',htext:'#f7efd8'},
+ nabawi:{bg:'#f6f9f7',head:'#0c3a30',accent:'#9c7c22',text:'#182b25',alt:'rgba(12,58,48,.055)',line:'rgba(12,58,48,.16)',htext:'#f7efd8'}
 };
 var FONT = 'Cairo, Tajawal, system-ui, sans-serif';
 var store = {
@@ -129,6 +136,33 @@ function frame(ctx,W,H,pal,style){
    ctx.strokeRect(28,28,W-56,H-56);
  }
 }
+function lantern(ctx,x,y,s,color,glow){
+ ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+ if(glow){ var g=ctx.createRadialGradient(0,70,4,0,70,90); g.addColorStop(0,'rgba(255,214,120,.55)'); g.addColorStop(1,'rgba(255,214,120,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,70,90,0,7); ctx.fill(); }
+ ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=3; ctx.lineCap='round';
+ ctx.beginPath(); ctx.moveTo(0,-40); ctx.lineTo(0,6); ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(-15,6); ctx.lineTo(15,6); ctx.lineTo(10,16); ctx.lineTo(-10,16); ctx.closePath(); ctx.fill();
+ ctx.beginPath(); ctx.moveTo(-20,16); ctx.lineTo(20,16); ctx.lineTo(27,86); ctx.lineTo(-27,86); ctx.closePath(); ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(-12,16); ctx.lineTo(-16,86); ctx.moveTo(12,16); ctx.lineTo(16,86); ctx.stroke();
+ ctx.beginPath(); ctx.arc(0,52,15,0,7); ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(-27,86); ctx.lineTo(27,86); ctx.lineTo(19,98); ctx.lineTo(-19,98); ctx.closePath(); ctx.fill();
+ ctx.beginPath(); ctx.moveTo(0,98); ctx.lineTo(0,110); ctx.stroke();
+ ctx.restore();
+}
+function photoBand(ctx,W,pal,img,bh,key){
+ if(img && img.naturalWidth){
+   var iw=img.naturalWidth, ih=img.naturalHeight, sc=Math.max(W/iw,bh/ih);
+   var dw=iw*sc, dh=ih*sc;
+   var anc=(typeof ANCHOR!=='undefined'&&ANCHOR[key])?ANCHOR[key]:0.5;
+   ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,bh); ctx.clip();
+   ctx.drawImage(img,(W-dw)/2,-(dh-bh)*anc,dw,dh);
+   ctx.restore();
+   var g=ctx.createLinearGradient(0,0,0,bh);
+   g.addColorStop(0,'rgba(0,0,0,.80)'); g.addColorStop(.30,'rgba(0,0,0,.62)'); g.addColorStop(.62,'rgba(0,0,0,.30)'); g.addColorStop(.88,'rgba(0,0,0,.72)'); g.addColorStop(1,'rgba(0,0,0,.92)');
+   ctx.fillStyle=g; ctx.fillRect(0,0,W,bh);
+ } else { ctx.fillStyle=pal.head; ctx.fillRect(0,0,W,bh); }
+ ctx.fillStyle=pal.accent; ctx.fillRect(0,bh-7,W,7);
+}
 function headArt(ctx,W,pal,style){
  ctx.fillStyle=pal.head; ctx.fillRect(0,0,W,206);
  if(style==='night'){
@@ -157,16 +191,28 @@ function footer(ctx,W,H,pal){
  ctx.globalAlpha=1;
 }
 function drawMonth(ctx,W,H,pal,style){
+ var isPhoto=(style==='kaaba'||style==='nabawi');
+ var bh = isPhoto ? 430 : 206;
  frame(ctx,W,H,pal,style);
- headArt(ctx,W,pal,style);
+ if(isPhoto){
+   photoBand(ctx,W,pal,IMGS[style],bh,style);
+ } else {
+   headArt(ctx,W,pal,style);
+   if(style==='lantern'){
+     var lc=pal.accent;
+     lantern(ctx,140,150,1.0,lc,true); lantern(ctx,W-140,120,1.0,lc,true);
+     lantern(ctx,60,40,0.7,lc,false);   lantern(ctx,W-60,30,0.7,lc,false);
+   }
+ }
  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
- ctx.fillStyle=pal.accent; ctx.font='bold 62px '+FONT;
- ctx.fillText('إمساكية رمضان ١٤٤٨ هـ', W/2, 106);
- ctx.fillStyle=pal.htext; ctx.font='30px '+FONT;
- ctx.fillText(state.city.n+'  ·  ١ رمضان = ٨ فبراير ٢٠٢٧  ·  المواقيت بطريقة أم القرى', W/2, 164);
+ ctx.fillStyle=pal.accent; ctx.font='bold '+(isPhoto?64:62)+'px '+FONT;
+ ctx.fillText('إمساكية رمضان ١٤٤٨ هـ', W/2, isPhoto?170:106);
+ ctx.fillStyle=isPhoto?'#f7efd8':pal.htext; ctx.font='30px '+FONT;
+ ctx.fillText(state.city.n+'  ·  ١ رمضان = ٨ فبراير ٢٠٢٧  ·  المواقيت بطريقة أم القرى', W/2, isPhoto?236:164);
+ if(isPhoto){ ctx.strokeStyle=pal.accent; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(W/2-120,270); ctx.lineTo(W/2+120,270); ctx.stroke(); }
 
  var days=state.days||[];
- var m=48, top=232, bottom=118;
+ var m=48, top=(isPhoto?470:232), bottom=118;
  var head=['رمضان','اليوم','ميلادي','الإمساك','الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
  var w0=[78,152,130];
  var tw=(W-2*m-w0[0]-w0[1]-w0[2])/7;
@@ -199,6 +245,10 @@ function drawMonth(ctx,W,H,pal,style){
  });
  ctx.strokeStyle=pal.accent; ctx.lineWidth=2; ctx.strokeRect(m,top,W-2*m,y-top);
  footer(ctx,W,H,pal);
+ if(CREDIT[style]){
+   ctx.textAlign='center'; ctx.fillStyle=pal.text; ctx.globalAlpha=.55; ctx.font='17px '+FONT;
+   ctx.fillText(CREDIT[style], W/2, H-8); ctx.globalAlpha=1;
+ }
 }
 function drawDay(ctx,W,H,pal,style,d){
  frame(ctx,W,H,pal,style);
@@ -234,10 +284,18 @@ function todayIndex(){
  }
  return 0;
 }
+function ensureImg(style){
+ var src=PHOTOS[style]; if(!src) return null;
+ if(!IMGS[style]){
+   var im=new Image(); im.onload=function(){ draw(); }; im.src=src; IMGS[style]=im;
+ }
+ return IMGS[style];
+}
 function draw(){
  var c=$('imsDlCanvas'); if(!c||!state.days) return;
  var d=state.days[todayIndex()];
  var ctx=c.getContext('2d');
+ ensureImg(state.design);
  if(state.design==='day'){ c.width=1080; c.height=1350; drawDay(ctx,c.width,c.height,PAL.classic,'classic',d); }
  else { c.width=1240; c.height=1754; drawMonth(ctx,c.width,c.height,PAL[state.design]||PAL.classic,state.design); }
 }
@@ -254,9 +312,21 @@ function showPreview(blob,name){
 function fileName(){
  return 'imsakiya-ramadan-1448-'+(state.design==='day'?('day-'+state.days[todayIndex()].h):state.design)+'.png';
 }
+function nativeSave(c,name){
+ try{
+   if(window.NourApp && typeof window.NourApp.saveImage==='function'){
+     var b64=c.toDataURL('image/png').split(',')[1];
+     var r=window.NourApp.saveImage(b64,name);
+     note((r&&String(r).indexOf('ok')===0) ? 'اتحفظت الصورة في معرض الصور (ألبوم NourAllah).' : ('مقدرناش نحفظ الصورة: '+r));
+     return true;
+   }
+ }catch(e){}
+ return false;
+}
 function save(){
  var c=$('imsDlCanvas'); if(!c||!state.days){ note('الإمساكية لسه بتتحمّل — استنى ثانية.'); return; }
  var name=fileName();
+ if(nativeSave(c,name)) return;
  function viaAnchor(blob){
    try{
      var url=URL.createObjectURL(blob);
